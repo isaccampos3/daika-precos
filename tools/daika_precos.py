@@ -326,7 +326,7 @@ def det_rayban(t, sec):
     return "Ray-Ban Meta", nome, v
 
 
-NAO_APPLE = re.compile(r"hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
+NAO_APPLE = re.compile(r"ccit|hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
 DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
 
 
@@ -468,6 +468,105 @@ def chave_margem(cat, nome):
     return cat
 
 
+# ---------------------------------------------------------------------------
+# Normalização de FORMATO das listas (não muda valores). Aplicada antes da leitura.
+SEP = re.compile(r"^\s*[━—\-_=⸻.·•\s]{4,}\s*$")
+
+
+def _drop(lines, pad, n):
+    out, skip = [], 0
+    for l in lines:
+        if skip:
+            skip -= 1
+            continue
+        if re.search(pad, l.strip(), re.I):
+            skip = n
+            continue
+        out.append(l)
+    return out
+
+
+def normalizar(texto):
+    t = texto
+    # milhar com vírgula: 14,499 -> 14.499 ; 10,100.00 -> 10.100,00 ; 600.00 -> 600,00
+    t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})\.(\d{2})(?!\d)", r"\1.\2,\3", t)
+    t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})(?![\d,.])", r"\1.\2", t)
+    t = re.sub(r"(?<![\d.,])(\d{2,3})\.00(?!\d)", r"\1,00", t)
+    # ano/modelo não são preço
+    t = re.sub(r"(?im)^\s*ano\s*20\d\d\s*$\n?", "", t)
+    t = re.sub(r"(?im)^\s*modelo\s*a?\d{3,5}\s*$\n?", "", t)
+    # cor colada no preço: GLACIER8.720 -> GLACIER 8.720
+    t = re.sub(r"(?m)([A-Za-zÀ-ÿ])(\d{1,2}\.\d{3}(?:,\d{2})?|\d{4,5})(\s*(?:\(\d+\))?\s*$)", r"\1 \2\3", t)
+    t = re.sub(r"(\s+|(?<=\}))202[3-7](?=5G)", " ", t)
+    # AirTag unidade x pacote
+    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 1|1 ?pack|com 1)\b", "AIRTAG unidade", t)
+    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 4|4 ?pack|com 4 pack|com 4|\(4 ?pack\))", "AIRTAG pacote com 4", t)
+    t = re.sub(r"(?im)^(\W*)remi ", r"\1REDMI ", t)
+    # MacBook "T14 16 RAM" = 14 polegadas, 16 GB
+    t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(\d{1,2}) ?ram\b", r"\1GB", re.sub(r"(?i)\bT(1[3-6])\b", r'\1"', m.group(1))), t)
+    # iPhone escrito junto: 18PROMAX -> 18 PRO MAX
+    t = re.sub(r"(?i)\b(1[1-8])\s*pro\s*max\b", r"\1 PRO MAX", t)
+    t = re.sub(r"(?i)\b(1[1-8])pro\b", r"\1 PRO", t)
+    lines = [re.sub(r"(?<!\d)202[3-7](?!\d)(?=\s*(5G)?\s*\*?\s*$)", "", l) for l in t.splitlines()]
+    # blocos que não são do site e confundem a leitura
+    lines = _drop(lines, r"^(SMART KEYBOARD PARA|EARDOTS|HOLLYLAND|CAIXA FECHADA)|Apple Pencil 1 com Adaptador", 1)
+    lines = _drop(lines, r"^TECLADO M[AÁ]GICO PARA IPAD", 2)
+    lines = _drop(lines, r"^(SMART KEYBOARD|SMART F[OÓ]LIO)$", 3)
+    out, cortar, xiaomi = [], False, False
+    for i, l in enumerate(lines):
+        st = l.strip()
+        n = norm(st)
+        if SEP.match(st) or not st:
+            cortar = False; xiaomi = False
+            out.append(l); continue
+        # réplicas ("linha premium") e clones (CCIT) ficam fora até o próximo separador
+        if re.search(r"^linha premium|\bccit\b", n):
+            cortar = True
+        if cortar:
+            continue
+        preco, _ = extrair_preco(n)
+        # seção Xiaomi: cabeçalho com xiaomi/redmi/poco/mi sem preço
+        if preco is None and re.search(r"^(xiaomi|redmi|poco|mi)\b", n) and not re.search(r"\d", n):
+            xiaomi = True
+        elif preco is None and not re.search(r"\d", n) and not cores(n) and len(n) < 30 and xiaomi:
+            xiaomi = False
+        if xiaomi or re.search(r"\b(xiaomi|redmi|poco)\b", n):
+            l = re.sub(r"(?i)^(\s*)(note \d)", r"\1Redmi \2", l)
+            l = re.sub(r"(?i)^(\s*)(a3x|a5|a7) ", r"\1Redmi \2 ", l)
+            l = re.sub(r"(?i)^(\s*)remi ", r"\1REDMI ", l)
+            l = re.sub(r"(?i)^(\s*)mi pad", r"\1Xiaomi Pad", l)
+            l = re.sub(r"(?i)^(\s*)mi (\d)", r"\1Xiaomi \2", l)
+            l = re.sub(r"(?i)(\d+)\s*gb\s*/\s*(\d+)\s*gb", r"\1/\2", l)
+            l = re.sub(r"(?i)\b(\d+)/(\d+)g\b", r"\1/\2", l)
+            l = re.sub(r"(?i)\b(\d{2,4})\s*gb\s+(\d{1,2})\s*ram\b", r"\2/\1", l)
+        # Apple Watch sem a palavra "watch"
+        l = re.sub(r"(?i)^(\W*)(serie |series )?((s\d{1,2}|se ?\d?|ultra ?\d?) \d{2} ?mm)", r"\1APPLE WATCH \3", l)
+        # iPhone sem a palavra "iphone": "13 128G CPO 2.850$" -> cabeçalho + preço
+        m = re.match(r"(?i)^(\W*)(1[1-8]e?(?: (?:pro max|pro|plus|max|air))? \d{2,4}\s*(?:g|gb|t|tb)\b[^\d$]*?)\s*(?:r\$\s*)?(\d{1,2}\.\d{3}(?:,\d{2})?)\s*\$?\s*$", l)
+        if m:
+            out.append("IPHONE " + m.group(2).strip()); out.append(m.group(3)); continue
+        if re.match(r"(?i)^\W*1[1-8]e? ((pro|air|plus|max)\b|\d{2,4}\s*(gb|g|tb|t)\b)", l) and preco is None:
+            l = re.sub(r"(?i)^(\W*)", r"\1IPHONE ", l, count=1)
+        out.append(l)
+    # junta cabeçalhos quebrados em várias linhas (RED CELL / TM): modelo + armazenamento + origem
+    res = []
+    for l in out:
+        n = norm(l.strip())
+        if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|ll/?a|\d{1,2}\s*ram\b)", n):
+            prev = norm(res[-1].strip())
+            if extrair_preco(prev)[0] is None and re.search(r"iphone|watch|redmi|poco|xiaomi", prev):
+                res[-1] = res[-1].rstrip() + " " + l.strip()
+                continue
+        res.append(l)
+    fim = []
+    for l in res:
+        if re.search(r"(?i)xiaomi|redmi|poco", l):
+            l = re.sub(r"(?i)(\d+)\s*gb\s*/\s*(\d+)\s*gb", r"\1/\2", l)
+            l = re.sub(r"(?i)\b(\d{2,4})\s*gb\s+(\d{1,2})\s*ram\b", r"\2/\1", l)
+        fim.append(l)
+    return "\n".join(fim) + "\n"
+
+
 def ler_seminovos(fornecedor, texto):
     """Lista de seminovos: blocos com modelo/armazenamento/grade, linha de bateria, avisos e linhas de cor com preço."""
     itens, ignoradas = [], []
@@ -544,10 +643,10 @@ def main():
     if not arquivos and not arq_semi:
         sys.exit("Nenhuma lista .txt encontrada")
     for f in arquivos:
-        it, ig, us = ler_lista(f.stem, f.read_text(encoding="utf-8", errors="ignore"))
+        it, ig, us = ler_lista(f.stem, normalizar(f.read_text(encoding="utf-8", errors="ignore")))
         todos += it; ign[f.stem] = ig; usados[f.stem] = us
     for f in arq_semi:
-        it, ig = ler_seminovos(f.stem, f.read_text(encoding="utf-8", errors="ignore"))
+        it, ig = ler_seminovos(f.stem, normalizar(f.read_text(encoding="utf-8", errors="ignore")))
         todos += it; ign[f.stem + " (seminovos)"] = ig
 
     grupos = defaultdict(list)
