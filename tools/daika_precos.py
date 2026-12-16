@@ -1,0 +1,582 @@
+#!/usr/bin/env python3
+"""Daika Importados: compara listas de fornecedores, escolhe o mais barato,
+aplica a margem por categoria e gera o prices.json do site + relatório privado.
+
+Uso:
+  python3 daika_precos.py --listas DIR --margens margens.json --base prices.json --saida DIR [--data AAAA-MM-DD]
+
+Cada arquivo .txt em --listas é a lista de um fornecedor (nome do arquivo = nome do fornecedor).
+"""
+import argparse, csv, json, math, re, sys, unicodedata
+from collections import defaultdict
+from datetime import datetime, timezone, timedelta
+from pathlib import Path
+
+CATS = ["iPhone", "Seminovos", "MacBook", "Mac", "iPad", "Apple Watch", "AirPods", "Acessórios", "Carregadores", "Xiaomi", "Drones", "Ray-Ban Meta"]
+STORAGE_SIZES = {64, 128, 256, 512, 1024, 2048}
+
+CORES = [  # (regex, nome exibido) - mais específicas primeiro
+    (r"bordo|burgund\w*|vinho", "Bordô"),
+    (r"glacier", "Glacier"),
+    (r"night sky", "Night Sky"),
+    (r"star white", "Star White"),
+    (r"jet ?black", "Preto-brilhante"),
+    (r"rose gold|rosa gold|ouro rosa", "Ouro-rosa"),
+    (r"dark bron\w*|bronze", "Bronze"),
+    (r"laranja cosmico|cosmic orange|laranja", "Laranja"),
+    (r"azul profundo|deep blue", "Azul-profundo"),
+    (r"azul nevoa|mist blue|azul claro", "Azul-névoa"),
+    (r"azul ceu|sky ?blue", "Azul-céu"),
+    (r"ultramarino|ultramarine", "Ultramarino"),
+    (r"verde azulado|teal", "Verde-azulado"),
+    (r"titanio deserto|deserto|desert", "Titânio-deserto"),
+    (r"titanio natural|natural", "Natural"),
+    (r"titanio preto|black titanium", "Titânio-preto"),
+    (r"titanio branco|white titanium", "Titânio-branco"),
+    (r"preto espacial|space black|meia noite|midnight|preto|black|blk", "Preto"),
+    (r"estelar|starlight", "Estelar"),
+    (r"branco|white|wht", "Branco"),
+    (r"cinza espacial|space gr[ae]y|cinza|gr[ae]y|grafite|graphite", "Cinza"),
+    (r"prata|silver", "Prata"),
+    (r"dourado claro|light gold", "Dourado-claro"),
+    (r"dourado|gold", "Dourado"),
+    (r"rosa|rose|pink", "Rosa"),
+    (r"lavanda|lavender", "Lavanda"),
+    (r"salvia|sage", "Sálvia"),
+    (r"verde|green", "Verde"),
+    (r"roxo|purple", "Roxo"),
+    (r"lilas|lilac", "Lilás"),
+    (r"indigo", "Índigo"),
+    (r"citrus", "Citrus"),
+    (r"amarelo|yellow", "Amarelo"),
+    (r"vermelho|red|product red", "Vermelho"),
+    (r"azul|blue", "Azul"),
+]
+USADO = re.compile(r"semi ?novo|seminovo|usado|vitrine|swap|\bcpo\b|recondicionad|open ?box|bateria|\bbat\b|\b\d{2,3} ?%|grade [abc]\b|\bvitri")
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s)
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = s.lower().replace("”", '"').replace("''", '"')
+    s = re.sub(r"[^a-z0-9$,./+%\"' ]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+MONEY = re.compile(r"(r?\$\s*)?(?<![\w.,/])(\d{1,3}(?:\.\d{3})+|\d{2,6})(,\d{1,2})?(?![\w/])(?!\s*(?:gb|g\b|tb|mm|w\b|m\b|\"|pol|%))")
+
+
+def extrair_preco(t):
+    cands = []
+    for m in MONEY.finditer(t):
+        v = int(m.group(2).replace(".", ""))
+        cands.append((bool(m.group(1)) or bool(m.group(3)), v, m.span()))
+    if not cands:
+        return None, t
+    com_rs = [c for c in cands if c[0]]
+    if com_rs:
+        c = com_rs[-1]
+    else:
+        ok = [c for c in cands if c[1] not in STORAGE_SIZES and c[1] >= 80]
+        if not ok:
+            return None, t
+        c = ok[-1]
+    if c[1] < 10:
+        return None, t
+    a, b = c[2]
+    return c[1], (t[:a] + " " + t[b:]).strip()
+
+
+def armazenamento(t):
+    m = re.search(r"\b([12])\s*(?:tb|t)\b", t)
+    if m:
+        return m.group(1) + " TB"
+    m = re.search(r"\b(64|128|256|512)\s*(?:gb|g)?\b", t)
+    return (m.group(1) + " GB") if m else None
+
+
+def cores(t):
+    achadas, resto = [], t.replace("-", " ")
+    for rx, nome in CORES:
+        if re.search(r"\b(?:" + rx + r")\b", resto):
+            achadas.append(nome)
+            resto = re.sub(r"\b(?:" + rx + r")\b", " ", resto)
+    return achadas
+
+
+def det_airpods(t, sec):
+    if not (re.search(r"air ?pods?", t) or sec == "AirPods"):
+        return None
+    if re.search(r"\b1 ?a? linha|primeira linha", t):
+        return None
+    if re.search(r"\bmax\b", t):
+        return "AirPods", "AirPods Max", ""
+    m = re.search(r"\bpro\s*(\d)?", t)
+    if m:
+        return "AirPods", "AirPods Pro " + (m.group(1) or "2"), ""
+    m4 = re.search(r"\b([45])\b", t)
+    if m4:
+        anc = re.search(r"anc|cancelamento|noise|\bcom\b", t)
+        return "AirPods", "AirPods " + m4.group(1), "com cancelamento de ruído" if anc else "sem cancelamento de ruído"
+    m = re.search(r"\b([23])\b", t)
+    return ("AirPods", "AirPods " + m.group(1), "") if m else None
+
+
+def det_watch(t, sec):
+    if not (re.search(r"watch|\baw\b|\bapple (se|s ?\d{1,2}|ultra)\b", t) or sec == "Apple Watch"):
+        return None
+    mm = re.search(r"\b(38|40|41|42|44|45|46|49)\s*(?:mm)?\b", t)
+    cel = "GPS + Cellular" if re.search(r"cel|lte|4g|5g|gps ?\+", t) else "GPS"
+    v = (mm.group(1) + " mm " if mm else "") + cel
+    m = re.search(r"ultra\s*(\d)?", t)
+    if m:
+        return "Apple Watch", "Apple Watch Ultra " + (m.group(1) or ""), ("49 mm" if not mm else v)
+    m = re.search(r"\bse\s*(\d)?\b", t)
+    if m:
+        return "Apple Watch", ("Apple Watch SE " + (m.group(1) or "")).strip(), v
+    m = re.search(r"\b(?:s|series|serie)\s*(\d{1,2})\b", t)
+    if m:
+        return "Apple Watch", "Apple Watch Series " + m.group(1), v
+    return None
+
+
+def det_mac(t, sec):
+    if not (re.search(r"mac ?book|\bmbp\b|\bmba\b|\bmac (air|pro|neo)\b", t) or sec == "MacBook"):
+        return None
+    if re.search(r"\bneo\b", t):
+        tam = re.search(r"\b(13|14|15)\b(?!\s*(?:gb|/|\+))", t)
+        rs = re.search(r"\b(8|12|16)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb)", t)
+        v = (f"{rs.group(1)} GB · " + (rs.group(2) + " GB" if rs.group(2).isdigit() else "1 TB")) if rs else ""
+        return "MacBook", "MacBook Neo" + (f' {tam.group(1)}"' if tam else ""), v
+    linha = "Pro" if re.search(r"\bpro\b|\bmbp\b", t.replace("m4 pro", "").replace("m5 pro", "")) else "Air"
+    chip = re.search(r"\bm([1-9])(?:\s*(pro|max))?\b", t)
+    if chip and not chip.group(2) and "maxchip" in t:
+        chip = re.search(r"\bm([1-9])(?:\s*(pro|max)|(?=.*max)()())", t + " max") if False else chip
+        maxchip = True
+    else:
+        maxchip = False
+    tam = re.search(r"\b(13|14|15|16)\s*(?:\"|'|pol\w*|inch\w*|in\b)", t) or re.search(r"\b(13|14|15|16)\b(?!\s*(?:gb|/|\+))", t)
+    ram_ssd = re.search(r"\b(8|16|18|24|32|36|48|64)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb|2\s*tb|1t|2t)", t)
+    if not ram_ssd:
+        ram = re.search(r"\b(8|16|18|24|32|36|48|64)\s*gb\b", t)
+        ssd = re.search(r"\b(256|512)\s*(?:gb|ssd)?\b|\b([12])\s*tb\b", t)
+    if not chip:
+        return None
+    nome = f"MacBook {linha}" + (f' {tam.group(1)}"' if tam else "") + f" M{chip.group(1)}" + (f" {chip.group(2).title()}" if chip.group(2) else (" Max" if maxchip else ""))
+    if ram_ssd:
+        s = ram_ssd.group(2).replace(" ", "").upper().replace("TB", " TB").replace("1T", "1 TB").replace("2T", "2 TB")
+        v = f"{ram_ssd.group(1)} GB · {s if 'TB' in s else s + ' GB'}"
+    else:
+        partes = []
+        if ram:
+            partes.append(ram.group(1) + " GB")
+        if ssd:
+            partes.append((ssd.group(1) + " GB") if ssd.group(1) else (ssd.group(2) + " TB"))
+        v = " · ".join(partes)
+    return "MacBook", nome, v
+
+
+def det_mac_desktop(t, sec):
+    m = re.search(r"mac ?(mini|studio)|\bimac\b", t)
+    if not m:
+        return None
+    chip = re.search(r"\bm([1-6])(?:\s*(pro|max|ultra))?\b", t)
+    nome = ("Mac " + m.group(1).title()) if m.group(1) else "iMac"
+    if chip:
+        nome += f" M{chip.group(1)}" + (f" {chip.group(2).title()}" if chip.group(2) else "")
+    if not m.group(1) and re.search(r"\b24\b\s*(?:\"|pol)", t):
+        nome = nome.replace("iMac", 'iMac 24"')
+    rs = re.search(r"\b(8|16|24|32|36|48|64)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb|2\s*tb)", t)
+    v = f"{rs.group(1)} GB · " + (rs.group(2).replace(" ", "").upper().replace("TB", " TB") if "t" in rs.group(2) else rs.group(2) + " GB") if rs else ""
+    return "Mac", nome, v
+
+
+def det_ipad(t, sec):
+    if not re.search(r"\bipad", t):
+        return None
+    tipo = next((x for x in ("pro", "air", "mini") if re.search(r"\b" + x + r"\b", t)), "")
+    chip = re.search(r"\b(m[1-5]|a1[5-9](?: pro)?)\b", t)
+    tam = re.search(r"\b(10\.9|11|12\.9|13)\s*(?:\"|'|pol\w*)?", t)
+    ger = re.search(r"\b(\d{1,2})\s*(?:a|ª|th)?\s*(?:geracao|gen)\b", t)
+    arm = armazenamento(t)
+    cel = "Wi-Fi + Cellular" if re.search(r"cel|lte|5g|4g|chip", t) else "Wi-Fi"
+    nome = "iPad" + (" " + tipo.title() if tipo else "")
+    if tam and tipo != "mini":
+        nome += f' {tam.group(1)}"'
+    if not chip and not tipo and tam and tam.group(1) == "11":
+        nome += " A16"  # iPad 11" de entrada = chip A16
+    if chip:
+        nome += " " + chip.group(1).upper().replace(" PRO", " Pro")
+    elif ger:
+        nome += f" {ger.group(1)}ª geração"
+    if nome in ("iPad",) and not arm:
+        return None
+    return "iPad", nome, ((arm + " ") if arm else "") + cel
+
+
+def det_iphone(t, sec):
+    tem_word = bool(re.search(r"\biphone|\biph\b|\bip\b", t)) or sec == "iPhone"
+    if tem_word and re.search(r"\bduo\b", t):
+        return "iPhone", "iPhone Duo", None
+    if tem_word and re.search(r"\bfold\b", t):
+        return "iPhone", "iPhone Fold", None
+    if re.search(r"\biphone ?air\b", t) or (tem_word and re.search(r"\bair\b", t)):
+        return "iPhone", "iPhone Air", None
+    m = re.search(r"\b(1[1-9])\s*(e\b|pro ?max|promax|\bpm\b|pro\b|plus\b|mini\b)?", t)
+    if not m:
+        return None
+    var = (m.group(2) or "").strip()
+    if not var and not tem_word:
+        return None
+    if not tem_word and var == "e":
+        return None
+    mapa = {"e": "e", "pro max": " Pro Max", "promax": " Pro Max", "pm": " Pro Max", "pro": " Pro", "plus": " Plus", "mini": " mini"}
+    return "iPhone", f"iPhone {m.group(1)}{mapa.get(var, '')}", None
+
+
+def det_carregador(t, sec):
+    if re.search(r"usb ?c ?/ ?(lightning|usb ?c)", t) and not re.search(r"\bfonte\b", t):
+        t = "cabo " + t
+    if not re.search(r"\bfonte|carregador|charger|\bcabo\b|\bcable\b|adaptador|power ?adapter|magsafe charger|carregador magsafe", t):
+        return None
+    w = re.search(r"\b(\d{1,3})\s*w\b", t)
+    m = re.search(r"\b([12])\s*m(?:etros?)?\b", t)
+    if "magsafe" in t and not re.search(r"\bfonte\b", t):
+        return "Carregadores", "Carregador MagSafe", (m.group(1) + " m") if m else ""
+    if re.search(r"\bcabo\b|\bcable\b", t):
+        tipo = "USB-C para Lightning" if "lightning" in t else ("USB-C" if re.search(r"usb ?c|tipo c", t) else "")
+        q = " original China" if "china" in t else (" original Apple" if "original" in t else (" primeira linha" if re.search(r"primeira linha|\b1 ?a? linha", t) else ""))
+        return "Carregadores", ("Cabo " + tipo).strip() + q, ((m.group(1) + " m") if m else "")
+    q = " original China" if "china" in t else (" original Apple" if "original" in t else (" Foxconn" if re.search(r"fox ?co", t) else (" primeira linha" if re.search(r"primeira linha|\b1 ?a? linha", t) else "")))
+    tipo = " USB-C" if re.search(r"usb ?c|tipo c", t) else (" USB" if re.search(r"usb|ubs", t) else "")
+    return "Carregadores", "Fonte" + tipo + (f" {w.group(1)}W" if w else "") + q, ""
+
+
+def det_acessorio(t, sec):
+    if "pencil" in t:
+        if re.search(r"\bpro\b", t):
+            return "Acessórios", "Apple Pencil Pro", ""
+        if re.search(r"usb ?c", t):
+            return "Acessórios", "Apple Pencil (USB-C)", ""
+        m = re.search(r"\b([12])\b|(\d)\s*(?:a|ª)\s*gera", t)
+        return "Acessórios", "Apple Pencil" + (f" {(m.group(1) or m.group(2))}ª geração" if m else ""), ""
+    for rx, nome in ((r"magic ?mouse|apple mouse", "Magic Mouse"), (r"magic ?trackpad|\btrackpad", "Magic Trackpad"), (r"magic ?keyboard", "Magic Keyboard"), (r"air ?tag", "AirTag")):
+        if re.search(rx, t):
+            v = ""
+            if nome == "AirTag":
+                v = "pacote com 4" if re.search(r"\b4\b|kit|pack|pacote", t) else "unidade"
+            if nome == "Magic Keyboard" and "ipad" in t:
+                nome = "Magic Keyboard para iPad" + (" Pro" if "pro" in t else (" Air" if "air" in t else ""))
+            return "Acessórios", nome, v
+    return None
+
+
+DETS = [det_carregador, det_acessorio, det_airpods, det_watch, det_mac_desktop, det_mac, det_ipad, det_iphone]
+SEC_RX = [("Ray-Ban Meta", r"ray ?ban"), ("Carregadores", r"\bfonte|\bcabo\b|carregador"), ("Acessórios", r"pencil|magic|air ?tag"), ("Mac", r"mac ?(mini|studio)|\bimac\b"), ("AirPods", r"air ?pods?"), ("Apple Watch", r"watch"), ("MacBook", r"mac ?book"), ("iPad", r"\bipad"), ("iPhone", r"iphone")]
+
+
+def _titulo(txt):
+    esp = {"dji": "DJI", "poco": "POCO", "promax": "Pro Max", "pro": "Pro", "max": "Max", "se": "SE", "rc": "RC", "gt": "GT"}
+    out = []
+    for w in txt.split():
+        if re.fullmatch(r"\d+[gs]", w):
+            out.append(w.upper())
+        elif w in esp:
+            out.append(esp[w])
+        elif re.fullmatch(r"[a-z]\d+\w*", w):
+            out.append(w.upper())
+        else:
+            out.append(w[:1].upper() + w[1:])
+    return " ".join(out)
+
+
+def det_xiaomi(t, sec):
+    if not re.search(r"\bxiaomi|\bredmi|\bpoco\b", t):
+        return None
+    m = re.search(r"\b(\d{1,2})\s*/\s*(\d{2,4})\b", t)
+    antes = t[:m.start()] if m else t
+    depois = t[m.end():] if m else ""
+    antes = re.sub(r"^.*?(?=xiaomi|redmi|poco)", "", antes)
+    for rx, _ in CORES:
+        antes = re.sub(r"\b(?:" + rx + r")\b", " ", antes)
+    extra = " ".join(re.findall(r"\b\d+g\b", depois))
+    nome = _titulo(re.sub(r"\s+", " ", (antes + " " + extra)).strip())
+    if not nome.lower().startswith("xiaomi"):
+        nome = "Xiaomi " + nome
+    v = f"{m.group(1)} GB · {m.group(2)} GB" if m else ""
+    return "Xiaomi", nome, v
+
+
+def det_drone(t, sec):
+    m = re.search(r"\bdji\b(.*)", t)
+    if not m:
+        return None
+    txt = re.sub(r"[^a-z0-9 ]", " ", "dji" + m.group(1))
+    for rx, _ in CORES:
+        txt = re.sub(r"\b(?:" + rx + r")\b", " ", txt)
+    return "Drones", _titulo(re.sub(r"\s+", " ", txt).strip()), ""
+
+
+def det_rayban(t, sec):
+    m = re.search(r"\b(rw\d{4})\b\s*(g\d)?\s*([a-z/]+)?", t)
+    if not m:
+        return None
+    nome = "Ray-Ban Meta" + (f" Gen {m.group(2)[1:]}" if m.group(2) else "")
+    v = m.group(1).upper() + (f" · {m.group(3).upper()}" if m.group(3) else "")
+    return "Ray-Ban Meta", nome, v
+
+
+NAO_APPLE = re.compile(r"hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
+DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
+
+
+def detectar(t, sec):
+    for f in DETS_EXTRA:
+        r = f(t, None)
+        if r:
+            return r
+    if NAO_APPLE.search(t):
+        return None
+    for f in DETS:
+        r = f(t, sec if f is det_iphone else None)
+        if r:
+            cat, nome, v = r
+            if cat == "iPhone":
+                v = armazenamento(t)
+                if not v:
+                    return None
+            return cat, nome, v
+    return None
+
+
+def ler_lista(fornecedor, texto):
+    itens, ignoradas, usados = [], [], []
+    sec, cab = None, ""
+    ultimo = None
+    for bruta in texto.splitlines():
+        if not bruta.strip():
+            continue
+        t = norm(bruta)
+        if re.search(r"\b\d{1,2}/\d{1,2}/\d{2,4}\b|\bandar\b", t):
+            continue
+        preco, sem_preco = extrair_preco(t)
+        if preco is None:
+            if ultimo is not None and ultimo["c"] == "Drones" and bruta.strip().startswith("✔"):
+                extra = re.sub(r"[^\wÀ-ÿ ,.+()-]", "", bruta).strip()
+                extra = re.sub(r"\(?\s*\bx\s*(\d+)\s*minutos\s*\)?", r" (\1 min)", extra, flags=re.I).replace("  ", " ")
+                ultimo["v"] = (ultimo["v"] + " · " if ultimo["v"] else "") + extra
+                continue
+            if ultimo is not None and re.search(r"garantia expirada", t):
+                ultimo["obs"] = "Lacrado, garantia Apple expirada"
+                continue
+            if ultimo is not None and cores(t):
+                resto = t
+                for rx, _ in CORES:
+                    resto = re.sub(r"\b(?:" + rx + r")\b", " ", resto.replace("-", " "))
+                if not re.search(r"[a-z0-9]", resto):
+                    ultimo["cores"] = sorted(set(ultimo["cores"]) | set(cores(t)))
+                    continue
+            if USADO.search(t):
+                sec, cab, ultimo = None, sem_preco, None
+                continue
+            r = detectar(sem_preco, None)
+            if r:
+                sec, cab, ultimo = r[0], sem_preco, None
+                continue
+            for c, rx in SEC_RX:
+                if re.search(rx, t):
+                    sec, cab, ultimo = c, sem_preco, None
+                    break
+            else:
+                if "*" in bruta or re.match(r"^[^\w(\[\s]", bruta.strip()):
+                    sec, cab, ultimo = None, sem_preco, None
+            continue
+        if USADO.search(t) or (cab and USADO.search(cab)):
+            usados.append(bruta.strip())
+            ultimo = None
+            continue
+        if NAO_APPLE.search(sem_preco):
+            ignoradas.append(bruta.strip())
+            ultimo = None
+            continue
+        r = detectar(sem_preco, None) or (detectar(sem_preco, sec) if sec == "iPhone" else None) or (detectar(cab + " " + sem_preco, sec) if cab else None)
+        if not r:
+            ignoradas.append(bruta.strip())
+            ultimo = None
+            continue
+        cat, nome, v = r
+        if cat == "Carregadores" and "china" in cab and "original" in sem_preco and "China" not in nome:
+            nome = nome.replace(" original Apple", "") + " original China"
+        if cat == "iPhone":
+            sim = None
+            for ctx in (sem_preco, cab):
+                if re.search(r"\bchip\b|fisico|anatel", ctx):
+                    sim = "chip físico"; break
+                if re.search(r"\besim\b", ctx):
+                    sim = "eSIM"; break
+            if sim:
+                v = f"{v} · {sim}"
+        ultimo = {"forn": fornecedor, "c": cat, "n": re.sub(r"\s+", " ", nome).strip(), "v": v or "", "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
+        itens.append(ultimo)
+    return itens, ignoradas, usados
+
+
+def chave_margem(cat, nome):
+    if cat == "iPhone":
+        g = re.search(r"iPhone (\d{2})", nome)
+        return "iPhone 15 ou anterior" if g and int(g.group(1)) < 16 else "iPhone 16 ao 18"
+    if cat == "Mac":
+        return "MacBook"
+    if cat == "iPad":
+        return "iPad Air/Pro/mini" if re.search(r"\b(Air|Pro|mini)\b", nome) else "iPad (linha de entrada)"
+    if cat == "Apple Watch":
+        return "Apple Watch Ultra" if "Ultra" in nome else "Apple Watch (demais)"
+    return cat
+
+
+def ler_seminovos(fornecedor, texto):
+    """Lista de seminovos: blocos com modelo/armazenamento/grade, linha de bateria, avisos e linhas de cor com preço."""
+    itens, ignoradas = [], []
+    bloco = None
+    ultimo = None
+    for bruta in texto.splitlines():
+        if not bruta.strip():
+            continue
+        t = norm(bruta)
+        preco, sem_preco = extrair_preco(t)
+        mod = detectar(sem_preco, None)
+        if mod and mod[0] == "iPhone":
+            g = re.search(r"grade\s*([abc]\+?)", t)
+            bloco = {"n": mod[1], "arm": armazenamento(sem_preco) or "", "grade": g.group(1).upper() if g else "", "bat": "", "obs": ""}
+            ultimo = None
+        if preco is None:
+            b = re.search(r"bateria\D*(\d{2,3})\s*%", t)
+            if b and bloco:
+                bloco["bat"] = b.group(1) + ("%" if b.group(1) == "100" else "%+")
+            elif bloco and ("⚠" in bruta or re.search(r"\bcom (detalhe|mensagem|marca|risco)|\bsem (face|true)|\btrocad", t)):
+                txt = re.sub(r"[^\wÀ-ÿ ,.+%-]", "", bruta).strip()
+                if re.search(r"mensagem", t):
+                    txt = "Exibe aviso de peça não original no iOS"
+                elif re.search(r"com detalhe", t):
+                    txt = "Com detalhes de uso na carcaça ou tela"
+                bloco["obs"] = txt[:1].upper() + txt[1:]
+            elif ultimo is not None and not ultimo["cores"] and cores(t):
+                ultimo["cores"] = cores(t)
+            continue
+        if not bloco:
+            ignoradas.append(bruta.strip()); continue
+        partes = [bloco["arm"]] + ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"Bateria {bloco['bat']}"] if bloco["bat"] else [])
+        ultimo = {"forn": fornecedor, "c": "Seminovos", "n": bloco["n"], "v": " · ".join(x for x in partes if x),
+                  "obs": bloco["obs"], "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
+        itens.append(ultimo)
+    return itens, ignoradas
+
+
+def aplicar_margem(custo, cat, cfg, nome=""):
+    cats = cfg.get("categorias", {})
+    m = cats.get(chave_margem(cat, nome)) or cats.get(cat) or cfg.get("padrao", {"tipo": "%", "valor": 10})
+    if m["tipo"] == "%":
+        p = custo * (1 + m["valor"] / 100)
+    elif m["tipo"] == "x":
+        p = custo * m["valor"]
+    else:
+        p = custo + m["valor"]
+    if cfg.get("arredondar_final_9", True):
+        p = math.ceil((p + 1) / 10) * 10 - 1
+    return int(round(p)), m
+
+
+def arm_ordem(v):
+    m = re.search(r"(\d+)\s*(GB|TB)", v or "")
+    return (int(m.group(1)) * (1024 if m.group(2) == "TB" else 1)) if m else 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--listas", help="pasta com listas de lacrados (novos)")
+    ap.add_argument("--seminovos", help="pasta com listas de seminovos")
+    ap.add_argument("--margens", required=True)
+    ap.add_argument("--base", required=True)
+    ap.add_argument("--saida", required=True)
+    ap.add_argument("--data")
+    a = ap.parse_args()
+    cfg = json.load(open(a.margens, encoding="utf-8"))
+    base = json.load(open(a.base, encoding="utf-8"))
+    out = Path(a.saida); out.mkdir(parents=True, exist_ok=True)
+
+    todos, ign, usados = [], {}, {}
+    arquivos = sorted(Path(a.listas).glob("*.txt")) if a.listas else []
+    arq_semi = sorted(Path(a.seminovos).glob("*.txt")) if a.seminovos else []
+    if not arquivos and not arq_semi:
+        sys.exit("Nenhuma lista .txt encontrada")
+    for f in arquivos:
+        it, ig, us = ler_lista(f.stem, f.read_text(encoding="utf-8", errors="ignore"))
+        todos += it; ign[f.stem] = ig; usados[f.stem] = us
+    for f in arq_semi:
+        it, ig = ler_seminovos(f.stem, f.read_text(encoding="utf-8", errors="ignore"))
+        todos += it; ign[f.stem + " (seminovos)"] = ig
+
+    grupos = defaultdict(list)
+    for it in todos:
+        grupos[(it["c"], it["n"], it["v"], it.get("obs", ""))].append(it)
+
+    site, rel = [], []
+    for (c, n, v, obs), its in grupos.items():
+        minimo = min(i["custo"] for i in its)
+        melhores = [i for i in its if i["custo"] == minimo]
+        cores_min = sorted({cor for i in melhores for cor in i["cores"]})
+        preco, m = aplicar_margem(minimo, c, cfg, n)
+        item = {"c": c, "n": n, "v": v, "p": preco}
+        if cores_min:
+            item["cores"] = cores_min
+        if obs:
+            item["obs"] = obs
+        site.append(item)
+        por_forn = {}
+        for i in sorted(its, key=lambda x: x["custo"]):
+            por_forn.setdefault(i["forn"], i["custo"])
+        rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": minimo, "forn": ", ".join(sorted({i["forn"] for i in melhores})),
+                    "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - minimo,
+                    "outros": "; ".join(f"{k}: {v2}" for k, v2 in por_forn.items()), "cores": ", ".join(cores_min),
+                    "outras_cores": "; ".join(f'{"/".join(i["cores"]) or "s/ cor"} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > minimo and i["cores"])})
+
+    ordem_nome = defaultdict(int)
+    for s in site:
+        ordem_nome[s["n"]] = max(ordem_nome[s["n"]], s["p"])
+    chave = lambda s: (CATS.index(s["c"]) if s["c"] in CATS else 99, -ordem_nome[s["n"]], s["n"], arm_ordem(s["v"]), s["v"])
+    site.sort(key=chave); rel.sort(key=chave)
+
+    hoje = a.data or datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
+    # categorias sem lista nova nesta rodada ficam como estavam no site
+    manter = [i for i in base.get("itens", []) if (not arquivos and i["c"] != "Seminovos") or (not arq_semi and i["c"] == "Seminovos")]
+    if base.get("exemplo"):
+        manter = []
+    site = sorted(site + manter, key=chave)
+    base["itens"] = site
+    if arquivos:
+        base["atualizado"] = hoje
+    if arq_semi:
+        base["atualizado_seminovos"] = hoje
+    base["exemplo"] = bool(cfg.get("margens_de_exemplo", False))
+    json.dump(base, open(out / "prices.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    with open(out / "relatorio.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f, delimiter=";")
+        w.writerow(["Categoria", "Modelo", "Variação", "Cores (mais barato)", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Outras cores mais caras"])
+        for r in rel:
+            w.writerow([r["c"], r["n"], r["v"], r["cores"], r["forn"], r["custo"], r["margem"], r["preco"], r["lucro"], r["outros"], r["outras_cores"]])
+
+    resumo = {"data": hoje, "fornecedores": [f.stem for f in arquivos + arq_semi], "linhas_lidas": len(todos), "modelos_no_site": len(site),
+              "nao_reconhecidas": ign, "seminovos_ignorados": usados, "relatorio": rel}
+    json.dump(resumo, open(out / "resumo.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{len(arquivos) + len(arq_semi)} fornecedores | {len(todos)} linhas reconhecidas | {len(site)} modelos no site")
+    for k, v in ign.items():
+        if v:
+            print(f"\n[{k}] linhas não reconhecidas ({len(v)}):"); [print("  -", x) for x in v]
+    for k, v in usados.items():
+        if v:
+            print(f"\n[{k}] seminovos/vitrine ignorados: {len(v)}")
+
+
+if __name__ == "__main__":
+    main()
