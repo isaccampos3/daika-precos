@@ -62,6 +62,33 @@
   {
    "c": "iPhone",
    "n": "iPhone Duo",
+   "v": "256 GB",
+   "p": 15050,
+   "cores": [
+    "Night Sky"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "256 GB",
+   "p": 15100,
+   "cores": [
+    "Star White"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "256 GB",
+   "p": 15700,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
    "v": "512 GB",
    "p": 16050,
    "cores": [
@@ -71,10 +98,37 @@
   {
    "c": "iPhone",
    "n": "iPhone Duo",
+   "v": "512 GB",
+   "p": 16850,
+   "cores": [
+    "Night Sky"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
    "v": "1 TB",
    "p": 20800,
    "cores": [
     "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "1 TB",
+   "p": 21600,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "1 TB",
+   "p": 21700,
+   "cores": [
+    "Star White"
    ]
   },
   {
@@ -95,11 +149,49 @@
   {
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
+   "v": "256 GB",
+   "p": 9280,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB",
+   "p": 9300,
+   "cores": [
+    "Azul",
+    "Branco",
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB",
+   "p": 9450,
+   "cores": [
+    "Bordô"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
    "v": "256 GB · chip físico",
    "p": 10899,
    "cores": [
     "Prata",
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB · chip físico",
+   "p": 11199,
+   "cores": [
+    "Bordô"
    ]
   },
   {
@@ -124,11 +216,65 @@
   {
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 10700,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 10790,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 10800,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 11000,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 11050,
+   "cores": [
+    "Bordô"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
    "v": "512 GB · chip físico",
    "p": 13199,
    "cores": [
     "Branco",
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB · chip físico",
+   "p": 13299,
+   "cores": [
+    "Bordô"
    ]
   },
   {
@@ -144,7 +290,21 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "1 TB",
-   "p": 13800
+   "p": 13800,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "1 TB",
+   "p": 14499,
+   "cores": [
+    "Bordô",
+    "Prata",
+    "Preto"
+   ]
   },
   {
    "c": "iPhone",
@@ -153,6 +313,26 @@
    "p": 8800,
    "cores": [
     "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "256 GB",
+   "p": 8850,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "256 GB",
+   "p": 8980,
+   "cores": [
+    "Bordô",
+    "Prata"
    ]
   },
   {
@@ -168,6 +348,15 @@
   {
    "c": "iPhone",
    "n": "iPhone 18 Pro",
+   "v": "256 GB · eSIM",
+   "p": 8900,
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
    "v": "512 GB",
    "p": 10150,
    "cores": [
@@ -177,8 +366,21 @@
   {
    "c": "iPhone",
    "n": "iPhone 18 Pro",
+   "v": "512 GB",
+   "p": 10450,
+   "cores": [
+    "Bordô"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
    "v": "1 TB",
-   "p": 13000
+   "p": 13000,
+   "cores": [
+    "Azul",
+    "Bordô"
+   ]
   },
   {
    "c": "iPhone",
@@ -187,6 +389,25 @@
    "p": 8100,
    "cores": [
     "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB",
+   "p": 8400,
+   "cores": [
+    "Azul-profundo"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB",
+   "p": 8649,
+   "cores": [
+    "Branco",
+    "Prata"
    ]
   },
   {
@@ -202,6 +423,15 @@
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
+   "v": "256 GB · chip físico",
+   "p": 8950,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
    "v": "256 GB · eSIM",
    "p": 8150,
    "cores": [
@@ -211,8 +441,38 @@
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
+   "v": "256 GB · eSIM",
+   "p": 8600,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
    "v": "512 GB",
-   "p": 9400
+   "p": 9400,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB",
+   "p": 9650,
+   "cores": [
+    "Azul-profundo"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB",
+   "p": 9699,
+   "cores": [
+    "Prata"
+   ]
   },
   {
    "c": "iPhone",
@@ -226,10 +486,28 @@
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
+   "v": "512 GB · chip físico",
+   "p": 10299,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
    "v": "512 GB · eSIM",
    "p": 9350,
    "cores": [
     "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 9400,
+   "cores": [
+    "Azul"
    ]
   },
   {
@@ -265,6 +543,26 @@
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro",
+   "v": "256 GB",
+   "p": 8200,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "256 GB",
+   "p": 8299,
+   "cores": [
+    "Azul-profundo",
+    "Branco",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
    "v": "256 GB · chip físico",
    "p": 8900,
    "cores": [
@@ -276,7 +574,10 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "512 GB",
-   "p": 9600
+   "p": 9600,
+   "cores": [
+    "Laranja"
+   ]
   },
   {
    "c": "iPhone",
@@ -298,6 +599,15 @@
     "Azul",
     "Dourado",
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Air",
+   "v": "256 GB",
+   "p": 6550,
+   "cores": [
+    "Prata"
    ]
   },
   {
@@ -352,6 +662,24 @@
   {
    "c": "iPhone",
    "n": "iPhone 16 Plus",
+   "v": "128 GB",
+   "p": 6100,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16 Plus",
+   "v": "128 GB",
+   "p": 6150,
+   "cores": [
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16 Plus",
    "v": "256 GB",
    "p": 6650,
    "cores": [
@@ -373,12 +701,71 @@
   {
    "c": "iPhone",
    "n": "iPhone 17",
+   "v": "256 GB",
+   "p": 6150,
+   "cores": [
+    "Branco",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17",
    "v": "256 GB · chip físico",
    "p": 6100,
    "cores": [
     "Branco",
     "Preto",
     "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17e",
+   "v": "256 GB",
+   "p": 5399,
+   "cores": [
+    "Branco",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17e",
+   "v": "256 GB",
+   "p": 5499,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16",
+   "v": "128 GB",
+   "p": 5050,
+   "cores": [
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16",
+   "v": "128 GB",
+   "p": 5150,
+   "cores": [
+    "Branco",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16",
+   "v": "128 GB",
+   "p": 5450,
+   "cores": [
+    "Rosa"
    ]
   },
   {
@@ -393,10 +780,37 @@
   {
    "c": "iPhone",
    "n": "iPhone 15",
+   "v": "128 GB",
+   "p": 4200,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "128 GB",
+   "p": 4350,
+   "cores": [
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
    "v": "128 GB · chip físico",
    "p": 4200,
    "cores": [
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "128 GB · chip físico",
+   "p": 4250,
+   "cores": [
+    "Azul"
    ]
   },
   {
@@ -419,26 +833,6 @@
   },
   {
    "c": "iPhone",
-   "n": "iPhone 17e",
-   "v": "256 GB",
-   "p": 5399,
-   "cores": [
-    "Branco",
-    "Rosa"
-   ]
-  },
-  {
-   "c": "iPhone",
-   "n": "iPhone 16",
-   "v": "128 GB",
-   "p": 5050,
-   "cores": [
-    "Azul",
-    "Verde"
-   ]
-  },
-  {
-   "c": "iPhone",
    "n": "iPhone 15 Plus",
    "v": "256 GB",
    "p": 4900,
@@ -450,7 +844,19 @@
    "c": "iPhone",
    "n": "iPhone 16e",
    "v": "128 GB",
-   "p": 3900
+   "p": 3900,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16e",
+   "v": "128 GB",
+   "p": 4299,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "iPhone",
@@ -463,9 +869,21 @@
   },
   {
    "c": "iPhone",
+   "n": "iPhone 16e",
+   "v": "256 GB",
+   "p": 4350,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPhone",
    "n": "iPhone 13",
    "v": "128 GB",
-   "p": 3850
+   "p": 3850,
+   "cores": [
+    "Branco"
+   ]
   },
   {
    "c": "Seminovos",
@@ -508,9 +926,75 @@
   {
    "c": "Seminovos",
    "n": "iPhone 16 Pro Max",
+   "v": "256 GB",
+   "p": 6050,
+   "cores": [
+    "Titânio-deserto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16 Pro Max",
    "v": "512 GB",
    "p": 5650,
    "cores": [
+    "Titânio-deserto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "256 GB",
+   "p": 4500,
+   "cores": [
+    "Natural",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "256 GB",
+   "p": 5100,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "512 GB",
+   "p": 4500,
+   "cores": [
+    "Azul",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "512 GB",
+   "p": 5200,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16 Pro",
+   "v": "128 GB",
+   "p": 4700,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16 Pro",
+   "v": "128 GB",
+   "p": 5050,
+   "cores": [
+    "Natural",
     "Titânio-deserto"
    ]
   },
@@ -523,15 +1007,6 @@
     "Azul",
     "Preto",
     "Rosa"
-   ]
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 16 Pro",
-   "v": "128 GB",
-   "p": 4700,
-   "cores": [
-    "Preto"
    ]
   },
   {
@@ -557,22 +1032,42 @@
   },
   {
    "c": "Seminovos",
-   "n": "iPhone 15 Pro Max",
-   "v": "256 GB",
-   "p": 4500,
+   "n": "iPhone 14 Pro Max",
+   "v": "128 GB",
+   "p": 3500,
    "cores": [
-    "Natural",
-    "Preto"
+    "Azul",
+    "Rosa"
    ]
   },
   {
    "c": "Seminovos",
-   "n": "iPhone 15 Pro Max",
-   "v": "512 GB",
-   "p": 4500,
+   "n": "iPhone 14 Pro Max",
+   "v": "128 GB",
+   "p": 4100,
+   "cores": [
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro Max",
+   "v": "128 GB",
+   "p": 2850,
    "cores": [
     "Azul",
-    "Rosa"
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro Max",
+   "v": "128 GB",
+   "p": 3850,
+   "cores": [
+    "Prata",
+    "Verde"
    ]
   },
   {
@@ -597,16 +1092,6 @@
   },
   {
    "c": "Seminovos",
-   "n": "iPhone 14 Pro Max",
-   "v": "128 GB",
-   "p": 3500,
-   "cores": [
-    "Azul",
-    "Rosa"
-   ]
-  },
-  {
-   "c": "Seminovos",
    "n": "iPhone 13 Pro",
    "v": "128 GB",
    "p": 3000,
@@ -626,21 +1111,21 @@
   },
   {
    "c": "Seminovos",
-   "n": "iPhone 14 Plus",
-   "v": "128 GB",
-   "p": 3100,
+   "n": "iPhone 13 Pro",
+   "v": "256 GB",
+   "p": 3500,
    "cores": [
+    "Azul",
     "Preto"
    ]
   },
   {
    "c": "Seminovos",
-   "n": "iPhone 13 Pro Max",
+   "n": "iPhone 14 Plus",
    "v": "128 GB",
-   "p": 2850,
+   "p": 3100,
    "cores": [
-    "Azul",
-    "Roxo"
+    "Preto"
    ]
   },
   {
@@ -677,6 +1162,15 @@
    "p": 15199,
    "cores": [
     "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5",
+   "v": "16 GB · 1 TB",
+   "p": 15399,
+   "cores": [
+    "Preto"
    ]
   },
   {
@@ -730,6 +1224,15 @@
   },
   {
    "c": "MacBook",
+   "n": "MacBook Pro 16\" M4 Pro",
+   "v": "48 GB · 1 TB",
+   "p": 31499,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
    "n": "MacBook Pro 16\" M5 Pro",
    "v": "24 GB · 1 TB",
    "p": 20800,
@@ -751,6 +1254,15 @@
    "p": 18400,
    "cores": [
     "Branco"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5 Pro",
+   "v": "24 GB · 1 TB",
+   "p": 18500,
+   "cores": [
+    "Preto"
    ]
   },
   {
@@ -810,6 +1322,15 @@
   {
    "c": "MacBook",
    "n": "MacBook Air 13\" M5",
+   "v": "16 GB · 512 GB",
+   "p": 10050,
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
    "v": "24 GB · 1 TB",
    "p": 13650,
    "cores": [
@@ -830,6 +1351,24 @@
   {
    "c": "MacBook",
    "n": "MacBook Air 13\" M5",
+   "v": "512 GB",
+   "p": 9249,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "512 GB",
+   "p": 9499,
+   "cores": [
+    "Azul-céu"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
    "v": "1 TB",
    "p": 11699,
    "cores": [
@@ -838,9 +1377,23 @@
   },
   {
    "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "1 TB",
+   "p": 14499,
+   "cores": [
+    "Azul-céu",
+    "Estelar"
+   ]
+  },
+  {
+   "c": "MacBook",
    "n": "MacBook Air M5",
    "v": "",
-   "p": 10400
+   "p": 10400,
+   "cores": [
+    "Estelar",
+    "Prata"
+   ]
   },
   {
    "c": "MacBook",
@@ -855,7 +1408,10 @@
    "c": "MacBook",
    "n": "MacBook Air M3",
    "v": "",
-   "p": 9700
+   "p": 9700,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "MacBook",
@@ -864,6 +1420,17 @@
    "p": 6450,
    "cores": [
     "Citrus"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo",
+   "v": "",
+   "p": 6650,
+   "cores": [
+    "Azul",
+    "Prata",
+    "Rosa"
    ]
   },
   {
@@ -896,10 +1463,48 @@
   {
    "c": "MacBook",
    "n": "MacBook Neo 13\"",
+   "v": "",
+   "p": 6499,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo 13\"",
+   "v": "",
+   "p": 6549,
+   "cores": [
+    "Prata",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo 13\"",
+   "v": "",
+   "p": 6699,
+   "cores": [
+    "Citrus",
+    "Índigo"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo 13\"",
    "v": "8 GB · 256 GB",
    "p": 6550,
    "cores": [
     "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo 13\"",
+   "v": "8 GB · 256 GB",
+   "p": 6700,
+   "cores": [
+    "Rosa"
    ]
   },
   {
@@ -919,6 +1524,15 @@
    "cores": [
     "Azul",
     "Verde"
+   ]
+  },
+  {
+   "c": "Mac",
+   "n": "iMac 24\" M4",
+   "v": "16 GB · 256 GB",
+   "p": 14300,
+   "cores": [
+    "Prata"
    ]
   },
   {
@@ -1004,7 +1618,10 @@
    "c": "iPad",
    "n": "iPad Pro 13\" M5",
    "v": "2 TB Wi-Fi",
-   "p": 13850
+   "p": 13850,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "iPad",
@@ -1024,6 +1641,15 @@
   {
    "c": "iPad",
    "n": "iPad Pro 11\" M5",
+   "v": "256 GB Wi-Fi",
+   "p": 9050,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 11\" M5",
    "v": "512 GB Wi-Fi + Cellular",
    "p": 10750
   },
@@ -1034,6 +1660,18 @@
    "p": 6650,
    "cores": [
     "Cinza"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M4",
+   "v": "128 GB Wi-Fi",
+   "p": 7749,
+   "cores": [
+    "Azul",
+    "Estelar",
+    "Preto",
+    "Roxo"
    ]
   },
   {
@@ -1100,6 +1738,18 @@
    "p": 5800,
    "cores": [
     "Cinza"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 11\" M4",
+   "v": "128 GB Wi-Fi",
+   "p": 5849,
+   "cores": [
+    "Azul",
+    "Estelar",
+    "Preto",
+    "Roxo"
    ]
   },
   {
@@ -1179,6 +1829,16 @@
   {
    "c": "iPad",
    "n": "iPad 11\" A16",
+   "v": "128 GB Wi-Fi",
+   "p": 3599,
+   "cores": [
+    "Amarelo",
+    "Branco"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad 11\" A16",
    "v": "256 GB Wi-Fi",
    "p": 4400,
    "cores": [
@@ -1187,9 +1847,30 @@
   },
   {
    "c": "iPad",
+   "n": "iPad 11\" A16",
+   "v": "256 GB Wi-Fi",
+   "p": 4449,
+   "cores": [
+    "Branco",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPad",
    "n": "iPad A16",
    "v": "128 GB Wi-Fi",
    "p": 3550,
+   "cores": [
+    "Amarelo",
+    "Azul",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad A16",
+   "v": "128 GB Wi-Fi",
+   "p": 3700,
    "cores": [
     "Branco"
    ]
@@ -1205,6 +1886,15 @@
   },
   {
    "c": "Apple Watch",
+   "n": "Apple Watch Ultra 4",
+   "v": "49 mm GPS + Cellular",
+   "p": 6400,
+   "cores": [
+    "Natural"
+   ]
+  },
+  {
+   "c": "Apple Watch",
    "n": "Apple Watch Ultra 3",
    "v": "49 mm GPS",
    "p": 5100
@@ -1216,6 +1906,16 @@
    "p": 5200,
    "cores": [
     "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 3",
+   "v": "49 mm GPS + Cellular",
+   "p": 5400,
+   "cores": [
+    "Azul",
+    "Natural"
    ]
   },
   {
@@ -1242,6 +1942,15 @@
   {
    "c": "Apple Watch",
    "n": "Apple Watch Series 11",
+   "v": "42 mm GPS",
+   "p": 3149,
+   "cores": [
+    "Preto-brilhante"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
    "v": "42 mm GPS + Cellular",
    "p": 3649,
    "cores": [
@@ -1254,6 +1963,24 @@
    "n": "Apple Watch Series 11",
    "v": "46 mm GPS",
    "p": 2850
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "46 mm GPS",
+   "p": 2949,
+   "cores": [
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "46 mm GPS",
+   "p": 3300,
+   "cores": [
+    "Preto-brilhante"
+   ]
   },
   {
    "c": "Apple Watch",
@@ -1273,6 +2000,26 @@
   {
    "c": "Apple Watch",
    "n": "Apple Watch Series 12",
+   "v": "42 mm GPS",
+   "p": 3200,
+   "cores": [
+    "Bronze",
+    "Cinza",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "42 mm GPS",
+   "p": 3249,
+   "cores": [
+    "Dourado-claro"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
    "v": "42 mm GPS + Cellular",
    "p": 4049,
    "cores": [
@@ -1288,6 +2035,34 @@
    "p": 3350,
    "cores": [
     "Cinza"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "46 mm GPS",
+   "p": 3549,
+   "cores": [
+    "Dourado-claro"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "46 mm GPS",
+   "p": 3600,
+   "cores": [
+    "Bronze",
+    "Dourado"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "46 mm GPS",
+   "p": 3649,
+   "cores": [
+    "Preto"
    ]
   },
   {
@@ -1316,6 +2091,15 @@
    "p": 2250,
    "cores": [
     "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 3",
+   "v": "44 mm GPS",
+   "p": 2549,
+   "cores": [
+    "Estelar"
    ]
   },
   {
@@ -1380,6 +2164,34 @@
   },
   {
    "c": "AirPods",
+   "n": "AirPods Max",
+   "v": "",
+   "p": 3400,
+   "cores": [
+    "Estelar"
+   ]
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods Max",
+   "v": "",
+   "p": 3550,
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods Max",
+   "v": "",
+   "p": 3599,
+   "cores": [
+    "Azul",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "AirPods",
    "n": "AirPods Pro 3",
    "v": "",
    "p": 1700
@@ -1438,18 +2250,27 @@
   },
   {
    "c": "Acessórios",
-   "n": "Apple Pencil (USB-C)",
-   "v": "",
-   "p": 950
-  },
-  {
-   "c": "Acessórios",
    "n": "Magic Mouse",
    "v": "",
    "p": 950,
    "cores": [
     "Branco"
    ]
+  },
+  {
+   "c": "Acessórios",
+   "n": "Magic Mouse",
+   "v": "",
+   "p": 1000,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Acessórios",
+   "n": "Apple Pencil (USB-C)",
+   "v": "",
+   "p": 950
   },
   {
    "c": "Acessórios",
@@ -1577,6 +2398,15 @@
   {
    "c": "Xiaomi",
    "n": "Xiaomi POCO X8 Pro Max 5G",
+   "v": "12 GB · 256 GB",
+   "p": 3650,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO X8 Pro Max 5G",
    "v": "12 GB · 512 GB",
    "p": 3950,
    "cores": [
@@ -1588,13 +2418,19 @@
    "c": "Xiaomi",
    "n": "Xiaomi POCO X8 Pro",
    "v": "8 GB · 256 GB",
-   "p": 3000
+   "p": 3000,
+   "cores": [
+    "Verde"
+   ]
   },
   {
    "c": "Xiaomi",
    "n": "Xiaomi POCO X8 Pro",
    "v": "12 GB · 512 GB",
-   "p": 3300
+   "p": 3300,
+   "cores": [
+    "Verde"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -1709,8 +2545,35 @@
   {
    "c": "Xiaomi",
    "n": "Xiaomi Pad 7",
+   "v": "8 GB · 256 GB",
+   "p": 2530,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Pad 7",
    "v": "12 GB · 256 GB",
    "p": 2650
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO Pad X1",
+   "v": "8 GB · 512 GB",
+   "p": 2570,
+   "cores": [
+    "Cinza"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO Pad X1",
+   "v": "8 GB · 512 GB",
+   "p": 2620,
+   "cores": [
+    "Azul"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -1734,18 +2597,12 @@
   },
   {
    "c": "Xiaomi",
-   "n": "Xiaomi POCO Pad X1",
-   "v": "8 GB · 512 GB",
-   "p": 2570,
-   "cores": [
-    "Cinza"
-   ]
-  },
-  {
-   "c": "Xiaomi",
    "n": "Xiaomi Redmi Note 15 Pro 5G",
    "v": "8 GB · 256 GB",
-   "p": 2300
+   "p": 2300,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -1797,13 +2654,19 @@
    "c": "Xiaomi",
    "n": "Xiaomi Redmi Note 15 Pro 4G",
    "v": "8 GB · 256 GB",
-   "p": 2300
+   "p": 2300,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "Xiaomi",
    "n": "Xiaomi Redmi Note 14 Pro 4G",
    "v": "8 GB · 256 GB",
-   "p": 2280
+   "p": 2280,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -1834,18 +2697,30 @@
   },
   {
    "c": "Xiaomi",
-   "n": "Xiaomi Redmi Note 15 4G",
-   "v": "8 GB · 256 GB",
-   "p": 1850
-  },
-  {
-   "c": "Xiaomi",
    "n": "Xiaomi Redmi Pad 2",
    "v": "4 GB · 128 GB",
    "p": 1600,
    "cores": [
     "Cinza",
     "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Pad 2",
+   "v": "4 GB · 128 GB",
+   "p": 1620,
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Pad 2",
+   "v": "4 GB · 128 GB",
+   "p": 1630,
+   "cores": [
+    "Prata"
    ]
   },
   {
@@ -1871,6 +2746,25 @@
   {
    "c": "Xiaomi",
    "n": "Xiaomi Redmi Pad 2",
+   "v": "8 GB · 256 GB",
+   "p": 1850,
+   "cores": [
+    "Cinza",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Pad 2",
+   "v": "8 GB · 256 GB",
+   "p": 1880,
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 15 4G",
    "v": "8 GB · 256 GB",
    "p": 1850
   },
@@ -1939,6 +2833,30 @@
   },
   {
    "c": "Xiaomi",
+   "n": "Xiaomi Redmi 15c",
+   "v": "8 GB · 256 GB",
+   "p": 1500,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi 17",
+   "v": "4 GB · 128 GB",
+   "p": 1400
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi 17",
+   "v": "4 GB · 128 GB",
+   "p": 1490,
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
    "n": "Xiaomi POCO C81 Pro",
    "v": "4 GB · 128 GB",
    "p": 1250,
@@ -1960,15 +2878,12 @@
   },
   {
    "c": "Xiaomi",
-   "n": "Xiaomi Redmi 17",
-   "v": "4 GB · 128 GB",
-   "p": 1400
-  },
-  {
-   "c": "Xiaomi",
    "n": "Xiaomi Redmi 15c 4G",
    "v": "4 GB · 128 GB",
-   "p": 1330
+   "p": 1330,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -1984,7 +2899,10 @@
    "c": "Xiaomi",
    "n": "Xiaomi Redmi A5",
    "v": "4 GB · 128 GB",
-   "p": 1300
+   "p": 1300,
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -2008,7 +2926,10 @@
    "c": "Xiaomi",
    "n": "Xiaomi POCO C71",
    "v": "4 GB · 128 GB",
-   "p": 1200
+   "p": 1200,
+   "cores": [
+    "Azul"
+   ]
   },
   {
    "c": "Xiaomi",
@@ -2034,7 +2955,11 @@
    "c": "Xiaomi",
    "n": "Xiaomi Redmi A7 4G",
    "v": "3 GB · 64 GB",
-   "p": 1140
+   "p": 1140,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
   },
   {
    "c": "Drones",
@@ -2091,6 +3016,15 @@
    "p": 3400,
    "cores": [
     "Preto"
+   ]
+  },
+  {
+   "c": "Ray-Ban Meta",
+   "n": "Ray-Ban Meta",
+   "v": "RW4012 · PRETO",
+   "p": 3600,
+   "cores": [
+    "Cinza"
    ]
   },
   {
