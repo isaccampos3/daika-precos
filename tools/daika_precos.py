@@ -744,12 +744,17 @@ def main():
 
     site, rel = [], []
     for (c, n, v, obs), its in grupos.items():
-        # UM card por modelo + variação (armazenamento, chip): preço do fornecedor mais barato,
-        # cores desse preço em "cores" e as cores que só existem mais caras em "outras".
-        custo = min(i["custo"] for i in its)
-        baratos = [i for i in its if i["custo"] == custo]
-        cores_min = sorted({cor for i in baratos for cor in i["cores"]})
-        outras = sorted({cor for i in its for cor in i["cores"]} - set(cores_min))
+        # UM card por modelo + variação (armazenamento, chip). Pedido do Isac: o card mostra o preço da COR MAIS CARA
+        # (cada cor pelo fornecedor mais barato dela); as cores mais baratas vão em "outras" (consulte).
+        por_cor = {}
+        for i in its:
+            for cor in (i["cores"] or [""]):
+                por_cor[cor] = min(por_cor.get(cor, i["custo"]), i["custo"])
+        coloridas = {k: v for k, v in por_cor.items() if k} or por_cor
+        custo = max(coloridas.values())
+        cores_min = sorted(k for k, v in coloridas.items() if v == custo and k)
+        outras = sorted(k for k, v in coloridas.items() if v < custo and k)
+        baratos = [i for i in its if i["custo"] == custo and (not cores_min or set(i["cores"]) & set(cores_min) or not i["cores"])] or [i for i in its if i["custo"] == custo]
         preco, m = aplicar_margem(custo, c, cfg, n)
         item = {"c": c, "n": n, "v": v, "p": preco}
         if cores_min:
@@ -765,7 +770,7 @@ def main():
         rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in baratos})),
                     "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - custo,
                     "outros": "; ".join(f"{k2}: {v2}" for k2, v2 in por_forn.items()), "cores": ", ".join(cores_min),
-                    "outras_cores": "; ".join(f'{"/".join(i["cores"])} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > custo and i["cores"])})
+                    "outras_cores": "; ".join(f"{k} {v}" for k, v in sorted(coloridas.items(), key=lambda x: x[1]) if k and v < custo)})
 
     # card sem variação (ex.: "MacBook Neo 13"" sem armazenamento) sai quando o mesmo modelo já tem cards com variação cobrindo as cores dele
     cores_var = defaultdict(set)
@@ -801,7 +806,7 @@ def main():
 
     with open(out / "relatorio.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["Categoria", "Modelo", "Variação", "Cores", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Outras cores mais caras"])
+        w.writerow(["Categoria", "Modelo", "Variação", "Cores", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Cores mais baratas (consulte)"])
         for r in rel:
             w.writerow([r["c"], r["n"], r["v"], r["cores"], r["forn"], r["custo"], r["margem"], r["preco"], r["lucro"], r["outros"], r["outras_cores"]])
 
