@@ -504,6 +504,9 @@ def normalizar(texto):
     t = re.sub(r"(?im)^(\W*)remi ", r"\1REDMI ", t)
     # MacBook "T14 16 RAM" = 14 polegadas, 16 GB
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(\d{1,2}) ?ram\b", r"\1GB", re.sub(r"(?i)\bT(1[3-6])\b", r'\1"', m.group(1))), t)
+    t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(8|16|18|24|32|36|48|64|96)\s?G\b", r"\1GB", m.group(1)), t)
+    # "AirPods Pro 31500" = AirPods Pro 3 por 1500
+    t = re.sub(r"(?im)(air ?pods pro) ?3(\d{3,4})\s*$", r"\1 3 \2", t)
     # iPhone escrito junto: 18PROMAX -> 18 PRO MAX
     t = re.sub(r"(?i)\b(1[1-8])\s*pro\s*max\b", r"\1 PRO MAX", t)
     t = re.sub(r"(?i)\b(1[1-8])pro\b", r"\1 PRO", t)
