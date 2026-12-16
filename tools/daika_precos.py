@@ -517,7 +517,7 @@ def _drop(lines, pad, n):
 
 
 def normalizar(texto):
-    t = texto
+    t = texto.replace("🇺🇸", " esim ")
     # milhar com vírgula: 14,499 -> 14.499 ; 10,100.00 -> 10.100,00 ; 600.00 -> 600,00
     t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})\.(\d{2})(?!\d)", r"\1.\2,\3", t)
     t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})(?![\d,.])", r"\1.\2", t)
@@ -623,7 +623,7 @@ def ler_seminovos(fornecedor, texto):
             g = re.search(r"grade\s*([abc]\+?)", t)
             dub = e_dubai or (dubai_sec and not e_eua)
             bloco = {"n": mod[1], "arm": armazenamento(sem_preco) or "", "grade": g.group(1).upper() if g else "", "bat": "",
-                     "obs": "Dubai: consulte se há peça trocada" if dub else ""}
+                     "obs": "Dubai: consulte se há peça trocada" if dub else "", "hdr": t}
             ultimo = None
         elif bloco and e_dubai and not bloco["obs"]:
             bloco["obs"] = "Dubai: consulte se há peça trocada"
@@ -643,7 +643,13 @@ def ler_seminovos(fornecedor, texto):
             continue
         if not bloco:
             ignoradas.append(bruta.strip()); continue
-        partes = [bloco["arm"]] + ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"Bateria {bloco['bat']}"] if bloco["bat"] else [])
+        sim_s = ""
+        for ctx in (sem_preco, bloco.get("hdr", "")):
+            if re.search(r"\bchip\b|fisico|anatel", ctx):
+                sim_s = "chip físico"; break
+            if re.search(r"\besim\b", ctx):
+                sim_s = "eSIM"; break
+        partes = [bloco["arm"]] + ([sim_s] if sim_s else []) + ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"Bateria {bloco['bat']}"] if bloco["bat"] else [])
         ultimo = {"forn": fornecedor, "c": "Seminovos", "n": bloco["n"], "v": " · ".join(x for x in partes if x),
                   "obs": bloco["obs"], "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
         itens.append(ultimo)
@@ -667,6 +673,40 @@ def aplicar_margem(custo, cat, cfg, nome=""):
 def arm_ordem(v):
     m = re.search(r"(\d+)\s*(GB|TB)", v or "")
     return (int(m.group(1)) * (1024 if m.group(2) == "TB" else 1)) if m else 0
+
+
+def sim_padrao(it):
+    """Todo iPhone sai com eSIM ou chip físico. Sem indicação na lista:
+    lacrado do 14 em diante (e Air, Duo, Fold) = eSIM (aparelho americano); 13 ou anterior e seminovo = chip físico."""
+    if not it["n"].startswith("iPhone") or re.search(r"eSIM|chip físico", it["v"]):
+        return
+    g = re.search(r"iPhone (\d{2})", it["n"])
+    novo = not g or int(g.group(1)) >= 14
+    sim = "eSIM" if (it["c"] == "iPhone" and novo) else "chip físico"
+    partes = [x for x in it["v"].split(" · ") if x]
+    partes.insert(1 if partes else 0, sim)
+    it["v"] = " · ".join(partes)
+
+
+TIER = [("Pro Max", 0), ("Pro", 1), ("Duo", 2), ("Fold", 2), ("Air", 3), ("Plus", 4), ("mini", 7)]
+
+
+def ordem_iphone(nome):
+    if nome.startswith("iPhone Duo") or nome.startswith("iPhone Fold"):
+        ger = 18
+    elif nome.startswith("iPhone Air"):
+        ger = 17
+    else:
+        g = re.search(r"iPhone (\d{2})", nome)
+        ger = int(g.group(1)) if g else 0
+    tier = 5
+    if re.search(r"iPhone \d{2}e\b", nome):
+        tier = 6
+    for k, v in TIER:
+        if k in nome:
+            tier = v
+            break
+    return (-ger, tier)
 
 
 def main():
@@ -699,45 +739,33 @@ def main():
         if it["n"] == "MacBook Neo":
             it["n"] = 'MacBook Neo 13"'
         it["cores"] = sorted({cor_canonica(it["n"], c) for c in it.get("cores", [])})
+        sim_padrao(it)
         grupos[(it["c"], it["n"], it["v"], it.get("obs", ""))].append(it)
 
     site, rel = [], []
-    JUNTAR_ATE = 100  # cores com preço até R$ 100 acima entram no mesmo card, pelo maior preço
     for (c, n, v, obs), its in grupos.items():
-        # 1º card: fornecedor mais barato. Cards extras: cores que só existem em fornecedor mais caro, ao preço dele.
-        niveis, cobertas = [], set()
-        for custo in sorted({i["custo"] for i in its}):
-            nivel = [i for i in its if i["custo"] == custo]
-            cores_niv = sorted({cor for i in nivel for cor in i["cores"]} - cobertas)
-            if niveis and not cores_niv:
-                continue
-            preco, m = aplicar_margem(custo, c, cfg, n)
-            niveis.append({"custo": custo, "preco": preco, "m": m, "cores": cores_niv, "forn": {i["forn"] for i in nivel}})
-            cobertas |= set(cores_niv)
-        cards = []
-        for nv in niveis:
-            if cards and nv["preco"] - cards[-1]["preco_min"] <= JUNTAR_ATE:
-                cd = cards[-1]
-                cd["cores"] = sorted(set(cd["cores"]) | set(nv["cores"]))
-                cd["preco"], cd["custo"], cd["m"] = nv["preco"], nv["custo"], nv["m"]
-                cd["forn"] |= nv["forn"]
-            else:
-                cards.append(dict(nv, preco_min=nv["preco"], cores=list(nv["cores"]), forn=set(nv["forn"])))
+        # UM card por modelo + variação (armazenamento, chip): preço do fornecedor mais barato,
+        # cores desse preço em "cores" e as cores que só existem mais caras em "outras".
+        custo = min(i["custo"] for i in its)
+        baratos = [i for i in its if i["custo"] == custo]
+        cores_min = sorted({cor for i in baratos for cor in i["cores"]})
+        outras = sorted({cor for i in its for cor in i["cores"]} - set(cores_min))
+        preco, m = aplicar_margem(custo, c, cfg, n)
+        item = {"c": c, "n": n, "v": v, "p": preco}
+        if cores_min:
+            item["cores"] = cores_min
+        if outras:
+            item["outras"] = outras
+        if obs:
+            item["obs"] = obs
+        site.append(item)
         por_forn = {}
         for i in sorted(its, key=lambda x: x["custo"]):
             por_forn.setdefault(i["forn"], i["custo"])
-        for k, cd in enumerate(cards):
-            item = {"c": c, "n": n, "v": v, "p": cd["preco"]}
-            if cd["cores"]:
-                item["cores"] = cd["cores"]
-            if obs:
-                item["obs"] = obs
-            site.append(item)
-            m = cd["m"]
-            rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": cd["custo"], "forn": ", ".join(sorted(cd["forn"])),
-                        "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": cd["preco"], "lucro": cd["preco"] - cd["custo"],
-                        "outros": "; ".join(f"{k2}: {v2}" for k2, v2 in por_forn.items()), "cores": ", ".join(cd["cores"]) + ("" if k == 0 else " (card extra: cor só em fornecedor mais caro)"),
-                        "outras_cores": ""})
+        rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in baratos})),
+                    "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - custo,
+                    "outros": "; ".join(f"{k2}: {v2}" for k2, v2 in por_forn.items()), "cores": ", ".join(cores_min),
+                    "outras_cores": "; ".join(f'{"/".join(i["cores"])} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > custo and i["cores"])})
 
     # card sem variação (ex.: "MacBook Neo 13"" sem armazenamento) sai quando o mesmo modelo já tem cards com variação cobrindo as cores dele
     cores_var = defaultdict(set)
@@ -750,7 +778,11 @@ def main():
     ordem_nome = defaultdict(int)
     for s in site:
         ordem_nome[s["n"]] = max(ordem_nome[s["n"]], s["p"])
-    chave = lambda s: (CATS.index(s["c"]) if s["c"] in CATS else 99, -ordem_nome[s["n"]], s["n"], arm_ordem(s["v"]), s["v"])
+    def chave(s):
+        cat = CATS.index(s["c"]) if s["c"] in CATS else 99
+        if s["n"].startswith("iPhone"):
+            return (cat, ordem_iphone(s["n"]), 0, s["n"], arm_ordem(s["v"]), 0 if "eSIM" in s["v"] else 1, s.get("p", s.get("preco", 0)))
+        return (cat, (0, 0), -ordem_nome[s["n"]], s["n"], arm_ordem(s["v"]), 0, s.get("p", s.get("preco", 0)))
     site.sort(key=chave); rel.sort(key=chave)
 
     hoje = a.data or datetime.now(timezone(timedelta(hours=-3))).strftime("%Y-%m-%d")
