@@ -626,8 +626,8 @@ def ler_seminovos(fornecedor, texto):
                 elif re.search(r"com detalhe", t):
                     txt = "Com detalhes de uso na carcaça ou tela"
                 bloco["obs"] = txt[:1].upper() + txt[1:]
-            elif ultimo is not None and not ultimo["cores"] and cores(t):
-                ultimo["cores"] = cores(t)
+            elif ultimo is not None and cores(t) and _so_cor(t):
+                ultimo["cores"] = sorted(set(ultimo["cores"]) | set(cores(t)))
             continue
         if not bloco:
             ignoradas.append(bruta.strip()); continue
@@ -690,30 +690,42 @@ def main():
         grupos[(it["c"], it["n"], it["v"], it.get("obs", ""))].append(it)
 
     site, rel = [], []
+    JUNTAR_ATE = 100  # cores com preço até R$ 100 acima entram no mesmo card, pelo maior preço
     for (c, n, v, obs), its in grupos.items():
         # 1º card: fornecedor mais barato. Cards extras: cores que só existem em fornecedor mais caro, ao preço dele.
-        cobertas, primeiro = set(), True
+        niveis, cobertas = [], set()
         for custo in sorted({i["custo"] for i in its}):
             nivel = [i for i in its if i["custo"] == custo]
             cores_niv = sorted({cor for i in nivel for cor in i["cores"]} - cobertas)
-            if not primeiro and not cores_niv:
+            if niveis and not cores_niv:
                 continue
             preco, m = aplicar_margem(custo, c, cfg, n)
-            item = {"c": c, "n": n, "v": v, "p": preco}
-            if cores_niv:
-                item["cores"] = cores_niv
+            niveis.append({"custo": custo, "preco": preco, "m": m, "cores": cores_niv, "forn": {i["forn"] for i in nivel}})
+            cobertas |= set(cores_niv)
+        cards = []
+        for nv in niveis:
+            if cards and nv["preco"] - cards[-1]["preco_min"] <= JUNTAR_ATE:
+                cd = cards[-1]
+                cd["cores"] = sorted(set(cd["cores"]) | set(nv["cores"]))
+                cd["preco"], cd["custo"], cd["m"] = nv["preco"], nv["custo"], nv["m"]
+                cd["forn"] |= nv["forn"]
+            else:
+                cards.append(dict(nv, preco_min=nv["preco"], cores=list(nv["cores"]), forn=set(nv["forn"])))
+        por_forn = {}
+        for i in sorted(its, key=lambda x: x["custo"]):
+            por_forn.setdefault(i["forn"], i["custo"])
+        for k, cd in enumerate(cards):
+            item = {"c": c, "n": n, "v": v, "p": cd["preco"]}
+            if cd["cores"]:
+                item["cores"] = cd["cores"]
             if obs:
                 item["obs"] = obs
             site.append(item)
-            por_forn = {}
-            for i in sorted(its, key=lambda x: x["custo"]):
-                por_forn.setdefault(i["forn"], i["custo"])
-            rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in nivel})),
-                        "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - custo,
-                        "outros": "; ".join(f"{k}: {v2}" for k, v2 in por_forn.items()), "cores": ", ".join(cores_niv) + ("" if primeiro else " (card extra: cor só em fornecedor mais caro)"),
-                        "outras_cores": "; ".join(f'{"/".join(i["cores"]) or "s/ cor"} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > custo and i["cores"]) if primeiro else ""})
-            cobertas |= set(cores_niv)
-            primeiro = False
+            m = cd["m"]
+            rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": cd["custo"], "forn": ", ".join(sorted(cd["forn"])),
+                        "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": cd["preco"], "lucro": cd["preco"] - cd["custo"],
+                        "outros": "; ".join(f"{k2}: {v2}" for k2, v2 in por_forn.items()), "cores": ", ".join(cd["cores"]) + ("" if k == 0 else " (card extra: cor só em fornecedor mais caro)"),
+                        "outras_cores": ""})
 
     # card sem variação (ex.: "MacBook Neo 13"" sem armazenamento) sai quando o mesmo modelo já tem cards com variação cobrindo as cores dele
     cores_var = defaultdict(set)
