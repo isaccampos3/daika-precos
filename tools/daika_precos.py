@@ -715,6 +715,14 @@ def main():
             cobertas |= set(cores_niv)
             primeiro = False
 
+    # card sem variação (ex.: "MacBook Neo 13"" sem armazenamento) sai quando o mesmo modelo já tem cards com variação cobrindo as cores dele
+    cores_var = defaultdict(set)
+    for it in site:
+        if it["v"]:
+            cores_var[(it["c"], it["n"])] |= set(it.get("cores", []))
+    avulsos = {id(it) for it in site if not it["v"] and (it["c"], it["n"]) in cores_var and set(it.get("cores", [])) <= cores_var[(it["c"], it["n"])]}
+    site = [it for it in site if id(it) not in avulsos]
+
     ordem_nome = defaultdict(int)
     for s in site:
         ordem_nome[s["n"]] = max(ordem_nome[s["n"]], s["p"])
