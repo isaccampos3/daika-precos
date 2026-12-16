@@ -147,7 +147,14 @@ def det_mac(t, sec):
         tam = re.search(r"\b(13|14|15)\b(?!\s*(?:gb|/|\+))", t)
         rs = re.search(r"\b(8|12|16)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb)", t)
         v = (f"{rs.group(1)} GB · " + (rs.group(2) + " GB" if rs.group(2).isdigit() else "1 TB")) if rs else ""
-        return "MacBook", "MacBook Neo" + (f' {tam.group(1)}"' if tam else ""), v
+        if not rs:
+            ram = re.search(r"\b(8|12|16)\s*gb\b", t)
+            ssd = re.search(r"\b(256|512)\s*(?:gb)?\b|\b1\s*tb\b", t)
+            if ram and ssd:
+                v = f"{ram.group(1)} GB · " + (ssd.group(1) + " GB" if ssd.group(1) else "1 TB")
+            elif ssd:
+                v = "8 GB · " + (ssd.group(1) + " GB" if ssd.group(1) else "1 TB")
+        return "MacBook", 'MacBook Neo 13"', v
     linha = "Pro" if re.search(r"\bpro\b|\bmbp\b", t.replace("m4 pro", "").replace("m5 pro", "")) else "Air"
     chip = re.search(r"\bm([1-9])(?:\s*(pro|max))?\b", t)
     if chip and not chip.group(2) and "maxchip" in t:
@@ -370,6 +377,29 @@ def _cores_antes_do_preco(texto):
             return ant is not None and _so_cor(ant)
         ant = t
     return False
+
+
+# Mesma cor com nomes diferentes (inglês/português, ou cada fornecedor de um jeito): um nome só por modelo.
+SINONIMOS_COR = [
+    (r"^iPhone Duo\b", {"Night Sky": "Preto", "Star White": "Branco", "Prata": "Branco"}),
+    (r"^iPhone 18 Pro\b", {"Glacier": "Azul", "Branco": "Prata"}),
+    (r"^iPhone 17 Pro\b", {"Azul-profundo": "Azul", "Branco": "Prata"}),
+    (r"^iPhone Air\b", {"Dourado-claro": "Dourado", "Azul-céu": "Azul", "Prata": "Branco"}),
+    (r"^iPhone 17$", {"Prata": "Branco"}),
+    (r"^MacBook Air.*M5", {"Azul-céu": "Azul", "Branco": "Estelar"}),
+    (r"^MacBook Pro", {"Branco": "Prata"}),
+    (r"^MacBook Neo", {"Azul": "Índigo", "Verde": "Citrus"}),
+    (r"^iPad (11\" )?A16", {"Branco": "Prata"}),
+    (r"^Apple Watch Series 12", {"Dourado": "Dourado-claro"}),
+    (r"", {"Night Sky": "Preto", "Star White": "Branco"}),
+]
+
+
+def cor_canonica(nome, cor):
+    for rx, mapa in SINONIMOS_COR:
+        if re.search(rx, nome) and cor in mapa:
+            return mapa[cor]
+    return cor
 
 
 def ler_lista(fornecedor, texto):
@@ -654,6 +684,9 @@ def main():
 
     grupos = defaultdict(list)
     for it in todos:
+        if it["n"] == "MacBook Neo":
+            it["n"] = 'MacBook Neo 13"'
+        it["cores"] = sorted({cor_canonica(it["n"], c) for c in it.get("cores", [])})
         grupos[(it["c"], it["n"], it["v"], it.get("obs", ""))].append(it)
 
     site, rel = [], []
