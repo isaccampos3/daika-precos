@@ -349,10 +349,35 @@ def detectar(t, sec):
     return None
 
 
+def _so_cor(t):
+    if not cores(t):
+        return False
+    resto = t
+    for rx, _ in CORES:
+        resto = re.sub(r"\b(?:" + rx + r")\b", " ", resto.replace("-", " "))
+    return not re.search(r"[a-z0-9]", resto)
+
+
+def _cores_antes_do_preco(texto):
+    """True se o fornecedor escreve as cores ANTES da linha que só tem o preço (ex.: HYH)."""
+    ant = None
+    for bruta in texto.splitlines():
+        if not bruta.strip():
+            continue
+        t = norm(bruta)
+        preco, sem = extrair_preco(t)
+        if preco is not None and not re.search(r"[a-z]", sem):
+            return ant is not None and _so_cor(ant)
+        ant = t
+    return False
+
+
 def ler_lista(fornecedor, texto):
     itens, ignoradas, usados = [], [], []
     sec, cab = None, ""
     ultimo = None
+    antes = _cores_antes_do_preco(texto)
+    pend = []
     for bruta in texto.splitlines():
         if not bruta.strip():
             continue
@@ -369,6 +394,10 @@ def ler_lista(fornecedor, texto):
             if ultimo is not None and re.search(r"garantia expirada", t):
                 ultimo["obs"] = "Lacrado, garantia Apple expirada"
                 continue
+            if antes and _so_cor(t):
+                pend += [c for c in cores(t) if c not in pend]
+                ultimo = None
+                continue
             if ultimo is not None and cores(t):
                 resto = t
                 for rx, _ in CORES:
@@ -382,6 +411,7 @@ def ler_lista(fornecedor, texto):
             r = detectar(sem_preco, None)
             if r:
                 sec, cab, ultimo = r[0], sem_preco, None
+                pend = []
                 continue
             for c, rx in SEC_RX:
                 if re.search(rx, t):
@@ -416,8 +446,12 @@ def ler_lista(fornecedor, texto):
                     sim = "eSIM"; break
             if sim:
                 v = f"{v} · {sim}"
-        ultimo = {"forn": fornecedor, "c": cat, "n": re.sub(r"\s+", " ", nome).strip(), "v": v or "", "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
+        cs = cores(sem_preco) or (pend if antes else [])
+        pend = []
+        ultimo = {"forn": fornecedor, "c": cat, "n": re.sub(r"\s+", " ", nome).strip(), "v": v or "", "cores": list(cs), "custo": preco, "linha": bruta.strip()}
         itens.append(ultimo)
+        if antes:
+            ultimo = None
     return itens, ignoradas, usados
 
 
@@ -522,23 +556,29 @@ def main():
 
     site, rel = [], []
     for (c, n, v, obs), its in grupos.items():
-        minimo = min(i["custo"] for i in its)
-        melhores = [i for i in its if i["custo"] == minimo]
-        cores_min = sorted({cor for i in melhores for cor in i["cores"]})
-        preco, m = aplicar_margem(minimo, c, cfg, n)
-        item = {"c": c, "n": n, "v": v, "p": preco}
-        if cores_min:
-            item["cores"] = cores_min
-        if obs:
-            item["obs"] = obs
-        site.append(item)
-        por_forn = {}
-        for i in sorted(its, key=lambda x: x["custo"]):
-            por_forn.setdefault(i["forn"], i["custo"])
-        rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": minimo, "forn": ", ".join(sorted({i["forn"] for i in melhores})),
-                    "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - minimo,
-                    "outros": "; ".join(f"{k}: {v2}" for k, v2 in por_forn.items()), "cores": ", ".join(cores_min),
-                    "outras_cores": "; ".join(f'{"/".join(i["cores"]) or "s/ cor"} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > minimo and i["cores"])})
+        # 1º card: fornecedor mais barato. Cards extras: cores que só existem em fornecedor mais caro, ao preço dele.
+        cobertas, primeiro = set(), True
+        for custo in sorted({i["custo"] for i in its}):
+            nivel = [i for i in its if i["custo"] == custo]
+            cores_niv = sorted({cor for i in nivel for cor in i["cores"]} - cobertas)
+            if not primeiro and not cores_niv:
+                continue
+            preco, m = aplicar_margem(custo, c, cfg, n)
+            item = {"c": c, "n": n, "v": v, "p": preco}
+            if cores_niv:
+                item["cores"] = cores_niv
+            if obs:
+                item["obs"] = obs
+            site.append(item)
+            por_forn = {}
+            for i in sorted(its, key=lambda x: x["custo"]):
+                por_forn.setdefault(i["forn"], i["custo"])
+            rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in nivel})),
+                        "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - custo,
+                        "outros": "; ".join(f"{k}: {v2}" for k, v2 in por_forn.items()), "cores": ", ".join(cores_niv) + ("" if primeiro else " (card extra: cor só em fornecedor mais caro)"),
+                        "outras_cores": "; ".join(f'{"/".join(i["cores"]) or "s/ cor"} {i["forn"]} {i["custo"]}' for i in its if i["custo"] > custo and i["cores"]) if primeiro else ""})
+            cobertas |= set(cores_niv)
+            primeiro = False
 
     ordem_nome = defaultdict(int)
     for s in site:
@@ -562,7 +602,7 @@ def main():
 
     with open(out / "relatorio.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["Categoria", "Modelo", "Variação", "Cores (mais barato)", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Outras cores mais caras"])
+        w.writerow(["Categoria", "Modelo", "Variação", "Cores", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Outras cores mais caras"])
         for r in rel:
             w.writerow([r["c"], r["n"], r["v"], r["cores"], r["forn"], r["custo"], r["margem"], r["preco"], r["lucro"], r["outros"], r["outras_cores"]])
 
