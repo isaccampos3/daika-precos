@@ -1,0 +1,1225 @@
+{
+ "atualizado": "2026-12-15",
+ "exemplo": false,
+ "taxas": {
+  "visa_master": {
+   "nome": "Visa / Mastercard",
+   "t": {
+    "1": 3.0,
+    "2": 3.84,
+    "3": 4.68,
+    "4": 5.52,
+    "5": 6.36,
+    "6": 7.2,
+    "7": 8.04,
+    "8": 8.88,
+    "9": 9.72,
+    "10": 10.56,
+    "11": 11.4,
+    "12": 12.24,
+    "13": 13.08,
+    "14": 13.92,
+    "15": 14.76,
+    "16": 15.6,
+    "17": 16.44,
+    "18": 17.28
+   }
+  },
+  "outras": {
+   "nome": "Outras bandeiras",
+   "t": {
+    "1": 3.6,
+    "2": 4.44,
+    "3": 5.28,
+    "4": 6.12,
+    "5": 6.96,
+    "6": 7.8,
+    "7": 8.64,
+    "8": 9.48,
+    "9": 10.32,
+    "10": 11.16,
+    "11": 12.0,
+    "12": 12.84,
+    "13": 13.68,
+    "14": 14.52,
+    "15": 15.36,
+    "16": 16.2,
+    "17": 17.04,
+    "18": 17.88
+   }
+  }
+ },
+ "itens": [
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "256 GB",
+   "p": 14800,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "512 GB",
+   "p": 16500,
+   "cores": [
+    "Star White"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "2 TB",
+   "p": 24150,
+   "cores": [
+    "Night Sky"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB",
+   "p": 9250,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB · chip físico",
+   "p": 9650,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "256 GB · eSIM",
+   "p": 9230,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB",
+   "p": 10900,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 10800,
+   "cores": [
+    "Glacier",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "1 TB · eSIM",
+   "p": 13800,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "2 TB · eSIM",
+   "p": 19350,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB",
+   "p": 8250,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB · eSIM",
+   "p": 8130,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB",
+   "p": 9300,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB · chip físico",
+   "p": 9600,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 8980,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "1 TB · eSIM",
+   "p": 11690,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "2 TB · eSIM",
+   "p": 12390,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "256 GB",
+   "p": 8900,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "256 GB · eSIM",
+   "p": 8900,
+   "cores": [
+    "Glacier"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "512 GB · eSIM",
+   "p": 10500,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "256 GB",
+   "p": 8050,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "256 GB · eSIM",
+   "p": 8030,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "512 GB · eSIM",
+   "p": 9000,
+   "cores": [
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16 Pro Max",
+   "v": "256 GB",
+   "p": 7450,
+   "cores": [
+    "Titânio-deserto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Air",
+   "v": "1 TB",
+   "p": 6900,
+   "cores": [
+    "Branco",
+    "Dourado",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17",
+   "v": "256 GB",
+   "p": 6150,
+   "cores": [
+    "Branco",
+    "Lilás",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17",
+   "v": "256 GB · eSIM",
+   "p": 6130,
+   "cores": [
+    "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16",
+   "v": "128 GB · chip físico",
+   "p": 5150,
+   "cores": [
+    "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "128 GB · chip físico",
+   "p": 4330,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB",
+   "p": 7650,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 17 Pro",
+   "v": "256 GB",
+   "p": 7200,
+   "cores": [
+    "Azul",
+    "Laranja",
+    "Prata"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16 Pro Max",
+   "v": "256 GB · Grade A · Bateria 89%+",
+   "p": 5630,
+   "cores": [
+    "Branco",
+    "Natural",
+    "Preto",
+    "Titânio-deserto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16",
+   "v": "128 GB · Grade A · Bateria 94%+",
+   "p": 4350,
+   "cores": [
+    "Preto",
+    "Rosa",
+    "Verde-azulado"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15",
+   "v": "128 GB · Grade A · Bateria 87%+",
+   "p": 3350,
+   "cores": [
+    "Azul",
+    "Preto",
+    "Rosa",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15",
+   "v": "128 GB · Grade A · Bateria 88%+",
+   "p": 3250,
+   "cores": [
+    "Preto"
+   ],
+   "obs": "Exibe aviso de peça não original no iOS"
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15",
+   "v": "256 GB · Grade A · Bateria 87%+",
+   "p": 3450,
+   "cores": [
+    "Amarelo",
+    "Azul",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13",
+   "v": "128 GB · Grade A+ · Bateria 84%+",
+   "p": 2200,
+   "cores": [
+    "Preto"
+   ],
+   "obs": "Com detalhes de uso na carcaça ou tela"
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13",
+   "v": "128 GB · Grade A+ · Bateria 86%+",
+   "p": 2380,
+   "cores": [
+    "Verde",
+    "Vermelho"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro",
+   "v": "128 GB · Grade A · Bateria 87%+",
+   "p": 3050,
+   "cores": [
+    "Azul",
+    "Dourado",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro",
+   "v": "256 GB · Grade A · Bateria 86%+",
+   "p": 3150,
+   "cores": [
+    "Azul",
+    "Prata",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro Max",
+   "v": "128 GB · Grade A · Bateria 85%+",
+   "p": 3400,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 13 Pro Max",
+   "v": "256 GB · Grade A · Bateria 86%+",
+   "p": 3630,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14",
+   "v": "128 GB · Grade A · Bateria 82%+",
+   "p": 2550,
+   "cores": [
+    "Amarelo",
+    "Vermelho"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14 Plus",
+   "v": "128 GB · Grade A · Bateria 82%+",
+   "p": 2650,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14 Pro",
+   "v": "128 GB · Grade A · Bateria 88%+",
+   "p": 3350,
+   "cores": [
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14 Pro",
+   "v": "256 GB · Grade A · Bateria 84%+",
+   "p": 3580,
+   "cores": [
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14 Pro Max",
+   "v": "128 GB · Grade A · Bateria 87%+",
+   "p": 3800,
+   "cores": [
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 14 Pro Max",
+   "v": "512 GB · Grade A · Bateria 100%",
+   "p": 4050,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Plus",
+   "v": "128 GB · Grade A · Bateria 85%+",
+   "p": 3350,
+   "cores": [
+    "Amarelo"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro",
+   "v": "128 GB · Grade A · Bateria 84%+",
+   "p": 4120,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro",
+   "v": "256 GB · Grade A · Bateria 84%+",
+   "p": 4300,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "256 GB · Grade A · Bateria 85%+",
+   "p": 4600,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 15 Pro Max",
+   "v": "512 GB · Grade A · Bateria 85%+",
+   "p": 4770,
+   "cores": [
+    "Azul",
+    "Natural",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Seminovos",
+   "n": "iPhone 16 Pro",
+   "v": "128 GB · Grade A · Bateria 92%+",
+   "p": 4650,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Max",
+   "v": "36 GB · 2 TB",
+   "p": 30500,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Max",
+   "v": "48 GB · 2 TB",
+   "p": 38900,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Pro",
+   "v": "24 GB · 1 TB",
+   "p": 21400,
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Pro",
+   "v": "48 GB · 1 TB",
+   "p": 27200,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5 Pro",
+   "v": "24 GB · 1 TB",
+   "p": 19500,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5 Pro",
+   "v": "24 GB · 2 TB",
+   "p": 20000,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M6",
+   "v": "16 GB · 1 TB",
+   "p": 16950,
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M5",
+   "v": "16 GB · 512 GB",
+   "p": 10980,
+   "cores": [
+    "Azul-céu",
+    "Estelar",
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M5",
+   "v": "24 GB · 1 TB",
+   "p": 15200,
+   "cores": [
+    "Estelar",
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5",
+   "v": "16 GB · 1 TB",
+   "p": 15000,
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "16 GB · 1 TB",
+   "p": 12400,
+   "cores": [
+    "Azul-céu",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "16 GB · 512 GB",
+   "p": 9200,
+   "cores": [
+    "Azul-céu",
+    "Estelar"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "24 GB · 1 TB",
+   "p": 14500,
+   "cores": [
+    "Azul-céu",
+    "Estelar"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M4",
+   "v": "16 GB · 256 GB",
+   "p": 10800,
+   "cores": [
+    "Azul-céu"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Neo 13\"",
+   "v": "8 GB · 256 GB",
+   "p": 6750,
+   "cores": [
+    "Citrus",
+    "Rosa",
+    "Índigo"
+   ]
+  },
+  {
+   "c": "Mac",
+   "n": "Mac Studio M5 Max",
+   "v": "36 GB · 512 GB",
+   "p": 23400
+  },
+  {
+   "c": "Mac",
+   "n": "iMac 24\" M4",
+   "v": "16 GB · 256 GB",
+   "p": 13200,
+   "cores": [
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Mac",
+   "n": "iMac 24\" M4",
+   "v": "24 GB · 512 GB",
+   "p": 19500,
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Mac",
+   "n": "Mac Mini M6",
+   "v": "16 GB · 256 GB",
+   "p": 7550
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 11\" M5",
+   "v": "256 GB Wi-Fi",
+   "p": 8180,
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad 11\" A16",
+   "v": "128 GB Wi-Fi",
+   "p": 3500,
+   "cores": [
+    "Amarelo"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad 11\"",
+   "v": "128 GB Wi-Fi",
+   "p": 3450,
+   "cores": [
+    "Azul",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 4",
+   "v": "49 mm GPS",
+   "p": 5850,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 3",
+   "v": "49 mm GPS",
+   "p": 4850,
+   "cores": [
+    "Preto",
+    "Índigo"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "42 mm GPS",
+   "p": 3080,
+   "cores": [
+    "Cinza"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "46 mm GPS",
+   "p": 3400,
+   "cores": [
+    "Bronze",
+    "Cinza",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "42 mm GPS",
+   "p": 2900,
+   "cores": [
+    "Ouro-rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "46 mm GPS",
+   "p": 2800,
+   "cores": [
+    "Ouro-rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 3",
+   "v": "40 mm GPS",
+   "p": 2200,
+   "cores": [
+    "Estelar"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 3",
+   "v": "44 mm GPS",
+   "p": 2250,
+   "cores": [
+    "Estelar",
+    "Preto"
+   ]
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods Pro 3",
+   "v": "",
+   "p": 1850
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods 5",
+   "v": "com cancelamento de ruído",
+   "p": 1550
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods 4",
+   "v": "com cancelamento de ruído",
+   "p": 1350
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods 4",
+   "v": "sem cancelamento de ruído",
+   "p": 1200
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods 3",
+   "v": "",
+   "p": 990,
+   "obs": "Lacrado, garantia Apple expirada"
+  },
+  {
+   "c": "Acessórios",
+   "n": "Apple Pencil Pro",
+   "v": "",
+   "p": 1180
+  },
+  {
+   "c": "Acessórios",
+   "n": "AirTag",
+   "v": "pacote com 4",
+   "p": 1000
+  },
+  {
+   "c": "Acessórios",
+   "n": "Apple Pencil (USB-C)",
+   "v": "",
+   "p": 950
+  },
+  {
+   "c": "Acessórios",
+   "n": "Magic Mouse",
+   "v": "",
+   "p": 950
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte 20W original China",
+   "v": "",
+   "p": 300
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C 40W",
+   "v": "",
+   "p": 240
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C",
+   "v": "2 m",
+   "p": 200
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C original China",
+   "v": "",
+   "p": 200
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C para Lightning",
+   "v": "2 m",
+   "p": 200
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C para Lightning original China",
+   "v": "",
+   "p": 200
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C original Apple",
+   "v": "",
+   "p": 200
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C original Apple",
+   "v": "",
+   "p": 160
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C para Lightning primeira linha",
+   "v": "",
+   "p": 100
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB 5W",
+   "v": "",
+   "p": 100
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C 20W",
+   "v": "",
+   "p": 100
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C primeira linha",
+   "v": "",
+   "p": 80
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C primeira linha",
+   "v": "",
+   "p": 80
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB Foxconn",
+   "v": "",
+   "p": 40
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi X8 Pro Max 5G",
+   "v": "12 GB · 256 GB",
+   "p": 3450,
+   "cores": [
+    "Azul",
+    "Branco",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi X8 Pro Max 5G",
+   "v": "12 GB · 512 GB",
+   "p": 3850,
+   "cores": [
+    "Azul",
+    "Branco"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi X8 Pro 5G",
+   "v": "12 GB · 512 GB",
+   "p": 3200,
+   "cores": [
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Note 17 Pro 5G",
+   "v": "8 GB · 512 GB",
+   "p": 2850,
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi F7 5G",
+   "v": "12 GB · 256 GB",
+   "p": 2800,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Note 17 4G",
+   "v": "4 GB · 128 GB",
+   "p": 1600,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Note 17 4G",
+   "v": "6 GB · 128 GB",
+   "p": 1650,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Note 17 4G",
+   "v": "8 GB · 256 GB",
+   "p": 1900,
+   "cores": [
+    "Lilás",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Pad 2",
+   "v": "4 GB · 128 GB",
+   "p": 1550,
+   "cores": [
+    "Cinza"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Pad 2",
+   "v": "8 GB · 256 GB",
+   "p": 1850,
+   "cores": [
+    "Cinza",
+    "Lilás"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C81 Pro",
+   "v": "4 GB · 256 GB",
+   "p": 1340,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Air 3S Combo",
+   "v": "Controle RC-N3 · 03 Baterias (45 min)",
+   "p": 10600
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Mini 5 Pro Combo Plus",
+   "v": "Controle RC2 com tela · 03 Baterias (52 min)",
+   "p": 9900
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Mini 5 Pro Combo",
+   "v": "Controle RC-N3 · 03 Baterias (36 min)",
+   "p": 7950
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Mini 5 Pro Combo",
+   "v": "Controle RC2 com tela · 03 Baterias (36 min)",
+   "p": 8700
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Avata 2 Fly Smart",
+   "v": "Controle RC Motion 3 · Goggles N3 · 03 Baterias",
+   "p": 6950
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Mini 5 Pro",
+   "v": "Controle · 01 Bateria",
+   "p": 6500
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Neo 2 Motion Combo",
+   "v": "Controle · 03 Baterias",
+   "p": 5350
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Lito 1 Combo",
+   "v": "Controle · 03 Baterias (36 min)",
+   "p": 4800
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Neo Motion Combo",
+   "v": "Controle · 03 Baterias",
+   "p": 4800
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Flip",
+   "v": "Controle com tela · 01 Bateria",
+   "p": 4600
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Neo 2 Combo",
+   "v": "Controle · 03 Baterias",
+   "p": 4050
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Mini 3",
+   "v": "Controle · 01 Bateria",
+   "p": 3950
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Lito 1",
+   "v": "Controle · 01 Bateria (36 min)",
+   "p": 3600
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Neo Combo",
+   "v": "Controle · 03 Baterias",
+   "p": 3500
+  },
+  {
+   "c": "Drones",
+   "n": "DJI Neo 2",
+   "v": "Somente Drone · 01 Bateria",
+   "p": 2600
+  },
+  {
+   "c": "Ray-Ban Meta",
+   "n": "Ray-Ban Meta Gen 2",
+   "v": "RW4012 · BUE/TRS/SAPP",
+   "p": 3950
+  },
+  {
+   "c": "Ray-Ban Meta",
+   "n": "Ray-Ban Meta Gen 2",
+   "v": "RW4013 · AST/GRY/TRS/EMR",
+   "p": 3950
+  },
+  {
+   "c": "Ray-Ban Meta",
+   "n": "Ray-Ban Meta Gen 2",
+   "v": "RW4013 · BLK/TRS/SAPP",
+   "p": 3950,
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Ray-Ban Meta",
+   "n": "Ray-Ban Meta Gen 2",
+   "v": "RW4014 · BLK/TRS/GRF/GRE",
+   "p": 3950,
+   "cores": [
+    "Preto"
+   ]
+  }
+ ],
+ "atualizado_seminovos": "2026-12-15"
+}
