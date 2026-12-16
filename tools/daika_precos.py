@@ -605,16 +605,28 @@ def ler_seminovos(fornecedor, texto):
     itens, ignoradas = [], []
     bloco = None
     ultimo = None
+    dubai_sec = False  # seminovo de Dubai (🇦🇪) costuma ter peça trocada; dos EUA (🇺🇸) não
     for bruta in texto.splitlines():
         if not bruta.strip():
             continue
         t = norm(bruta)
+        e_dubai = "🇦🇪" in bruta or bool(re.search(r"\bdubai\b|emirad", t))
+        e_eua = "🇺🇸" in bruta or bool(re.search(r"\bamerican[oa]s?\b|\busa\b|\bll/?a\b|\beua\b", t))
         preco, sem_preco = extrair_preco(t)
         mod = detectar(sem_preco, None)
+        if not (mod and mod[0] == "iPhone"):
+            if e_dubai:
+                dubai_sec = True
+            elif e_eua:
+                dubai_sec = False
         if mod and mod[0] == "iPhone":
             g = re.search(r"grade\s*([abc]\+?)", t)
-            bloco = {"n": mod[1], "arm": armazenamento(sem_preco) or "", "grade": g.group(1).upper() if g else "", "bat": "", "obs": ""}
+            dub = e_dubai or (dubai_sec and not e_eua)
+            bloco = {"n": mod[1], "arm": armazenamento(sem_preco) or "", "grade": g.group(1).upper() if g else "", "bat": "",
+                     "obs": "Dubai: consulte se há peça trocada" if dub else ""}
             ultimo = None
+        elif bloco and e_dubai and not bloco["obs"]:
+            bloco["obs"] = "Dubai: consulte se há peça trocada"
         if preco is None:
             b = re.search(r"bateria\D*(\d{2,3})\s*%", t)
             if b and bloco:
