@@ -195,6 +195,12 @@ def det_mac_desktop(t, sec):
         nome = nome.replace("iMac", 'iMac 24"')
     rs = re.search(r"\b(8|16|24|32|36|48|64)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb|2\s*tb)", t)
     v = f"{rs.group(1)} GB · " + (rs.group(2).replace(" ", "").upper().replace("TB", " TB") if "t" in rs.group(2) else rs.group(2) + " GB") if rs else ""
+    if not v:
+        # "256GB 16RAM", "256GB • 16GB RAM", "16GB 256", "512GB (A3534/.../16GB)"
+        ram = re.search(r"\b(8|16|24|32|36|48|64)\s*(?:gb)?\s*ram\b", t) or re.search(r"\b(8|16|24|32|36|48|64)\s*gb\b", t)
+        sto = re.search(r"\b(256|512)\s*(?:gb)?\b|\b([12])\s*tb?\b", t)
+        if ram and sto:
+            v = f"{ram.group(1)} GB · " + (f"{sto.group(1)} GB" if sto.group(1) else f"{sto.group(2)} TB")
     cat_d = "iMac" if nome.startswith("iMac") else ("Mac Studio" if nome.startswith("Mac Studio") else "Mac mini")
     return cat_d, nome, v
 
@@ -328,15 +334,15 @@ def det_drone(t, sec):
 
 
 def det_rayban(t, sec):
-    m = re.search(r"\b(rw\d{4})\b\s*(g\d)?\s*([a-z/]+)?", t)
+    m = re.search(r"\brw\s?(\d{4})\b\s*(g\d)?\s*([a-z/]+)?", t)
     if not m:
         return None
     nome = "Ray-Ban Meta" + (f" Gen {m.group(2)[1:]}" if m.group(2) else "")
-    v = m.group(1).upper() + (f" · {m.group(3).upper()}" if m.group(3) else "")
+    v = "RW" + m.group(1) + (f" · {m.group(3).upper()}" if m.group(3) else "")
     return "Ray-Ban Meta", nome, v
 
 
-NAO_APPLE = re.compile(r"ccit|hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
+NAO_APPLE = re.compile(r"^note\b|ccit|hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
 DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
 
 
@@ -399,9 +405,11 @@ SINONIMOS_COR = [
     (r"^iPhone 18 Pro\b", {"Glacier": "Azul", "Branco": "Prata"}),
     (r"^iPhone 17 Pro\b", {"Azul-profundo": "Azul", "Branco": "Prata"}),
     (r"^iPhone Air\b", {"Dourado-claro": "Dourado", "Azul-céu": "Azul", "Prata": "Branco"}),
-    (r"^iPhone 17$", {"Prata": "Branco"}),
+    (r"^iPhone 17$", {"Prata": "Branco", "Azul-névoa": "Azul", "Sálvia": "Verde", "Lavanda": "Roxo"}),
+    (r"^iPhone 16( Plus)?$", {"Ultramarino": "Azul", "Verde-azulado": "Verde"}),
     (r"^MacBook Air.*M5", {"Azul-céu": "Azul", "Branco": "Estelar"}),
     (r"^MacBook Pro", {"Branco": "Prata"}),
+    (r"^Mac mini", {"Natural": "", "Prata": "", "Preto": ""}),
     (r"^MacBook Neo", {"Azul": "Índigo", "Verde": "Citrus", "Amarelo": "Citrus"}),
     (r"^iPad (11\" )?A16", {"Branco": "Prata"}),
     (r"^Apple Watch Series 12", {"Dourado": "Dourado-claro"}),
@@ -540,14 +548,76 @@ def _drop(lines, pad, n):
         if skip:
             skip -= 1
             continue
-        if re.search(pad, l.strip(), re.I):
+        if re.search(pad, re.sub(r"^[^\w(]+", "", l.strip()), re.I):
             skip = n
             continue
         out.append(l)
     return out
 
 
+def _modelo_sub(texto):
+    """MELK: "✨ IPHONE 18 PRO MAX" numa linha e "🔹 256GB" (ou "🔹 42MM", "🔹 512GB • 16GB RAM") na seguinte:
+    cada "🔹" vira um cabeçalho completo (modelo + variação). Seções "TABLETES/APARELHOS <marca>" que não são
+    Xiaomi ficam fora; nas de Xiaomi cada "Cor — R$" vira uma linha completa (XIAOMI modelo RAM/armazenamento cor preço).
+    "Cor (2) — R$" : o (2) é a quantidade em estoque, não faz parte do nome."""
+    if "✨" not in texto or "🔹" not in texto:
+        return texto
+    out, modelo, pular, xiaomi, bloco_fora = [], None, False, False, False
+    for l in texto.splitlines():
+        s = l.strip()
+        sec = re.match(r"^[^\w\s]+\s*(TABLETES|APARELHOS|IPHONES|IPADS|MACBOOKS|AIRPODS|APPLE WATCH|RAY-BAN)\b(.*)$", s, re.I)
+        if sec:
+            pular = sec.group(1).upper() in ("TABLETES", "APARELHOS") and "XIAOMI" not in s.upper()
+            xiaomi = "XIAOMI" in s.upper()
+            modelo, bloco_fora = None, False
+            out.append(l); continue
+        if pular:
+            continue
+        if SEP.match(s):
+            modelo, bloco_fora, pular, xiaomi = None, False, False, False
+            out.append(l); continue
+        s = re.sub(r"\s*\(\d+\)\s*(?=[—-]\s*R\$)", " ", s)
+        if s.startswith("✨") and extrair_preco(norm(s))[0] is None:
+            modelo = s.lstrip("✨").strip()
+            bloco_fora = bool(re.search(r"(?i)smart fol|smart keyboard|pencil com adaptador", modelo))
+            if bloco_fora or xiaomi:
+                continue
+            out.append(l); continue
+        if bloco_fora:
+            continue
+        if xiaomi and modelo and extrair_preco(norm(s))[0] is not None:
+            m = re.sub(r"(?i)(\d+)\s*ram\s*/\s*(\d+)\s*(gb|tb)", r"\1/\2", modelo)
+            out.append(f"XIAOMI {m} {s}"); continue
+        if s.startswith("🔹") and modelo and extrair_preco(norm(s))[0] is None:
+            sub = s.lstrip("🔹").strip()
+            base = re.sub(r"(?i)\s*[—-]?\s*\d{2}\s*mm\b", "", modelo) if re.search(r"(?i)\d{2}\s*mm\b", sub) else modelo
+            out.append(f"{base} {sub}"); continue
+        out.append(s if s != l.strip() else l)
+    return "\n".join(out)
+
+
+def _drop_bloco(lines, pad):
+    """tira o cabeçalho e as linhas seguintes até a próxima linha em branco (teclados/capas de iPad não vão ao site)"""
+    out, dentro, viu = [], False, False
+    for l in lines:
+        st = l.strip()
+        if not dentro and re.search(pad, re.sub(r"^[^\w(]+", "", st), re.I):
+            dentro, viu = True, False
+            continue
+        if dentro:
+            if not st:
+                if viu:
+                    dentro = False
+                    out.append(l)
+                continue
+            viu = True
+            continue
+        out.append(l)
+    return out
+
+
 def normalizar(texto):
+    texto = _modelo_sub(texto)
     t = texto.replace("🇺🇸", " esim ")
     # milhar com vírgula: 14,499 -> 14.499 ; 10,100.00 -> 10.100,00 ; 600.00 -> 600,00
     t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})\.(\d{2})(?!\d)", r"\1.\2,\3", t)
@@ -556,17 +626,25 @@ def normalizar(texto):
     # ano/modelo não são preço
     t = re.sub(r"(?im)^\s*ano\s*20\d\d\s*$\n?", "", t)
     t = re.sub(r"(?im)^\s*modelo\s*a?\d{3,5}\s*$\n?", "", t)
-    # cor colada no preço: GLACIER8.720 -> GLACIER 8.720
-    t = re.sub(r"(?m)([A-Za-zÀ-ÿ])(\d{1,2}\.\d{3}(?:,\d{2})?|\d{4,5})(\s*(?:\(\d+\))?\s*$)", r"\1 \2\3", t)
+    # cor colada no preço: GLACIER8.720 -> GLACIER 8.720 (mas não o código Ray-Ban "RW4006")
+    t = re.sub(r"(?m)(?<!\b[Rr])([A-Za-zÀ-ÿ])(\d{1,2}\.\d{3}(?:,\d{2})?|\d{4,5})(\s*(?:\(\d+\))?\s*$)", r"\1 \2\3", t)
     t = re.sub(r"(\s+|(?<=\}))202[3-7](?=5G)", " ", t)
     # AirTag unidade x pacote
-    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 1|1 ?pack|com 1)\b", "AIRTAG unidade", t)
-    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 4|4 ?pack|com 4 pack|com 4|\(4 ?pack\))", "AIRTAG pacote com 4", t)
+    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o| 2(?= \d))? ?(pack 1|1 ?pack|com 1)\b", "AIRTAG unidade", t)
+    t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o| 2(?= \d))? ?(pack 4|4 ?pack|com 4 pack|com 4|\(4 ?pack\))", "AIRTAG pacote com 4", t)
     t = re.sub(r"(?im)^(\W*)remi ", r"\1REDMI ", t)
     # M.M: "CABO GOLD CB-240 ... • 60": o preço é o que vem depois do "•" (o código do modelo não é preço)
     t = re.sub(r"(?m)\s•\s*(\d{1,3}(?:\.\d{3})*)\s*$", r" R$ \1", t)
     # cor "SKY" sozinha (HYH) = Sky Blue
     t = re.sub(r"(?im)^(\W*)sky\s*$", r"\1SKY BLUE", t)
+    # HYH: "APPLE WATCH SE 44MM GPS" + linha "3 GERAÇÃO" = SE 3
+    t = re.sub(r"(?im)^(.*watch se)(\b.*)\n\s*\*?(\d)\s*gera[cç][aã]o\s*$", r"\1 \3\2", t)
+    # MELK: "MACBOOK NEO (A18 PRO) 13”" + linha em branco + "8 RAM/256GB SSD" = um cabeçalho só
+    t = re.sub(r"(?im)^(.*mac ?book.*)\n\s*\n?(\s*\d{1,2}\s*RAM\s*/\s*\d+\s*(?:GB|TB)\b.*)$", r"\1 \2", t)
+    # BOB: "MACBOOK PRO M5 | 16” | 36GB-RAM | 2TB GB (CHIP-MAX)" = M5 Max (idem CHIP-PRO = M5 Pro)
+    t = re.sub(r"(?im)^(.*mac.*?\bM\d)(?!\s*(?:pro|max)\b)(.*\(\s*chip[\s-]*(pro|max)\s*\).*)$", lambda m: f"{m.group(1)} {m.group(3).upper()}{m.group(2)}", t)
+    # iPad "T11" = 11 polegadas (Mega Center)
+    t = re.sub(r"(?im)^(.*ipad.*)$", lambda m: re.sub(r"(?i)\bT(1[13])\b", r'\1"', m.group(1)), t)
     # MacBook "T14 16 RAM" = 14 polegadas, 16 GB
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(\d{1,2}) ?ram\b", r"\1GB", re.sub(r"(?i)\bT(1[3-6])\b", r'\1"', m.group(1))), t)
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(8|16|18|24|32|36|48|64|96)\s?G\b", r"\1GB", m.group(1)), t)
@@ -575,17 +653,18 @@ def normalizar(texto):
     # iPhone escrito junto: 18PROMAX -> 18 PRO MAX
     t = re.sub(r"(?i)\b(1[1-8])\s*pro\s*max\b", r"\1 PRO MAX", t)
     t = re.sub(r"(?i)\b(1[1-8])pro\b", r"\1 PRO", t)
-    lines = [re.sub(r"(?<!\d)202[3-7](?!\d)(?=\s*(5G)?\s*\*?\s*$)", "", l) for l in t.splitlines()]
+    lines = [re.sub(r"(?<!\d)202[3-7](?!\d)(?=[^\w]*(5G)?[^\w]*$)", "", l) for l in t.splitlines()]
     # blocos que não são do site e confundem a leitura
-    lines = _drop(lines, r"^(SMART KEYBOARD PARA|EARDOTS|HOLLYLAND|CAIXA FECHADA)|Apple Pencil 1 com Adaptador", 1)
-    lines = _drop(lines, r"^TECLADO M[AÁ]GICO PARA IPAD", 2)
-    lines = _drop(lines, r"^(SMART KEYBOARD|SMART F[OÓ]LIO)$", 3)
+    lines = _drop(lines, r"^(EARDOTS|HOLLYLAND|CAIXA FECHADA)|Apple Pencil (1 )?com Adaptador", 1)
+    lines = _drop_bloco(lines, r"^TECLADO M[AÁ]GICO PARA IPAD|^SMART KEYBOARD|^SMART F[OÓ]LIO")
     out, cortar, xiaomi = [], False, False
     for i, l in enumerate(lines):
         st = l.strip()
         n = norm(st)
         if SEP.match(st) or not st:
-            cortar = False; xiaomi = False
+            cortar = False
+            if st:
+                xiaomi = False
             out.append(l); continue
         # réplicas ("linha premium") e clones (CCIT) ficam fora até o próximo separador
         if re.search(r"^linha premium|\bccit\b", n):
@@ -610,9 +689,10 @@ def normalizar(texto):
         # Apple Watch sem a palavra "watch"
         l = re.sub(r"(?i)^(\W*)(serie |series )?((s\d{1,2}|se ?\d?|ultra ?\d?) \d{2} ?mm)", r"\1APPLE WATCH \3", l)
         # iPhone sem a palavra "iphone": "13 128G CPO 2.850$" -> cabeçalho + preço
-        m = re.match(r"(?i)^(\W*)(1[1-8]e?(?: (?:pro max|pro|plus|max|air))? \d{2,4}\s*(?:g|gb|t|tb)\b[^\d$]*?)\s*(?:r\$\s*)?(\d{1,2}\.\d{3}(?:,\d{2})?)\s*\$?\s*$", l)
+        # (M.M seminovos: "🇺🇸15 128G 2.850$" chega aqui como " esim 15 128G 2.850$")
+        m = re.match(r"(?i)^(\W*)(esim\s+)?(1[1-8]e?(?: (?:pro max|pro|plus|max|air))? \d{2,4}\s*(?:g|gb|t|tb)\b[^\d$]*?)\s*(?:r\$\s*)?(\d{1,2}\.\d{3}(?:,\d{2})?)\s*\$?\s*$", l)
         if m:
-            out.append("IPHONE " + m.group(2).strip()); out.append(m.group(3)); continue
+            out.append("IPHONE " + m.group(3).strip() + (" esim" if m.group(2) else "")); out.append(m.group(4)); continue
         if re.match(r"(?i)^\W*1[1-8]e? ((pro|air|plus|max)\b|\d{2,4}\s*(gb|g|tb|t)\b)", l) and preco is None:
             l = re.sub(r"(?i)^(\W*)", r"\1IPHONE ", l, count=1)
         out.append(l)
