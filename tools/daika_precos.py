@@ -12,7 +12,7 @@ from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-CATS = ["iPhone", "Seminovos", "MacBook", "Mac", "iPad", "Apple Watch", "AirPods", "Acessórios", "Carregadores", "Xiaomi", "Drones", "Ray-Ban Meta"]
+CATS = ["iPhone", "Seminovos", "MacBook", "Mac mini", "iMac", "Mac Studio", "iPad", "Apple Watch", "AirPods", "Acessórios", "Carregadores", "Xiaomi", "Drones", "Ray-Ban Meta"]
 STORAGE_SIZES = {64, 128, 256, 512, 1024, 2048}
 
 CORES = [  # (regex, nome exibido) - mais específicas primeiro
@@ -188,14 +188,15 @@ def det_mac_desktop(t, sec):
     if not m:
         return None
     chip = re.search(r"\bm([1-6])(?:\s*(pro|max|ultra))?\b", t)
-    nome = ("Mac " + m.group(1).title()) if m.group(1) else "iMac"
+    nome = ("Mac " + {"mini": "mini", "studio": "Studio"}.get(m.group(1).lower(), m.group(1))) if m.group(1) else "iMac"
     if chip:
         nome += f" M{chip.group(1)}" + (f" {chip.group(2).title()}" if chip.group(2) else "")
     if not m.group(1) and re.search(r"\b24\b\s*(?:\"|pol)", t):
         nome = nome.replace("iMac", 'iMac 24"')
     rs = re.search(r"\b(8|16|24|32|36|48|64)\s*(?:gb)?\s*[/+]\s*(256|512|1\s*tb|2\s*tb)", t)
     v = f"{rs.group(1)} GB · " + (rs.group(2).replace(" ", "").upper().replace("TB", " TB") if "t" in rs.group(2) else rs.group(2) + " GB") if rs else ""
-    return "Mac", nome, v
+    cat_d = "iMac" if nome.startswith("iMac") else ("Mac Studio" if nome.startswith("Mac Studio") else "Mac mini")
+    return cat_d, nome, v
 
 
 def det_ipad(t, sec):
@@ -281,7 +282,7 @@ def det_acessorio(t, sec):
 
 
 DETS = [det_carregador, det_acessorio, det_airpods, det_watch, det_mac_desktop, det_mac, det_ipad, det_iphone]
-SEC_RX = [("Ray-Ban Meta", r"ray ?ban"), ("Carregadores", r"\bfonte|\bcabo\b|carregador"), ("Acessórios", r"pencil|magic|air ?tag"), ("Mac", r"mac ?(mini|studio)|\bimac\b"), ("AirPods", r"air ?pods?"), ("Apple Watch", r"watch"), ("MacBook", r"mac ?book"), ("iPad", r"\bipad"), ("iPhone", r"iphone")]
+SEC_RX = [("Ray-Ban Meta", r"ray ?ban"), ("Carregadores", r"\bfonte|\bcabo\b|carregador"), ("Acessórios", r"pencil|magic|air ?tag"), ("Mac mini", r"mac ?(mini|studio)|\bimac\b"), ("AirPods", r"air ?pods?"), ("Apple Watch", r"watch"), ("MacBook", r"mac ?book"), ("iPad", r"\bipad"), ("iPhone", r"iphone")]
 
 
 def _titulo(txt):
@@ -519,7 +520,7 @@ def chave_margem(cat, nome):
     if cat == "iPhone":
         g = re.search(r"iPhone (\d{2})", nome)
         return "iPhone 15 ou anterior" if g and int(g.group(1)) < 16 else "iPhone 16 ao 18"
-    if cat == "Mac":
+    if cat in ("Mac", "Mac mini", "iMac", "Mac Studio"):
         return "MacBook"
     if cat == "iPad":
         return "iPad Air/Pro/mini" if re.search(r"\b(Air|Pro|mini)\b", nome) else "iPad (linha de entrada)"
