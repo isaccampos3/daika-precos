@@ -212,6 +212,8 @@ def det_ipad(t, sec):
         nome += f' {tam.group(1)}"'
     if not chip and not tipo and tam and tam.group(1) == "11":
         nome += " A16"  # iPad 11" de entrada = chip A16
+    if chip and not tipo and not tam and chip.group(1) == "a16":
+        nome += ' 11"'  # "iPad A16" = iPad 11" de entrada (mesmo modelo)
     if chip:
         nome += " " + chip.group(1).upper().replace(" PRO", " Pro")
     elif ger:

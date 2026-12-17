@@ -833,6 +833,7 @@
    "p": 3550,
    "ref": "9UEBZ",
    "cores": [
+    "Amarelo",
     "Azul",
     "Rosa"
    ]
@@ -848,18 +849,6 @@
    ],
    "outras": [
     "Azul"
-   ]
-  },
-  {
-   "c": "iPad",
-   "n": "iPad A16",
-   "v": "128 GB Wi-Fi",
-   "p": 3550,
-   "ref": "92ERV",
-   "cores": [
-    "Amarelo",
-    "Azul",
-    "Rosa"
    ]
   },
   {
