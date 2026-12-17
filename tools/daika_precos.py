@@ -684,6 +684,18 @@ def arm_ordem(v):
     return (int(m.group(1)) * (1024 if m.group(2) == "TB" else 1)) if m else 0
 
 
+def ref_item(c, n, v, obs=""):
+    """Código curto e estável do card (mesmo modelo = mesmo código). Não revela fornecedor nem custo:
+    o Isac encontra o fornecedor procurando o código no relatório da rodada."""
+    import hashlib
+    h = int(hashlib.sha1(f"{c}|{n}|{v}|{obs}".encode()).hexdigest(), 16)
+    alf = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"
+    out = ""
+    for _ in range(5):
+        out += alf[h % 32]; h //= 32
+    return out
+
+
 def sim_padrao(it):
     """Todo iPhone sai com eSIM ou chip físico. Sem indicação na lista:
     lacrado do 14 em diante (e Air, Duo, Fold) = eSIM (aparelho americano); 13 ou anterior e seminovo = chip físico."""
@@ -755,17 +767,21 @@ def main():
     for (c, n, v, obs), its in grupos.items():
         # UM card por modelo + variação (armazenamento, chip). Pedido do Isac: o card mostra o preço da COR MAIS CARA
         # (cada cor pelo fornecedor mais barato dela); as cores mais baratas vão em "outras" (consulte).
-        por_cor = {}
+        por_cor, forn_cor = {}, {}
         for i in its:
             for cor in (i["cores"] or [""]):
-                por_cor[cor] = min(por_cor.get(cor, i["custo"]), i["custo"])
+                if cor not in por_cor or i["custo"] < por_cor[cor]:
+                    por_cor[cor], forn_cor[cor] = i["custo"], {i["forn"]}
+                elif i["custo"] == por_cor[cor]:
+                    forn_cor[cor].add(i["forn"])
         coloridas = {k: v for k, v in por_cor.items() if k} or por_cor
         custo = max(coloridas.values())
         cores_min = sorted(k for k, v in coloridas.items() if v == custo and k)
         outras = sorted(k for k, v in coloridas.items() if v < custo and k)
         baratos = [i for i in its if i["custo"] == custo and (not cores_min or set(i["cores"]) & set(cores_min) or not i["cores"])] or [i for i in its if i["custo"] == custo]
         preco, m = aplicar_margem(custo, c, cfg, n)
-        item = {"c": c, "n": n, "v": v, "p": preco}
+        ref = ref_item(c, n, v, obs)
+        item = {"c": c, "n": n, "v": v, "p": preco, "ref": ref}
         if cores_min:
             item["cores"] = cores_min
         if outras:
@@ -776,10 +792,10 @@ def main():
         por_forn = {}
         for i in sorted(its, key=lambda x: x["custo"]):
             por_forn.setdefault(i["forn"], i["custo"])
-        rel.append({"c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in baratos})),
+        rel.append({"ref": ref, "c": c, "n": n, "v": v + (f" · {obs}" if obs else ""), "custo": custo, "forn": ", ".join(sorted({i["forn"] for i in baratos})),
                     "margem": (f'{m["valor"]}%' if m["tipo"] == "%" else (f'x{m["valor"]}' if m["tipo"] == "x" else f'+R$ {m["valor"]}')), "preco": preco, "lucro": preco - custo,
                     "outros": "; ".join(f"{k2}: {v2}" for k2, v2 in por_forn.items()), "cores": ", ".join(cores_min),
-                    "outras_cores": "; ".join(f"{k} {v}" for k, v in sorted(coloridas.items(), key=lambda x: x[1]) if k and v < custo)})
+                    "outras_cores": "; ".join(f"{k} {v2} ({', '.join(sorted(forn_cor[k]))})" for k, v2 in sorted(coloridas.items(), key=lambda x: x[1]) if k and v2 < custo)})
 
     # card sem variação (ex.: "MacBook Neo 13"" sem armazenamento) sai quando o mesmo modelo já tem cards com variação cobrindo as cores dele
     cores_var = defaultdict(set)
@@ -805,6 +821,8 @@ def main():
     if base.get("exemplo"):
         manter = []
     site = sorted(site + manter, key=chave)
+    for it in site:
+        it.setdefault("ref", ref_item(it["c"], it["n"], it["v"], it.get("obs", "")))
     base["itens"] = site
     if arquivos:
         base["atualizado"] = hoje
@@ -815,9 +833,9 @@ def main():
 
     with open(out / "relatorio.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow(["Categoria", "Modelo", "Variação", "Cores", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Cores mais baratas (consulte)"])
+        w.writerow(["Ref", "Categoria", "Modelo", "Variação", "Cores", "Fornecedor mais barato", "Custo", "Margem", "Preço site", "Lucro", "Todos os fornecedores", "Cores mais baratas (consulte)"])
         for r in rel:
-            w.writerow([r["c"], r["n"], r["v"], r["cores"], r["forn"], r["custo"], r["margem"], r["preco"], r["lucro"], r["outros"], r["outras_cores"]])
+            w.writerow([r.get("ref", ""), r["c"], r["n"], r["v"], r["cores"], r["forn"], r["custo"], r["margem"], r["preco"], r["lucro"], r["outros"], r["outras_cores"]])
 
     resumo = {"data": hoje, "fornecedores": [f.stem for f in arquivos + arq_semi], "linhas_lidas": len(todos), "modelos_no_site": len(site),
               "nao_reconhecidas": ign, "seminovos_ignorados": usados, "relatorio": rel}
