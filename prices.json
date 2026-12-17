@@ -180,6 +180,16 @@
   },
   {
    "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "1 TB · eSIM",
+   "p": 11000,
+   "ref": "B2AFB",
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "256 GB · eSIM",
    "p": 8200,
@@ -275,6 +285,19 @@
     "Branco",
     "Preto",
     "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16",
+   "v": "128 GB · eSIM",
+   "p": 5250,
+   "ref": "K94DL",
+   "cores": [
+    "Branco"
+   ],
+   "outras": [
+    "Verde"
    ]
   },
   {
@@ -894,6 +917,16 @@
    "v": "46 mm GPS",
    "p": 2850,
    "ref": "7NPGX",
+   "cores": [
+    "Ouro-rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "42 mm GPS",
+   "p": 2900,
+   "ref": "2A8MK",
    "cores": [
     "Ouro-rosa"
    ]
