@@ -337,6 +337,17 @@ NAO_APPLE = re.compile(r"ccit|hotwav|realme|huawei|freeclip|samsung|motorola|gar
 DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
 
 
+def tipo_chip(ctx):
+    """eSIM = chip virtual (mesma coisa). Chip físico só quando a lista diz físico/Anatel ou "chip" sem "virtual"."""
+    if re.search(r"fisico|anatel", ctx):
+        return "chip físico"
+    if re.search(r"\be ?sim\b|chip virtual|\bvirtual\b", ctx):
+        return "eSIM"
+    if re.search(r"\bchip\b", ctx):
+        return "chip físico"
+    return None
+
+
 def detectar(t, sec):
     for f in DETS_EXTRA:
         r = f(t, None)
@@ -470,10 +481,9 @@ def ler_lista(fornecedor, texto):
         if cat == "iPhone":
             sim = None
             for ctx in (sem_preco, cab):
-                if re.search(r"\bchip\b|fisico|anatel", ctx):
-                    sim = "chip físico"; break
-                if re.search(r"\besim\b", ctx):
-                    sim = "eSIM"; break
+                sim = tipo_chip(ctx)
+                if sim:
+                    break
             if sim:
                 v = f"{v} · {sim}"
         cs = cores(sem_preco) or (pend if antes else [])
@@ -645,10 +655,9 @@ def ler_seminovos(fornecedor, texto):
             ignoradas.append(bruta.strip()); continue
         sim_s = ""
         for ctx in (sem_preco, bloco.get("hdr", "")):
-            if re.search(r"\bchip\b|fisico|anatel", ctx):
-                sim_s = "chip físico"; break
-            if re.search(r"\besim\b", ctx):
-                sim_s = "eSIM"; break
+            sim_s = tipo_chip(ctx)
+            if sim_s:
+                break
         partes = [bloco["arm"]] + ([sim_s] if sim_s else []) + ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"Bateria {bloco['bat']}"] if bloco["bat"] else [])
         ultimo = {"forn": fornecedor, "c": "Seminovos", "n": bloco["n"], "v": " · ".join(x for x in partes if x),
                   "obs": bloco["obs"], "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
