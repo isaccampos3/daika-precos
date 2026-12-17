@@ -399,7 +399,7 @@ SINONIMOS_COR = [
     (r"^iPhone 17$", {"Prata": "Branco"}),
     (r"^MacBook Air.*M5", {"Azul-céu": "Azul", "Branco": "Estelar"}),
     (r"^MacBook Pro", {"Branco": "Prata"}),
-    (r"^MacBook Neo", {"Azul": "Índigo", "Verde": "Citrus"}),
+    (r"^MacBook Neo", {"Azul": "Índigo", "Verde": "Citrus", "Amarelo": "Citrus"}),
     (r"^iPad (11\" )?A16", {"Branco": "Prata"}),
     (r"^Apple Watch Series 12", {"Dourado": "Dourado-claro"}),
     (r"", {"Night Sky": "Preto", "Star White": "Branco"}),
@@ -419,6 +419,8 @@ def ler_lista(fornecedor, texto):
     ultimo = None
     antes = _cores_antes_do_preco(texto)
     pend = []
+    pend_cor = []
+    obs_cab = ""
     for bruta in texto.splitlines():
         if not bruta.strip():
             continue
@@ -432,8 +434,12 @@ def ler_lista(fornecedor, texto):
                 extra = re.sub(r"\(?\s*\bx\s*(\d+)\s*minutos\s*\)?", r" (\1 min)", extra, flags=re.I).replace("  ", " ")
                 ultimo["v"] = (ultimo["v"] + " · " if ultimo["v"] else "") + extra
                 continue
-            if ultimo is not None and re.search(r"garantia expirada", t):
+            if ultimo is not None and re.search(r"garantia expirada", t) and not detectar(sem_preco, None):
                 ultimo["obs"] = "Lacrado, garantia Apple expirada"
+                continue
+            # "COR❌" = esgotado: não é cabeçalho, não muda o modelo atual
+            if "❌" in bruta and cab:
+                ultimo = None
                 continue
             if antes and _so_cor(t):
                 pend += [c for c in cores(t) if c not in pend]
@@ -453,6 +459,14 @@ def ler_lista(fornecedor, texto):
             if r:
                 sec, cab, ultimo = r[0], sem_preco, None
                 pend = []
+                pend_cor = []
+                # "AIRPODS 3 (Garantia expirada)" no cabeçalho: vale para o item cujo preço vem na linha seguinte
+                obs_cab = "Lacrado, garantia Apple expirada" if re.search(r"garantia expirada", t) else ""
+                continue
+            # cor (com pulseira/tamanho) numa linha e o preço na seguinte (ROSA, MB SHOP: Apple Watch)
+            if cab and cores(t) and not USADO.search(t) and not any(re.search(rx, t) for _, rx in SEC_RX):
+                pend_cor = cores(t)
+                ultimo = None
                 continue
             for c, rx in SEC_RX:
                 if re.search(rx, t):
@@ -486,9 +500,13 @@ def ler_lista(fornecedor, texto):
                     break
             if sim:
                 v = f"{v} · {sim}"
-        cs = cores(sem_preco) or (pend if antes else [])
+        cs = cores(sem_preco) or (pend if antes else []) or pend_cor
         pend = []
+        pend_cor = []
         ultimo = {"forn": fornecedor, "c": cat, "n": re.sub(r"\s+", " ", nome).strip(), "v": v or "", "cores": list(cs), "custo": preco, "linha": bruta.strip()}
+        if obs_cab:
+            ultimo["obs"] = obs_cab
+            obs_cab = ""
         itens.append(ultimo)
         if antes:
             ultimo = None
@@ -542,6 +560,10 @@ def normalizar(texto):
     t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 1|1 ?pack|com 1)\b", "AIRTAG unidade", t)
     t = re.sub(r"(?i)air ?tag( 2 ?gera[cç][aã]o)? ?(pack 4|4 ?pack|com 4 pack|com 4|\(4 ?pack\))", "AIRTAG pacote com 4", t)
     t = re.sub(r"(?im)^(\W*)remi ", r"\1REDMI ", t)
+    # M.M: "CABO GOLD CB-240 ... • 60": o preço é o que vem depois do "•" (o código do modelo não é preço)
+    t = re.sub(r"(?m)\s•\s*(\d{1,3}(?:\.\d{3})*)\s*$", r" R$ \1", t)
+    # cor "SKY" sozinha (HYH) = Sky Blue
+    t = re.sub(r"(?im)^(\W*)sky\s*$", r"\1SKY BLUE", t)
     # MacBook "T14 16 RAM" = 14 polegadas, 16 GB
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(\d{1,2}) ?ram\b", r"\1GB", re.sub(r"(?i)\bT(1[3-6])\b", r'\1"', m.group(1))), t)
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(8|16|18|24|32|36|48|64|96)\s?G\b", r"\1GB", m.group(1)), t)
@@ -595,6 +617,13 @@ def normalizar(texto):
     res = []
     for l in out:
         n = norm(l.strip())
+        # HYH: "MAC (M5 PRO CHIP)" = MacBook Pro; a linha de especificação "18C CPU/20C GPU/24GB/1T 16\"" vai junto do cabeçalho
+        l = re.sub(r"(?i)^(\W*)MAC\s*\((\s*M\d\s+(?:PRO|MAX))", r"\1MACBOOK PRO (\2", l)
+        if res and re.match(r"^\d{1,2}\s*c\s*cpu\b", n):
+            prev = norm(res[-1].strip())
+            if extrair_preco(prev)[0] is None and re.search(r"\bmac", prev):
+                res[-1] = res[-1].rstrip() + " " + l.strip()
+                continue
         if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|ll/?a|\d{1,2}\s*ram\b)", n):
             prev = norm(res[-1].strip())
             if extrair_preco(prev)[0] is None and re.search(r"iphone|watch|redmi|poco|xiaomi", prev):
