@@ -60,6 +60,7 @@ def norm(s):
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.lower().replace("”", '"').replace("''", '"')
     s = re.sub(r"[^a-z0-9$,./+%\"' ]", " ", s)
+    s = re.sub(r"\bairpds\b", "airpods", s).replace("darck", "dark").replace("darkbronze", "dark bronze")  # erros de digitação comuns nas listas
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -125,7 +126,7 @@ def det_airpods(t, sec):
 def det_watch(t, sec):
     if not (re.search(r"watch|\baw\b|\bapple (se|s ?\d{1,2}|ultra)\b", t) or sec == "Apple Watch"):
         return None
-    mm = re.search(r"\b(38|40|41|42|44|45|46|49)\s*(?:mm)?\b", t)
+    mm = re.search(r"\b(38|40|41|42|44|45|46|49)\s*(?:mm?)?\b", t)  # "S12 46M" (MB Shop) = 46 mm
     cel = "GPS + Cellular" if re.search(r"cel|lte|4g|5g|gps ?\+", t) else "GPS"
     v = (mm.group(1) + " mm " if mm else "") + cel
     m = re.search(r"ultra\s*(\d)?", t)
@@ -342,7 +343,7 @@ def det_rayban(t, sec):
     return "Ray-Ban Meta", nome, v
 
 
-NAO_APPLE = re.compile(r"^note\b|ccit|hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b")
+NAO_APPLE = re.compile(r"^note\b|ccit|hotwav|realme|huawei|freeclip|samsung|motorola|garmin|backbone|\bjbl\b|\boura\b|\bxbox\b|starlink")
 DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
 
 
@@ -566,7 +567,7 @@ def _modelo_sub(texto):
     for l in texto.splitlines():
         s = l.strip()
         sec = re.match(r"^[^\w\s]+\s*(TABLETES|APARELHOS|IPHONES|IPADS|MACBOOKS|AIRPODS|APPLE WATCH|RAY-BAN)\b(.*)$", s, re.I)
-        if sec:
+        if sec and not s.startswith("✨"):  # "✨ APPLE WATCH S11" é modelo (com "🔹 46MM" embaixo), não seção
             pular = sec.group(1).upper() in ("TABLETES", "APARELHOS") and "XIAOMI" not in s.upper()
             xiaomi = "XIAOMI" in s.upper()
             modelo, bloco_fora = None, False
@@ -707,7 +708,7 @@ def normalizar(texto):
             if extrair_preco(prev)[0] is None and re.search(r"\bmac", prev):
                 res[-1] = res[-1].rstrip() + " " + l.strip()
                 continue
-        if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|ll/?a|\d{1,2}\s*ram\b)", n):
+        if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|ll/?a|\d{1,2}\s*ram\b|[45]g$)", n):
             prev = norm(res[-1].strip())
             if extrair_preco(prev)[0] is None and re.search(r"iphone|watch|redmi|poco|xiaomi", prev):
                 res[-1] = res[-1].rstrip() + " " + l.strip()
@@ -750,6 +751,8 @@ def ler_seminovos(fornecedor, texto):
         elif bloco and e_dubai and not bloco["obs"]:
             bloco["obs"] = "Dubai: consulte se há peça trocada"
         if preco is None:
+            if bloco and not (mod and mod[0] == "iPhone") and tipo_chip(t):
+                bloco["hdr"] += " " + t  # "E-sim 🔋85% PARA CIMA🇺🇸" na linha abaixo do modelo
             b = re.search(r"bateria\D*(\d{2,3})\s*%", t)
             if b and bloco:
                 bloco["bat"] = b.group(1) + ("%" if b.group(1) == "100" else "%+")
