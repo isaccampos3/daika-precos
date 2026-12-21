@@ -17,7 +17,7 @@ STORAGE_SIZES = {64, 128, 256, 512, 1024, 2048}
 
 CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"bordo|burgund\w*|vinho", "Bordô"),
-    (r"glacier", "Glacier"),
+    (r"glacie\w*|glacial", "Glacier"),
     (r"night sky", "Night Sky"),
     (r"star white", "Star White"),
     (r"jet ?black", "Preto-brilhante"),
@@ -33,7 +33,7 @@ CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"titanio natural|natural", "Natural"),
     (r"titanio preto|black titanium", "Titânio-preto"),
     (r"titanio branco|white titanium", "Titânio-branco"),
-    (r"preto espacial|space black|meia noite|midnight|preto|black|blk", "Preto"),
+    (r"preto espacial|space ?black|meia noite|mi?n?dnight|preto|black|blk", "Preto"),
     (r"estelar|starlight", "Estelar"),
     (r"branco|white|wht", "Branco"),
     (r"cinza espacial|space gr[ae]y|cinza|gr[ae]y|grafite|graphite", "Cinza"),
@@ -52,7 +52,7 @@ CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"vermelho|red|product red", "Vermelho"),
     (r"azul|blue", "Azul"),
 ]
-USADO = re.compile(r"semi ?novo|seminovo|usado|vitrine|swap|\bcpo\b|recondicionad|open ?box|bateria|\bbat\b|\b\d{2,3} ?%|grade [abc]\b|\bvitri")
+USADO = re.compile(r"semi ?novo|seminovo|usado|vitrine|swap|\bcpo\b|recondicionad|open ?box|caixa aberta|bateria|\bbat\b|\b\d{2,3} ?%|grade [abc]\b|\bvitri")
 
 
 def norm(s):
@@ -131,7 +131,7 @@ def det_watch(t, sec):
     v = (mm.group(1) + " mm " if mm else "") + cel
     m = re.search(r"ultra\s*(\d)?", t)
     if m:
-        return "Apple Watch", "Apple Watch Ultra " + (m.group(1) or ""), ("49 mm" if not mm else v)
+        return "Apple Watch", "Apple Watch Ultra " + (m.group(1) or ""), ("49 mm " + cel if not mm else v)
     m = re.search(r"\bse\s*(\d)?\b", t)
     if m:
         return "Apple Watch", ("Apple Watch SE " + (m.group(1) or "")).strip(), v
@@ -209,13 +209,14 @@ def det_mac_desktop(t, sec):
 def det_ipad(t, sec):
     if not re.search(r"\bipad", t):
         return None
-    tipo = next((x for x in ("pro", "air", "mini") if re.search(r"\b" + x + r"\b", t)), "")
+    t_tipo = re.sub(r"\ba1[5-9] pro\b", " ", t)  # "iPad mini A17 Pro": o "Pro" é do chip
+    tipo = next((x for x in ("pro", "air", "mini") if re.search(r"\b" + x + r"\b", t_tipo)), "")
     chip = re.search(r"\b(m[1-5]|a1[5-9](?: pro)?)\b", t)
     tam = re.search(r"\b(10\.9|11|12\.9|13)\s*(?:\"|'|pol\w*)?", t)
     ger = re.search(r"\b(\d{1,2})\s*(?:a|ª|th)?\s*(?:geracao|gen)\b", t)
     arm = armazenamento(t)
     cel = "Wi-Fi + Cellular" if re.search(r"cel|lte|5g|4g|chip", t) else "Wi-Fi"
-    nome = "iPad" + (" " + tipo.title() if tipo else "")
+    nome = "iPad" + ((" mini" if tipo == "mini" else " " + tipo.title()) if tipo else "")
     if tam and tipo != "mini":
         nome += f' {tam.group(1)}"'
     if not chip and not tipo and tam and tam.group(1) == "11":
@@ -619,6 +620,13 @@ def _drop_bloco(lines, pad):
 
 def normalizar(texto):
     texto = _modelo_sub(texto)
+    # TM: "MACBOOK MINI M6" = Mac mini M6
+    texto = re.sub(r"(?i)mac ?book mini", "MAC MINI", texto)
+    # BOB: "🖤MINDNIGHT 💰" + linha "14.499 R$" = mesma linha
+    texto = re.sub(r"💰[ \t]*\n\s*(\d{1,2}[.,]\d{3}(?:,\d{2})?\s*R\$)", r"💰 \1", texto)
+    # MB SHOP: "{2,700,00}" = 2.700,00 ; cor numa linha e "{preço}" sozinho na linha seguinte = mesma linha
+    texto = re.sub(r"\{(\d{1,2}),(\d{3}),(\d{2})\}", r"{\1.\2,\3}", texto)
+    texto = re.sub(r"(?m)^([^\d\n{}]*[A-Za-zÀ-ÿ][^\d\n{}]*?)[ \t]*\n[ \t]*(\{\d[\d.,]*\})[ \t]*$", r"\1 \2", texto)
     t = texto.replace("🇺🇸", " esim ")
     # milhar com vírgula: 14,499 -> 14.499 ; 10,100.00 -> 10.100,00 ; 600.00 -> 600,00
     t = re.sub(r"(?<![\d.,])(\d{1,3}),(\d{3})\.(\d{2})(?!\d)", r"\1.\2,\3", t)
