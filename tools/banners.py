@@ -144,120 +144,306 @@ def caber(draw, txt, nome, peso, tam, larg, max_linhas):
     return f, quebrar(draw, txt, f, larg)
 
 
-def fundo():
-    im = Image.new("RGB", (W, H), BG)
-    glow = Image.new("L", (W // 4, H // 4), 0)
-    g = ImageDraw.Draw(glow)
-    cx, cy = int(W * 0.72 / 4), int(H * 0.40 / 4)
-    for r in range(170, 0, -2):
-        g.ellipse([cx - r, cy - r, cx + r, cy + r], fill=int(95 * (1 - r / 170) ** 1.6))
-    glow = glow.filter(ImageFilter.GaussianBlur(18)).resize((W, H))
-    cor = Image.new("RGB", (W, H), OR)
-    return Image.composite(cor, im, glow)
+CORES_RGB = {
+    "Preto": (34, 34, 38), "Preto-brilhante": (20, 20, 24), "Titânio-preto": (50, 50, 54), "Prata": (206, 208, 212),
+    "Branco": (236, 236, 234), "Titânio-branco": (226, 224, 218), "Estelar": (232, 224, 206), "Bordô": (112, 22, 38),
+    "Azul": (62, 92, 140), "Azul-profundo": (36, 52, 92), "Azul-névoa": (150, 172, 196), "Azul-céu": (164, 198, 230),
+    "Laranja": (226, 108, 40), "Natural": (184, 176, 162), "Titânio-deserto": (196, 168, 136), "Rosa": (232, 184, 194),
+    "Ouro-rosa": (226, 172, 160), "Verde": (150, 176, 150), "Sálvia": (164, 178, 150), "Verde-azulado": (82, 150, 150),
+    "Lavanda": (192, 178, 222), "Roxo": (122, 92, 152), "Dourado": (222, 192, 134), "Dourado-claro": (232, 212, 170),
+    "Glacier": (184, 212, 230), "Cinza": (112, 112, 118), "Amarelo": (240, 222, 120), "Vermelho": (180, 30, 40),
+    "Ultramarino": (70, 80, 200), "Índigo": (72, 72, 132), "Citrus": (222, 222, 104), "Bronze": (162, 112, 72),
+    "Night Sky": (30, 32, 44), "Star White": (238, 236, 230),
+}
 
 
-def celular(draw, x, y, w):
-    """Silhueta genérica de celular (traseira com câmeras), em contorno laranja. Sem marca."""
-    h = int(w * 2.05)
-    r = int(w * 0.16)
-    draw.rounded_rectangle([x, y, x + w, y + h], radius=r, outline=OR, width=6)
-    draw.rounded_rectangle([x + 14, y + 14, x + w - 14, y + h - 14], radius=r - 10, outline=(90, 45, 10), width=2)
-    bx, by, bw = x + int(w * 0.09), y + int(w * 0.09), int(w * 0.5)
-    draw.rounded_rectangle([bx, by, bx + bw, by + bw], radius=int(bw * 0.28), outline=OR2, width=4)
-    rr = int(bw * 0.17)
-    for cx, cy in [(bx + bw * 0.3, by + bw * 0.3), (bx + bw * 0.3, by + bw * 0.72), (bx + bw * 0.72, by + bw * 0.5)]:
-        draw.ellipse([cx - rr, cy - rr, cx + rr, cy + rr], outline=OR, width=5)
-        draw.ellipse([cx - rr * 0.45, cy - rr * 0.45, cx + rr * 0.45, cy + rr * 0.45], fill=(40, 40, 44))
+def rgb(nome):
+    return CORES_RGB.get(nome, (60, 60, 66))
+
+
+def _cairo():
+    try:
+        import cairocffi as cairo
+    except ImportError:
+        import subprocess, sys
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--break-system-packages", "cairocffi"], check=False)
+        import cairocffi as cairo
+    return cairo
+
+
+def _rr(ctx, x, y, w, h, r):
+    import math
+    ctx.new_sub_path()
+    ctx.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+    ctx.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    ctx.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    ctx.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    ctx.close_path()
+
+
+def _lin(cairo, x0, y0, x1, y1, stops):
+    g = cairo.LinearGradient(x0, y0, x1, y1)
+    for o, c, a in stops:
+        g.add_color_stop_rgba(o, c[0] / 255, c[1] / 255, c[2] / 255, a)
+    return g
+
+
+def _mix(c, k):  # k>0 clareia, k<0 escurece
+    return tuple(int(v + (255 - v) * k) if k > 0 else int(v * (1 + k)) for v in c)
+
+
+def _sombra(ctx, cairo, cx, cy, rx, ry, a=0.55):
+    g = cairo.RadialGradient(cx, cy, 0, cx, cy, rx)
+    g.add_color_stop_rgba(0, 0, 0, 0, a)
+    g.add_color_stop_rgba(1, 0, 0, 0, 0)
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(1, ry / rx); ctx.translate(-cx, -cy)
+    ctx.arc(cx, cy, rx, 0, 6.2832); ctx.set_source(g); ctx.fill(); ctx.restore()
+
+
+def _celular(ctx, cairo, x, y, w, cor, ang=0.0, frente=False):
+    import math
+    h = w * 2.06
+    r = w * 0.17
+    ctx.save()
+    ctx.translate(x + w / 2, y + h / 2); ctx.rotate(ang); ctx.translate(-w / 2, -h / 2)
+    # moldura metálica
+    _rr(ctx, 0, 0, w, h, r)
+    ctx.set_source(_lin(cairo, 0, 0, w, h, [(0, _mix(cor, 0.55), 1), (0.5, _mix(cor, -0.25), 1), (1, _mix(cor, 0.35), 1)]))
+    ctx.fill()
+    m = w * 0.018
+    _rr(ctx, m, m, w - 2 * m, h - 2 * m, r - m)
+    if frente:
+        ctx.set_source(_lin(cairo, 0, 0, w, h, [(0, (14, 14, 16), 1), (1, (8, 8, 10), 1)])); ctx.fill()
+        s = w * 0.045
+        _rr(ctx, s, s, w - 2 * s, h - 2 * s, r - s)
+        ctx.set_source(_lin(cairo, 0, 0, w * 0.4, h, [(0, (255, 138, 61), 1), (0.45, (160, 40, 0), 1), (1, (20, 10, 30), 1)])); ctx.fill()
+        # ilha
+        _rr(ctx, w * 0.36, h * 0.025, w * 0.28, w * 0.075, w * 0.0375); ctx.set_source_rgb(0, 0, 0); ctx.fill()
+        # relógio genérico
+        ctx.set_source_rgba(1, 1, 1, 0.92); ctx.select_font_face("sans-serif", 0, 1); ctx.set_font_size(w * 0.2)
+        te = ctx.text_extents("10:30"); ctx.move_to(w / 2 - te[2] / 2 - te[0], h * 0.2); ctx.show_text("10:30")
+    else:
+        ctx.set_source(_lin(cairo, 0, 0, w, h, [(0, _mix(cor, 0.22), 1), (0.55, cor, 1), (1, _mix(cor, -0.18), 1)])); ctx.fill()
+        # platô de câmeras
+        bx, by, bw = w * 0.07, w * 0.07, w * 0.56
+        _rr(ctx, bx, by, bw, bw * 0.98, bw * 0.26)
+        ctx.set_source(_lin(cairo, bx, by, bx + bw, by + bw, [(0, _mix(cor, 0.3), 1), (1, _mix(cor, -0.3), 1)])); ctx.fill()
+        rr = bw * 0.2
+        for cx, cy in [(bx + bw * 0.29, by + bw * 0.28), (bx + bw * 0.29, by + bw * 0.71), (bx + bw * 0.72, by + bw * 0.5)]:
+            ctx.arc(cx, cy, rr * 1.12, 0, 6.2832); ctx.set_source_rgba(*[v / 255 for v in _mix(cor, -0.45)], 1); ctx.fill()
+            ctx.arc(cx, cy, rr, 0, 6.2832)
+            g = cairo.RadialGradient(cx - rr * 0.3, cy - rr * 0.3, rr * 0.1, cx, cy, rr)
+            g.add_color_stop_rgb(0, 0.32, 0.34, 0.42); g.add_color_stop_rgb(0.5, 0.06, 0.06, 0.1); g.add_color_stop_rgb(1, 0.02, 0.02, 0.03)
+            ctx.set_source(g); ctx.fill()
+            ctx.arc(cx - rr * 0.32, cy - rr * 0.32, rr * 0.16, 0, 6.2832); ctx.set_source_rgba(1, 1, 1, 0.55); ctx.fill()
+        ctx.arc(bx + bw * 0.74, by + bw * 0.16, bw * 0.06, 0, 6.2832); ctx.set_source_rgba(1, 0.95, 0.85, 0.9); ctx.fill()
+    # reflexo diagonal
+    ctx.save(); _rr(ctx, 0, 0, w, h, r); ctx.clip()
+    ctx.move_to(w * 0.1, 0); ctx.line_to(w * 0.5, 0); ctx.line_to(-w * 0.2, h * 0.7); ctx.line_to(-w * 0.6, h * 0.7); ctx.close_path()
+    ctx.set_source_rgba(1, 1, 1, 0.07 if frente else 0.12); ctx.fill(); ctx.restore()
+    ctx.restore()
+    return h
+
+
+def _notebook(ctx, cairo, cx, y, w, cor):
+    h = w * 0.64
+    x = cx - w / 2
+    _rr(ctx, x, y, w, h, w * 0.03)
+    ctx.set_source(_lin(cairo, x, y, x + w, y + h, [(0, _mix(cor, 0.4), 1), (1, _mix(cor, -0.2), 1)])); ctx.fill()
+    m = w * 0.025
+    _rr(ctx, x + m, y + m, w - 2 * m, h - 2 * m, w * 0.015); ctx.set_source_rgb(0.04, 0.04, 0.05); ctx.fill()
+    s = w * 0.04
+    _rr(ctx, x + s, y + s, w - 2 * s, h - 2 * s, w * 0.01)
+    ctx.set_source(_lin(cairo, x, y, x + w, y + h, [(0, (255, 138, 61), 1), (0.5, (150, 36, 0), 1), (1, (18, 10, 28), 1)])); ctx.fill()
+    # base
+    by = y + h
+    ctx.move_to(x - w * 0.07, by + w * 0.01); ctx.line_to(x + w * 1.07, by + w * 0.01)
+    ctx.line_to(x + w * 1.02, by + w * 0.05); ctx.line_to(x - w * 0.02, by + w * 0.05); ctx.close_path()
+    ctx.set_source(_lin(cairo, 0, by, 0, by + w * 0.05, [(0, _mix(cor, 0.5), 1), (1, _mix(cor, -0.35), 1)])); ctx.fill()
+    _rr(ctx, cx - w * 0.09, by + w * 0.01, w * 0.18, w * 0.015, w * 0.007); ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
+    return h + w * 0.05
+
+
+def _relogio(ctx, cairo, cx, y, w, cor):
+    h = w * 1.2
+    x = cx - w / 2
+    for yy, hh in [(y - w * 0.55, w * 0.62), (y + h - w * 0.07, w * 0.62)]:
+        _rr(ctx, x + w * 0.14, yy, w * 0.72, hh, w * 0.12)
+        ctx.set_source(_lin(cairo, x, yy, x + w, yy + hh, [(0, (255, 120, 40), 1), (1, (150, 50, 10), 1)])); ctx.fill()
+    _rr(ctx, x, y, w, h, w * 0.26)
+    ctx.set_source(_lin(cairo, x, y, x + w, y + h, [(0, _mix(cor, 0.5), 1), (0.5, _mix(cor, -0.2), 1), (1, _mix(cor, 0.3), 1)])); ctx.fill()
+    m = w * 0.06
+    _rr(ctx, x + m, y + m, w - 2 * m, h - 2 * m, w * 0.21); ctx.set_source_rgb(0.02, 0.02, 0.03); ctx.fill()
+    ctx.set_source_rgba(1, 0.55, 0.2, 1); ctx.select_font_face("sans-serif", 0, 1); ctx.set_font_size(w * 0.26)
+    te = ctx.text_extents("10:30"); ctx.move_to(cx - te[2] / 2 - te[0], y + h * 0.55); ctx.show_text("10:30")
+    _rr(ctx, x + w - w * 0.02, y + h * 0.28, w * 0.07, h * 0.18, w * 0.03); ctx.set_source(_lin(cairo, 0, 0, 1, 0, [(0, _mix(cor, 0.4), 1), (1, _mix(cor, -0.3), 1)])); ctx.fill()
+    return h
+
+
+def _tablet(ctx, cairo, cx, y, w, cor):
+    h = w * 1.42
+    x = cx - w / 2
+    _rr(ctx, x, y, w, h, w * 0.07)
+    ctx.set_source(_lin(cairo, x, y, x + w, y + h, [(0, _mix(cor, 0.45), 1), (1, _mix(cor, -0.25), 1)])); ctx.fill()
+    m = w * 0.035
+    _rr(ctx, x + m, y + m, w - 2 * m, h - 2 * m, w * 0.045)
+    ctx.set_source(_lin(cairo, x, y, x + w * 0.6, y + h, [(0, (255, 138, 61), 1), (0.5, (150, 36, 0), 1), (1, (18, 10, 28), 1)])); ctx.fill()
+    return h
+
+
+def _fones(ctx, cairo, cx, y, w, cor=(238, 238, 236)):
+    h = w * 0.82
+    x = cx - w / 2
+    _rr(ctx, x, y, w, h, w * 0.3)
+    ctx.set_source(_lin(cairo, x, y, x + w, y + h, [(0, (255, 255, 255), 1), (1, (200, 200, 204), 1)])); ctx.fill()
+    ctx.move_to(x + w * 0.05, y + h * 0.36); ctx.line_to(x + w * 0.95, y + h * 0.36)
+    ctx.set_source_rgba(0, 0, 0, 0.18); ctx.set_line_width(w * 0.012); ctx.stroke()
+    ctx.arc(cx, y + h * 0.62, w * 0.03, 0, 6.2832); ctx.set_source_rgba(0.2, 0.8, 0.3, 0.9); ctx.fill()
+    return h
+
+
+def fundo_hero(it, cor):
+    """Fundo + ilustração do aparelho na cor do card (cairo, antialias)."""
+    import math
+    cairo = _cairo()
+    sf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+    ctx = cairo.Context(sf)
+    ctx.set_source_rgb(*[v / 255 for v in BG]); ctx.paint()
+    cx, cy = W / 2, 620
+    g = cairo.RadialGradient(cx, cy, 0, cx, cy, 620)
+    g.add_color_stop_rgba(0, 1, 0.42, 0, 0.55); g.add_color_stop_rgba(0.45, 1, 0.42, 0, 0.16); g.add_color_stop_rgba(1, 1, 0.42, 0, 0)
+    ctx.set_source(g); ctx.paint()
+    # anéis concêntricos sutis
+    for k, rr in enumerate(range(240, 820, 95)):
+        ctx.arc(cx, cy, rr, 0, 6.2832); ctx.set_source_rgba(1, 0.55, 0.2, 0.10 - k * 0.012); ctx.set_line_width(2); ctx.stroke()
+    # faixa diagonal laranja atrás
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32)
+    _rr(ctx, -900, 150, 1800, 70, 0); ctx.set_source_rgba(1, 0.42, 0, 0.18); ctx.fill()
+    _rr(ctx, -900, 240, 1800, 18, 0); ctx.set_source_rgba(1, 0.42, 0, 0.12); ctx.fill()
+    ctx.restore()
+    c = it["c"]
+    nome = it["n"]
+    if c in ("iPhone", "Seminovos"):
+        w = 272
+        _sombra(ctx, cairo, cx + 10, 930, 280, 36)
+        _celular(ctx, cairo, cx - w - 10, 320, w, cor, ang=-0.12, frente=True)
+        _celular(ctx, cairo, cx - 20, 345, w, cor, ang=0.10, frente=False)
+    elif c == "MacBook":
+        _sombra(ctx, cairo, cx, 900, 400, 34)
+        _notebook(ctx, cairo, cx, 470, 720, cor)
+    elif c == "Apple Watch":
+        _sombra(ctx, cairo, cx, 930, 200, 28)
+        _relogio(ctx, cairo, cx, 500, 290, cor)
+    elif c == "iPad":
+        _sombra(ctx, cairo, cx, 930, 280, 32)
+        _tablet(ctx, cairo, cx, 330, 410, cor)
+    elif c == "AirPods":
+        _sombra(ctx, cairo, cx, 880, 240, 28)
+        _fones(ctx, cairo, cx, 520, 400)
+    else:
+        _sombra(ctx, cairo, cx, 1000, 260, 30)
+        _rr(ctx, cx - 260, 700, 520, 180, 46)
+        ctx.set_source(_lin(cairo, 0, 700, 0, 880, [(0, _mix(cor, 0.5), 1), (1, _mix(cor, -0.3), 1)])); ctx.fill()
+    # degradê para a área de texto
+    gg = cairo.LinearGradient(0, 860, 0, 1010)
+    gg.add_color_stop_rgba(0, BG[0] / 255, BG[1] / 255, BG[2] / 255, 0); gg.add_color_stop_rgba(1, BG[0] / 255, BG[1] / 255, BG[2] / 255, 0.96)
+    ctx.rectangle(0, 860, W, 1060); ctx.set_source(gg); ctx.fill()
+    buf = sf.get_data()
+    im = Image.frombuffer("RGBA", (W, H), bytes(buf), "raw", "BGRA", 0, 1).convert("RGB")
+    return im
 
 
 def banner(d, esc, caminho, idx):
     it, antes = esc["item"], esc["antes"]
-    im = fundo()
+    cores = it.get("cores") or []
+    cor = rgb(cores[0]) if cores else (40, 40, 44)
+    im = fundo_hero(it, cor)
     dr = ImageDraw.Draw(im)
     M = 80
-    # topo (abaixo da área do perfil do Reels)
-    y = 230
-    fw = sora(48, 800)
+    # topo
+    y = 200
+    fw = sora(46, 800)
     dr.text((M, y), "Daika", font=fw, fill=INK)
     xw = M + dr.textlength("Daika", font=fw)
     dr.text((xw, y), ".", font=fw, fill=OR)
     dr.text((xw + dr.textlength(".", font=fw) + 12, y), "Importados", font=fw, fill=INK)
-    selo = "Baixou o preço" if antes else ("Seminovo com brinde" if it["c"] == "Seminovos" else "Oferta do dia")
+    selo = "Baixou o preço" if antes else ("Seminovo + brinde" if it["c"] == "Seminovos" else "Oferta do dia")
     fs = inter(30, 650)
-    sw = dr.textlength(selo, font=fs) + 64
-    dr.rounded_rectangle([W - M - sw, y - 2, W - M, y + 58], radius=30, fill=OR)
-    dr.text((W - M - sw + 32, y + 12), selo, font=fs, fill=(17, 17, 17))
-
-    # ilustração genérica para iPhone
-    if it["c"] in ("iPhone", "Seminovos"):
-        celular(dr, 640, 400, 300)
-
-    # produto
-    y = 470
-    cat = "Seminovo" if it["c"] == "Seminovos" else it["c"]
-    dr.text((M, y), cat, font=inter(38, 650), fill=OR2)
-    y += 70
-    larg = 540 if it["c"] in ("iPhone", "Seminovos") else W - 2 * M
-    fn, ls = caber(dr, it["n"], "Sora[wght].ttf", 800, 112, larg, 3)
+    sw = dr.textlength(selo, font=fs) + 60
+    dr.rounded_rectangle([W - M - sw, y - 4, W - M, y + 56], radius=30, fill=OR)
+    dr.text((W - M - sw + 30, y + 10), selo, font=fs, fill=(17, 17, 17))
+    # etiqueta de desconto girada sobre a ilustração
+    if antes:
+        tag = Image.new("RGBA", (300, 300), (0, 0, 0, 0))
+        tg = ImageDraw.Draw(tag)
+        tg.ellipse([10, 10, 290, 290], fill=OR)
+        tg.ellipse([26, 26, 274, 274], outline=(17, 17, 17), width=3)
+        f1, f2 = inter(30, 700), sora(54, 800)
+        t1, t2 = "economize", brl(antes - it["p"])
+        while tg.textlength(t2, font=f2) > 220:
+            f2 = sora(f2.size - 4, 800)
+        tg.text((150 - tg.textlength(t1, font=f1) / 2, 100), t1, font=f1, fill=(17, 17, 17))
+        tg.text((150 - tg.textlength(t2, font=f2) / 2, 140), t2, font=f2, fill=(17, 17, 17))
+        tag = tag.rotate(12, resample=Image.BICUBIC)
+        im.paste(tag, (W - 330, 330), tag)
+    # textos
+    y = 965
+    cat = "iPhone seminovo" if it["c"] == "Seminovos" else it["c"]
+    dr.text((M, y), cat, font=inter(34, 650), fill=OR2)
+    y += 52
+    fn, ls = caber(dr, it["n"], "Sora[wght].ttf", 800, 90, W - 2 * M, 2)
     for l in ls:
         dr.text((M, y), l, font=fn, fill=INK)
-        y += int(fn.size * 1.08)
-    y += 16
+        y += int(fn.size * 1.06)
     v = it.get("v", "")
     if v:
-        fv, lv = caber(dr, v, "Inter[opsz,wght].ttf", 500, 44, larg, 2)
-        for l in lv:
-            dr.text((M, y), l, font=fv, fill=MUTED)
-            y += int(fv.size * 1.3)
-
-    # bloco de preço
-    y = max(y + 50, 1000)
-    dr.rounded_rectangle([M - 10, y, W - M + 10, y + 430], radius=44, fill=PANEL, outline=LINE, width=2)
-    py = y + 50
+        dr.text((M, y + 4), v, font=inter(38, 500), fill=MUTED)
+        y += 58
+    # preço
+    y += 18
     if antes:
         fa = inter(40, 500)
-        ta = "de " + brl(antes)
-        dr.text((M + 40, py), ta, font=fa, fill=MUTED)
-        tw = dr.textlength(ta, font=fa)
-        dr.line([M + 40 + dr.textlength("de ", font=fa), py + 26, M + 40 + tw, py + 26], fill=MUTED, width=3)
-        badge = "−" + brl(antes - it["p"])
-        fb = inter(34, 700)
-        bw = dr.textlength(badge, font=fb) + 40
-        dr.rounded_rectangle([M + 60 + tw, py - 4, M + 60 + tw + bw, py + 52], radius=26, fill=(60, 30, 8))
-        dr.text((M + 80 + tw, py + 6), badge, font=fb, fill=OR2)
-        py += 70
-    else:
-        dr.text((M + 40, py), "por", font=inter(40, 500), fill=MUTED)
-        py += 64
-    fp = sora(150, 800)
+        ta = brl(antes)
+        y -= 40
+        dr.text((M, y + 40), "de", font=fa, fill=MUTED)
+        x0 = M + dr.textlength("de ", font=fa)
+        dr.text((x0, y + 40), ta, font=fa, fill=MUTED)
+        dr.line([x0, y + 66, x0 + dr.textlength(ta, font=fa), y + 66], fill=MUTED, width=3)
+        dr.text((x0 + dr.textlength(ta, font=fa) + 18, y + 40), "por", font=fa, fill=MUTED)
+        y += 86
+    fp = sora(128, 800)
     tp = brl(it["p"])
-    while dr.textlength(tp, font=fp) > W - 2 * M - 80 and fp.size > 90:
+    while dr.textlength(tp, font=fp) > W - 2 * M - 160 and fp.size > 90:
         fp = sora(fp.size - 8, 800)
-    dr.text((M + 40, py), tp, font=fp, fill=INK)
-    dr.text((M + 44 + dr.textlength(tp, font=fp) - 4, py + fp.size * 0.62), "", font=inter(36), fill=MUTED)
-    py += int(fp.size * 1.12)
+    dr.text((M, y), tp, font=fp, fill=INK)
+    dr.text((M + dr.textlength(tp, font=fp) + 16, y + fp.size * 0.55), "no Pix", font=inter(38, 600), fill=MUTED)
+    y += int(fp.size * 1.1)
     pc = parcela(d, it["p"])
-    linha = "no Pix" + (f"  ·  ou {pc[0]}x de {brl(pc[1], True)}" if pc else "")
-    dr.text((M + 40, py), linha, font=inter(40, 600), fill=OR2)
-    py += 70
-    cores = it.get("cores") or []
+    if pc:
+        dr.text((M, y), f"ou {pc[0]}x de {brl(pc[1], True)} no cartão", font=inter(40, 600), fill=OR2)
+        y += 66
+    # amostras de cor
     if cores:
-        tc = "Cores: " + ", ".join(cores) + ("  ·  outras sob consulta" if it.get("outras") else "")
-        fc, lc = caber(dr, tc, "Inter[opsz,wght].ttf", 500, 34, W - 2 * M - 80, 2)
-        dr.text((M + 40, py), lc[0], font=fc, fill=MUTED)
-
-    # rodapé (acima da área de legenda do Reels)
-    y2 = 1500
-    fcta = sora(46, 800)
+        x = M
+        for c in cores[:4]:
+            dr.ellipse([x, y + 6, x + 34, y + 40], fill=rgb(c), outline=(90, 90, 96), width=2)
+            x += 46
+        tc = ", ".join(cores[:4]) + (" + outras" if it.get("outras") else "")
+        dr.text((x + 8, y + 6), tc, font=inter(32, 500), fill=MUTED)
+    # rodapé (acima da legenda do Reels)
+    y2 = 1610
+    dr.line([M, y2 - 26, W - M, y2 - 26], fill=LINE, width=2)
+    fcta = sora(40, 800)
     cta = "Chame no WhatsApp"
-    cw = dr.textlength(cta, font=fcta) + 120
-    dr.rounded_rectangle([M - 10, y2, M - 10 + cw, y2 + 104], radius=52, fill=OR)
-    dr.text((M + 50, y2 + 24), cta, font=fcta, fill=(17, 17, 17))
-    fi = inter(36, 600)
-    dr.text((M + 10, y2 + 130), WHATS + "  ·  " + SITE, font=fi, fill=INK)
+    cw = dr.textlength(cta, font=fcta) + 100
+    dr.rounded_rectangle([M, y2, M + cw, y2 + 88], radius=44, fill=OR)
+    dr.text((M + 50, y2 + 20), cta, font=fcta, fill=(17, 17, 17))
+    fi = inter(32, 600)
+    dr.text((M + cw + 30, y2 + 8), WHATS, font=fi, fill=INK)
+    dr.text((M + cw + 30, y2 + 48), SITE, font=inter(28, 500), fill=MUTED)
     ref = it.get("ref")
     nota = ("Ref. " + ref + "  ·  " if ref else "") + "Preço de hoje, sujeito a disponibilidade."
-    dr.text((M + 10, y2 + 186), nota, font=inter(28, 500), fill=MUTED)
+    dr.text((M, y2 + 112), nota, font=inter(26, 500), fill=MUTED)
     im.save(caminho, quality=92)
     return caminho
 
