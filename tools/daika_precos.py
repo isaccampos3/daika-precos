@@ -41,7 +41,7 @@ CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"dourado claro|light gold", "Dourado-claro"),
     (r"dourado|gold", "Dourado"),
     (r"rosa|rose|pink", "Rosa"),
-    (r"lavanda|lavender", "Lavanda"),
+    (r"lavanda|lavender|lavander", "Lavanda"),
     (r"salvia|sage", "Sálvia"),
     (r"verde|green", "Verde"),
     (r"roxo|purple", "Roxo"),
@@ -234,7 +234,7 @@ def det_ipad(t, sec):
 
 def det_iphone(t, sec):
     tem_word = bool(re.search(r"\biphone|\biph\b|\bip\b", t)) or sec == "iPhone"
-    if tem_word and re.search(r"\bduo\b", t):
+    if tem_word and re.search(r"\b(duo|dou)\b", t):  # "DOU" = erro de digitação comum (Bakkour)
         return "iPhone", "iPhone Duo", None
     if tem_word and re.search(r"\bfold\b", t):
         return "iPhone", "iPhone Fold", None
@@ -262,11 +262,13 @@ def det_carregador(t, sec):
     if "magsafe" in t and not re.search(r"\bfonte\b", t):
         return "Carregadores", "Carregador MagSafe", (m.group(1) + " m") if m else ""
     if re.search(r"\bcabo\b|\bcable\b", t):
-        tipo = "USB-C para Lightning" if "lightning" in t else ("USB-C" if re.search(r"usb ?c|tipo c", t) else "")
+        tipo = "USB-C para Lightning" if "lightning" in t else ("Apple Watch" if "watch" in t else ("USB-C" if re.search(r"usb ?c|tipo c|iphone 1[5-9]", t) else ""))  # cabo do iPhone 15+ = USB-C
         q = " original China" if "china" in t else (" original Apple" if "original" in t else (" primeira linha" if re.search(r"primeira linha|\b1 ?a? linha", t) else ""))
         return "Carregadores", ("Cabo " + tipo).strip() + q, ((m.group(1) + " m") if m else "")
     q = " original China" if "china" in t else (" original Apple" if "original" in t else (" Foxconn" if re.search(r"fox ?co", t) else (" primeira linha" if re.search(r"primeira linha|\b1 ?a? linha", t) else "")))
     tipo = " USB-C" if re.search(r"usb ?c|tipo c", t) else (" USB" if re.search(r"usb|ubs", t) else "")
+    if not tipo and w and w.group(1) in ("20", "30", "35"):
+        tipo = " USB-C"  # fonte Apple 20W/30W/35W é USB-C ("Fonte 20W" = "Fonte USB-C 20W")
     return "Carregadores", "Fonte" + tipo + (f" {w.group(1)}W" if w else "") + q, ""
 
 
@@ -321,6 +323,8 @@ def det_xiaomi(t, sec):
     nome = _titulo(re.sub(r"\s+", " ", (antes + " " + extra)).strip())
     if not nome.lower().startswith("xiaomi"):
         nome = "Xiaomi " + nome
+    if " Pro" not in nome:  # "4G" só distingue modelo nos Pro (Note 15 Pro 4G x 5G); Redmi 15c 4G = Redmi 15c
+        nome = re.sub(r"\s+4G\b", "", nome)
     v = f"{m.group(1)} GB · {m.group(2)} GB" if m else ""
     return "Xiaomi", nome, v
 
@@ -350,7 +354,7 @@ DETS_EXTRA = [det_xiaomi, det_drone, det_rayban]
 
 def tipo_chip(ctx):
     """eSIM = chip virtual (mesma coisa). Chip físico só quando a lista diz físico/Anatel ou "chip" sem "virtual"."""
-    if re.search(r"fisico|anatel", ctx):
+    if re.search(r"fisico|anatel|nano ?-?sim", ctx):  # nano-SIM = chip físico
         return "chip físico"
     if re.search(r"\be ?sim\b|chip virtual|\bvirtual\b", ctx):
         return "eSIM"
@@ -622,6 +626,8 @@ def normalizar(texto):
     texto = _modelo_sub(texto)
     # TM: "MACBOOK MINI M6" = Mac mini M6
     texto = re.sub(r"(?i)mac ?book mini", "MAC MINI", texto)
+    # INFINITY: "💰 Atacado: R$770 | Varejo: R$770" = custo é o atacado
+    texto = re.sub(r"(?i)atacado\s*:\s*(R\$\s*[\d.,]+)\s*\|?\.?\s*varejo\s*:\s*R\$\s*[\d.,]+", r"\1", texto)
     # BOB: "🖤MINDNIGHT 💰" + linha "14.499 R$" = mesma linha
     texto = re.sub(r"💰[ \t]*\n\s*(\d{1,2}[.,]\d{3}(?:,\d{2})?\s*R\$)", r"💰 \1", texto)
     # MB SHOP: "{2,700,00}" = 2.700,00 ; cor numa linha e "{preço}" sozinho na linha seguinte = mesma linha
@@ -693,6 +699,7 @@ def normalizar(texto):
             l = re.sub(r"(?i)^(\s*)mi pad", r"\1Xiaomi Pad", l)
             l = re.sub(r"(?i)^(\s*)mi (\d)", r"\1Xiaomi \2", l)
             l = re.sub(r"(?i)(\d+)\s*gb\s*/\s*(\d+)\s*gb", r"\1/\2", l)
+            l = re.sub(r"(?i)\b(\d{1,2})\s*/\s*(\d{2,4})\s*gb\b", r"\1/\2", l)  # INFINITY: "3/64GB"
             l = re.sub(r"(?i)\b(\d+)/(\d+)g\b", r"\1/\2", l)
             l = re.sub(r"(?i)\b(\d{2,4})\s*gb\s+(\d{1,2})\s*ram\b", r"\2/\1", l)
         # Apple Watch sem a palavra "watch"
@@ -716,7 +723,7 @@ def normalizar(texto):
             if extrair_preco(prev)[0] is None and re.search(r"\bmac", prev):
                 res[-1] = res[-1].rstrip() + " " + l.strip()
                 continue
-        if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|ll/?a|\d{1,2}\s*ram\b|[45]g$)", n):
+        if res and extrair_preco(n)[0] is None and re.match(r"^(\d{2,4}\s*(gb|tb)\b|1\s*tb\b|americano|japon|indiano|e-?sim|esim|pulseira|dubai|anatel|com chip|chip fisico|ll/?a|\d{1,2}\s*ram\b|[45]g$)", n):
             prev = norm(res[-1].strip())
             if extrair_preco(prev)[0] is None and re.search(r"iphone|watch|redmi|poco|xiaomi", prev):
                 res[-1] = res[-1].rstrip() + " " + l.strip()
@@ -737,25 +744,49 @@ def ler_seminovos(fornecedor, texto):
     bloco = None
     ultimo = None
     dubai_sec = False  # seminovo de Dubai (🇦🇪) costuma ter peça trocada; dos EUA (🇺🇸) não
-    for bruta in texto.splitlines():
-        if not bruta.strip():
-            continue
+    eua_sec = False  # seção "Semi novo americano" (Bakkour): aparelho americano = eSIM
+    linhas = [l for l in texto.splitlines() if l.strip()]
+    pend = []  # BANANA/Bakkour: cores ANTES do preço ("⏸️LARANJA" / "⏸️AZUL" / "💵R$6.800")
+
+    def cor_antes_do_preco(k):
+        """Linha k só de cor: pertence ao PRÓXIMO preço se as linhas seguintes forem só cor até um preço sem cor."""
+        for l2 in linhas[k + 1:]:
+            t2 = norm(l2)
+            p2, s2 = extrair_preco(t2)
+            if p2 is not None:
+                return not cores(s2) and not (detectar(s2, None) or (None,))[0]
+            if not (cores(t2) and _so_cor(t2)):
+                return False
+        return False
+
+    for k, bruta in enumerate(linhas):
         t = norm(bruta)
+        # linha de grade/bateria ("🟰 GRADE A+ , 🔋85-99%", "🔋 85%-95%"): não é preço
+        if bloco and ("🔋" in bruta or re.search(r"\d{2,3}\s*%", t)) and "$" not in t:
+            g = re.search(r"grade\s*([abc]\+?)", t)
+            if g and not bloco["grade"]:
+                bloco["grade"] = g.group(1).upper()
+            b = re.search(r"(\d{2,3})\s*%?\s*(-|a|ate)?\s*(\d{2,3})?\s*%", t)
+            if b:
+                bloco["bat"] = "100%" if b.group(1) == "100" else b.group(1) + "%+"
+            continue
         e_dubai = "🇦🇪" in bruta or bool(re.search(r"\bdubai\b|emirad", t))
         e_eua = "🇺🇸" in bruta or bool(re.search(r"\bamerican[oa]s?\b|\busa\b|\bll/?a\b|\beua\b", t))
         preco, sem_preco = extrair_preco(t)
         mod = detectar(sem_preco, None)
         if not (mod and mod[0] == "iPhone"):
             if e_dubai:
-                dubai_sec = True
+                dubai_sec, eua_sec = True, False
             elif e_eua:
                 dubai_sec = False
+                eua_sec = bool(re.search(r"american", t)) or eua_sec
         if mod and mod[0] == "iPhone":
             g = re.search(r"grade\s*([abc]\+?)", t)
             dub = e_dubai or (dubai_sec and not e_eua)
             bloco = {"n": mod[1], "arm": armazenamento(sem_preco) or "", "grade": g.group(1).upper() if g else "", "bat": "",
-                     "obs": "Dubai: consulte se há peça trocada" if dub else "", "hdr": t}
+                     "obs": "Dubai: consulte se há peça trocada" if dub else "", "hdr": t + (" esim" if eua_sec and not dub and not tipo_chip(t) else "")}
             ultimo = None
+            pend = []
         elif bloco and e_dubai and not bloco["obs"]:
             bloco["obs"] = "Dubai: consulte se há peça trocada"
         if preco is None:
@@ -771,6 +802,8 @@ def ler_seminovos(fornecedor, texto):
                 elif re.search(r"com detalhe", t):
                     txt = "Com detalhes de uso na carcaça ou tela"
                 bloco["obs"] = txt[:1].upper() + txt[1:]
+            elif bloco and cores(t) and _so_cor(t) and cor_antes_do_preco(k):
+                pend += cores(t)
             elif ultimo is not None and cores(t) and _so_cor(t):
                 ultimo["cores"] = sorted(set(ultimo["cores"]) | set(cores(t)))
             continue
@@ -781,9 +814,14 @@ def ler_seminovos(fornecedor, texto):
             sim_s = tipo_chip(ctx)
             if sim_s:
                 break
-        partes = [bloco["arm"]] + ([sim_s] if sim_s else []) + ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"Bateria {bloco['bat']}"] if bloco["bat"] else [])
+        # UM card por modelo + armazenamento + chip: grade e bateria vão na observação, não na variação
+        partes = [bloco["arm"]] + ([sim_s] if sim_s else [])
+        extra = ", ".join(x for x in ([f"Grade {bloco['grade']}"] if bloco["grade"] else []) + ([f"bateria {bloco['bat']}"] if bloco["bat"] else []))
+        obs = " · ".join(x for x in (bloco["obs"], extra) if x)
+        cs = sorted(set(cores(sem_preco)) | set(pend))
+        pend = []
         ultimo = {"forn": fornecedor, "c": "Seminovos", "n": bloco["n"], "v": " · ".join(x for x in partes if x),
-                  "obs": bloco["obs"], "cores": cores(sem_preco), "custo": preco, "linha": bruta.strip()}
+                  "obs": obs, "cores": cs, "custo": preco, "linha": bruta.strip()}
         itens.append(ultimo)
     return itens, ignoradas
 
@@ -884,10 +922,10 @@ def main():
             it["n"] = 'MacBook Neo 13"'
         it["cores"] = sorted({cor_canonica(it["n"], c) for c in it.get("cores", [])})
         sim_padrao(it)
-        grupos[(it["c"], it["n"], it["v"], it.get("obs", ""))].append(it)
+        grupos[(it["c"], it["n"], it["v"])].append(it)
 
     site, rel = [], []
-    for (c, n, v, obs), its in grupos.items():
+    for (c, n, v), its in grupos.items():
         # UM card por modelo + variação (armazenamento, chip). Pedido do Isac: o card mostra o preço da COR MAIS CARA
         # (cada cor pelo fornecedor mais barato dela); as cores mais baratas vão em "outras" (consulte).
         por_cor, forn_cor = {}, {}
@@ -902,8 +940,10 @@ def main():
         cores_min = sorted(k for k, v in coloridas.items() if v == custo and k)
         outras = sorted(k for k, v in coloridas.items() if v < custo and k)
         baratos = [i for i in its if i["custo"] == custo and (not cores_min or set(i["cores"]) & set(cores_min) or not i["cores"])] or [i for i in its if i["custo"] == custo]
+        # observação (Dubai, grade, bateria, garantia) = a do fornecedor que define o preço do card
+        obs = " / ".join(dict.fromkeys(i.get("obs", "") for i in baratos if i.get("obs")))
         preco, m = aplicar_margem(custo, c, cfg, n)
-        ref = ref_item(c, n, v, obs)
+        ref = ref_item(c, n, v, obs.split(" · ")[0] if obs.startswith("Dubai") or obs.startswith("Lacrado") else "")
         item = {"c": c, "n": n, "v": v, "p": preco, "ref": ref}
         if cores_min:
             item["cores"] = cores_min
