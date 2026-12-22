@@ -23,7 +23,7 @@ CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"jet ?black", "Preto-brilhante"),
     (r"rose gold|rosa gold|ouro rosa", "Ouro-rosa"),
     (r"dark bron\w*|bronze", "Bronze"),
-    (r"laranja cosmico|cosmic orange|laranja", "Laranja"),
+    (r"laranja cosmico|cosmic orange|orange cosmic|orange|laranja", "Laranja"),
     (r"azul profundo|deep blue", "Azul-profundo"),
     (r"azul nevoa|mist blue|azul claro", "Azul-névoa"),
     (r"azul ceu|sky ?blue", "Azul-céu"),
@@ -641,6 +641,8 @@ def normalizar(texto):
     # ano/modelo não são preço
     t = re.sub(r"(?im)^\s*ano\s*20\d\d\s*$\n?", "", t)
     t = re.sub(r"(?im)^\s*modelo\s*a?\d{3,5}\s*$\n?", "", t)
+    # Ray-Ban: "T 150 - S 50" = tamanho da armação (ponte/lente), não é preço
+    t = re.sub(r"(?im)^\s*T\s*\d{2,3}\s*-\s*S\s*\d{2,3}\s*$\n?", "", t)
     # cor colada no preço: GLACIER8.720 -> GLACIER 8.720 (mas não o código Ray-Ban "RW4006")
     t = re.sub(r"(?m)(?<!\b[Rr])([A-Za-zÀ-ÿ])(\d{1,2}\.\d{3}(?:,\d{2})?|\d{4,5})(\s*(?:\(\d+\))?\s*$)", r"\1 \2\3", t)
     t = re.sub(r"(\s+|(?<=\}))202[3-7](?=5G)", " ", t)
