@@ -302,6 +302,29 @@ def _fones(ctx, cairo, cx, y, w, cor=(238, 238, 236)):
     return h
 
 
+def _headphone(ctx, cairo, cx, y, w, cor):
+    """AirPods Max: arco + duas conchas na cor do card."""
+    r = w * 0.42
+    # arco (headband)
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.arc(cx, y + r + w * 0.02, r, 3.25, 6.17)
+    ctx.set_source_rgba(*[v / 255 for v in _mix(cor, -0.35)], 1); ctx.set_line_width(w * 0.075); ctx.stroke()
+    ctx.arc(cx, y + r + w * 0.02, r, 3.35, 6.07)
+    ctx.set_source_rgba(1, 1, 1, 0.22); ctx.set_line_width(w * 0.03); ctx.stroke()
+    cw, ch = w * 0.27, w * 0.40
+    cy = y + r * 0.95
+    for sx in (-1, 1):
+        x0 = cx + sx * (r - cw * 0.15) - cw / 2
+        # haste
+        _rr(ctx, x0 + cw * 0.38, cy - w * 0.08, cw * 0.24, w * 0.12, cw * 0.1)
+        ctx.set_source_rgba(0.78, 0.78, 0.80, 1); ctx.fill()
+        _rr(ctx, x0, cy, cw, ch, cw * 0.42)
+        ctx.set_source(_lin(cairo, x0, cy, x0 + cw, cy + ch, [(0, _mix(cor, 0.45), 1), (1, _mix(cor, -0.3), 1)])); ctx.fill()
+        _rr(ctx, x0 + (cw * 0.55 if sx < 0 else 0), cy + ch * 0.12, cw * 0.45, ch * 0.76, cw * 0.2)
+        ctx.set_source_rgba(0, 0, 0, 0.25); ctx.fill()
+    return ch + r
+
+
 def fundo_hero(it, cor):
     """Fundo + ilustração do aparelho na cor do card (cairo, antialias)."""
     import math
@@ -337,6 +360,9 @@ def fundo_hero(it, cor):
     elif c == "iPad":
         _sombra(ctx, cairo, cx, 930, 280, 32)
         _tablet(ctx, cairo, cx, 330, 410, cor)
+    elif c == "AirPods" and "Max" in nome:
+        _sombra(ctx, cairo, cx, 900, 300, 30)
+        _headphone(ctx, cairo, cx, 360, 560, cor)
     elif c == "AirPods":
         _sombra(ctx, cairo, cx, 880, 240, 28)
         _fones(ctx, cairo, cx, 520, 400)
