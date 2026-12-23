@@ -54,7 +54,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 9600,
+   "p": 9500,
    "ref": "E6BB4",
    "cores": [
     "Bordô"
@@ -68,10 +68,13 @@
   {
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
-   "v": "512 GB · eSIM",
-   "p": 10800,
-   "ref": "AP5SL",
+   "v": "256 GB · chip físico",
+   "p": 11099,
+   "ref": "VJJVS",
    "cores": [
+    "Bordô"
+   ],
+   "outras": [
     "Azul",
     "Prata",
     "Preto"
@@ -79,14 +82,71 @@
   },
   {
    "c": "iPhone",
-   "n": "iPhone 18 Pro",
-   "v": "256 GB · eSIM",
-   "p": 8950,
-   "ref": "XDJH6",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 11000,
+   "ref": "AP5SL",
    "cores": [
-    "Azul"
+    "Bordô"
    ],
    "outras": [
+    "Azul",
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "512 GB · chip físico",
+   "p": 12699,
+   "ref": "7UARG",
+   "cores": [
+    "Azul",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "1 TB · eSIM",
+   "p": 14200,
+   "ref": "GQ4HT",
+   "cores": [
+    "Bordô"
+   ],
+   "outras": [
+    "Azul",
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro Max",
+   "v": "2 TB · eSIM",
+   "p": 19900,
+   "ref": "L8MKZ",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Bordô",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "256 GB · eSIM",
+   "p": 8900,
+   "ref": "XDJH6",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Azul",
     "Bordô",
     "Preto"
    ]
@@ -95,9 +155,27 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro",
    "v": "512 GB · eSIM",
-   "p": 10450,
+   "p": 11299,
    "ref": "FGFGJ",
    "cores": [
+    "Preto"
+   ],
+   "outras": [
+    "Azul",
+    "Bordô",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 18 Pro",
+   "v": "1 TB · eSIM",
+   "p": 13000,
+   "ref": "4MJN3",
+   "cores": [
+    "Bordô"
+   ],
+   "outras": [
     "Azul"
    ]
   },
@@ -105,11 +183,26 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "256 GB · eSIM",
-   "p": 15200,
+   "p": 14699,
    "ref": "A7J3R",
    "cores": [
-    "Branco",
+    "Branco"
+   ],
+   "outras": [
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Duo",
+   "v": "512 GB · eSIM",
+   "p": 16200,
+   "ref": "CCJDS",
+   "cores": [
+    "Preto"
+   ],
+   "outras": [
+    "Branco"
    ]
   },
   {
@@ -129,30 +222,90 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "2 TB · eSIM",
-   "p": 24000,
-   "ref": "VV55J"
+   "p": 23220,
+   "ref": "VV55J",
+   "cores": [
+    "Branco"
+   ],
+   "outras": [
+    "Preto"
+   ]
   },
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 8700,
+   "p": 8680,
    "ref": "C6GG9",
    "cores": [
     "Prata"
    ],
    "outras": [
-    "Azul"
+    "Azul",
+    "Laranja"
    ]
   },
   {
    "c": "iPhone",
-   "n": "iPhone 17 Pro",
-   "v": "256 GB · eSIM",
-   "p": 8300,
-   "ref": "9RMGP",
+   "n": "iPhone 17 Pro Max",
+   "v": "256 GB · chip físico",
+   "p": 8950,
+   "ref": "RZD8T",
    "cores": [
     "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 9600,
+   "ref": "FZH2D",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "512 GB · chip físico",
+   "p": 10299,
+   "ref": "RSXY4",
+   "cores": [
+    "Azul",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "1 TB · eSIM",
+   "p": 11699,
+   "ref": "B2AFB",
+   "cores": [
+    "Azul"
+   ],
+   "outras": [
+    "Laranja",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro Max",
+   "v": "2 TB · eSIM",
+   "p": 12450,
+   "ref": "DM6DB",
+   "cores": [
+    "Azul"
    ],
    "outras": [
     "Laranja"
@@ -161,20 +314,98 @@
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro",
+   "v": "256 GB · eSIM",
+   "p": 8350,
+   "ref": "9RMGP",
+   "cores": [
+    "Azul"
+   ],
+   "outras": [
+    "Laranja",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "256 GB · chip físico",
+   "p": 8900,
+   "ref": "FH493",
+   "cores": [
+    "Azul",
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
    "v": "512 GB · eSIM",
-   "p": 9450,
+   "p": 9300,
    "ref": "W67RY",
    "cores": [
     "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Laranja"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17 Pro",
+   "v": "512 GB · chip físico",
+   "p": 9599,
+   "ref": "36JL4",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Laranja"
    ]
   },
   {
    "c": "iPhone",
    "n": "iPhone Air",
    "v": "256 GB · eSIM",
-   "p": 6400,
+   "p": 6550,
    "ref": "4AHZK",
    "cores": [
+    "Branco"
+   ],
+   "outras": [
+    "Azul",
+    "Dourado",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Air",
+   "v": "512 GB · eSIM",
+   "p": 7300,
+   "ref": "HZ62A",
+   "cores": [
+    "Branco",
+    "Preto"
+   ],
+   "outras": [
+    "Azul",
+    "Dourado"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone Air",
+   "v": "1 TB · eSIM",
+   "p": 8499,
+   "ref": "Q8T8N",
+   "cores": [
+    "Azul"
+   ],
+   "outras": [
+    "Branco",
+    "Dourado",
     "Preto"
    ]
   },
@@ -194,28 +425,62 @@
    "c": "iPhone",
    "n": "iPhone 17",
    "v": "256 GB · eSIM",
-   "p": 6300,
+   "p": 6200,
    "ref": "SMQSF",
    "cores": [
     "Branco",
-    "Preto",
     "Roxo"
    ],
    "outras": [
     "Azul",
+    "Preto",
     "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17e",
+   "v": "256 GB · eSIM",
+   "p": 5150,
+   "ref": "VHV6N",
+   "cores": [
+    "Branco",
+    "Preto",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 17e",
+   "v": "512 GB · eSIM",
+   "p": 5650,
+   "ref": "GUHFN",
+   "cores": [
+    "Branco",
+    "Preto",
+    "Rosa"
    ]
   },
   {
    "c": "iPhone",
    "n": "iPhone 16 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 7500,
+   "p": 7450,
    "ref": "D4PGE",
    "cores": [
     "Titânio-deserto"
    ],
    "outras": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16 Pro Max",
+   "v": "512 GB · eSIM",
+   "p": 7680,
+   "ref": "4ELLD",
+   "cores": [
     "Preto"
    ]
   },
@@ -236,8 +501,23 @@
    "c": "iPhone",
    "n": "iPhone 16 Plus",
    "v": "128 GB · eSIM",
-   "p": 6050,
+   "p": 6000,
    "ref": "GN9BD",
+   "cores": [
+    "Rosa"
+   ],
+   "outras": [
+    "Azul",
+    "Branco",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16 Plus",
+   "v": "128 GB · chip físico",
+   "p": 6199,
+   "ref": "6DWBX",
    "cores": [
     "Rosa"
    ],
@@ -263,11 +543,14 @@
    "c": "iPhone",
    "n": "iPhone 16",
    "v": "128 GB · eSIM",
-   "p": 5350,
+   "p": 5300,
    "ref": "K94DL",
    "cores": [
-    "Azul",
+    "Azul"
+   ],
+   "outras": [
     "Branco",
+    "Preto",
     "Verde"
    ]
   },
@@ -275,10 +558,36 @@
    "c": "iPhone",
    "n": "iPhone 16",
    "v": "128 GB · chip físico",
-   "p": 5450,
+   "p": 5550,
    "ref": "RUS78",
    "cores": [
+    "Rosa"
+   ],
+   "outras": [
+    "Azul",
     "Branco",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16e",
+   "v": "128 GB · eSIM",
+   "p": 4299,
+   "ref": "BBNY9",
+   "cores": [
+    "Branco",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 16e",
+   "v": "128 GB · chip físico",
+   "p": 4050,
+   "ref": "8DWVW",
+   "cores": [
     "Preto"
    ]
   },
@@ -296,12 +605,13 @@
    "c": "iPhone",
    "n": "iPhone 15",
    "v": "128 GB · eSIM",
-   "p": 4450,
+   "p": 4350,
    "ref": "EWK5X",
    "cores": [
-    "Azul"
+    "Rosa"
    ],
    "outras": [
+    "Azul",
     "Preto"
    ]
   },
@@ -309,18 +619,51 @@
    "c": "iPhone",
    "n": "iPhone 15",
    "v": "128 GB · chip físico",
-   "p": 4450,
+   "p": 4380,
    "ref": "HMNP2",
    "cores": [
+    "Rosa"
+   ],
+   "outras": [
     "Azul",
     "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "256 GB · eSIM",
+   "p": 4400,
+   "ref": "EZE35",
+   "cores": [
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "512 GB · eSIM",
+   "p": 4950,
+   "ref": "U4RGG",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPhone",
+   "n": "iPhone 15",
+   "v": "512 GB · chip físico",
+   "p": 5449,
+   "ref": "L3GNS",
+   "cores": [
+    "Rosa"
    ]
   },
   {
    "c": "Seminovos",
    "n": "iPhone 17 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 7800,
+   "p": 7550,
    "ref": "BKA9Y",
    "cores": [
     "Prata"
@@ -329,107 +672,29 @@
     "Azul",
     "Laranja"
    ],
-   "obs": "Grade A+, bateria 100%"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 17 Pro Max",
-   "v": "512 GB · eSIM",
-   "p": 8100,
-   "ref": "35PM4",
-   "cores": [
-    "Prata"
-   ],
-   "outras": [
-    "Laranja"
-   ],
-   "obs": "Grade A+, bateria 100%"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 17 Pro Max",
-   "v": "1 TB · eSIM",
-   "p": 9400,
-   "ref": "97HK6",
-   "cores": [
-    "Laranja",
-    "Prata"
-   ],
-   "obs": "Grade A+, bateria 100%"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 17 Pro",
-   "v": "256 GB · eSIM",
-   "p": 7050,
-   "ref": "M9RKP",
-   "cores": [
-    "Laranja"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone Air",
-   "v": "256 GB · eSIM",
-   "p": 5400,
-   "ref": "JG6B9",
-   "cores": [
-    "Branco",
-    "Dourado",
-    "Preto"
-   ],
-   "obs": "Grade A+, bateria 100%"
+   "obs": "Grade A+"
   },
   {
    "c": "Seminovos",
    "n": "iPhone 17",
    "v": "256 GB · eSIM",
-   "p": 5500,
+   "p": 5550,
    "ref": "DT8ZX",
    "cores": [
-    "Branco"
-   ],
-   "outras": [
-    "Azul",
-    "Preto",
-    "Roxo",
-    "Verde"
-   ],
-   "obs": "Grade A+, bateria 100%"
+    "Preto"
+   ]
   },
   {
    "c": "Seminovos",
    "n": "iPhone 16 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 5450,
+   "p": 5400,
    "ref": "2MQTY",
    "cores": [
-    "Branco",
-    "Titânio-deserto"
-   ],
-   "outras": [
     "Dourado",
     "Natural",
     "Preto"
-   ],
-   "obs": "Grade A, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 16 Pro",
-   "v": "128 GB · eSIM",
-   "p": 4650,
-   "ref": "CD75Y",
-   "cores": [
-    "Branco",
-    "Preto",
-    "Titânio-deserto"
-   ],
-   "outras": [
-    "Natural"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
@@ -457,49 +722,35 @@
    "c": "Seminovos",
    "n": "iPhone 15 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 4600,
+   "p": 4450,
    "ref": "BA26P",
    "cores": [
-    "Azul",
-    "Branco"
-   ],
-   "outras": [
     "Natural",
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
    "n": "iPhone 15 Pro",
    "v": "128 GB · eSIM",
-   "p": 3930,
+   "p": 3850,
    "ref": "H9YCN",
    "cores": [
-    "Azul",
-    "Branco"
-   ],
-   "outras": [
     "Natural",
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
    "n": "iPhone 15 Pro",
    "v": "256 GB · eSIM",
-   "p": 4300,
+   "p": 4100,
    "ref": "6FSCE",
    "cores": [
-    "Branco"
-   ],
-   "outras": [
     "Azul",
     "Natural",
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
@@ -510,10 +761,6 @@
    "cores": [
     "Azul",
     "Rosa"
-   ],
-   "outras": [
-    "Amarelo",
-    "Preto"
    ]
   },
   {
@@ -523,26 +770,21 @@
    "p": 3650,
    "ref": "SDFZY",
    "cores": [
-    "Branco",
     "Dourado",
     "Preto",
     "Roxo"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
    "n": "iPhone 14 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 3830,
+   "p": 3850,
    "ref": "MTSAD",
    "cores": [
-    "Branco",
     "Dourado",
-    "Preto",
     "Roxo"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
    "c": "Seminovos",
@@ -551,10 +793,7 @@
    "p": 3300,
    "ref": "ZUPRJ",
    "cores": [
-    "Dourado"
-   ],
-   "outras": [
-    "Preto",
+    "Dourado",
     "Roxo"
    ]
   },
@@ -562,174 +801,115 @@
    "c": "Seminovos",
    "n": "iPhone 14 Pro",
    "v": "256 GB · eSIM",
-   "p": 3400,
+   "p": 3550,
    "ref": "5UT6T",
    "cores": [
-    "Branco",
     "Dourado",
     "Preto",
     "Roxo"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
-   "c": "Seminovos",
-   "n": "iPhone 14 Pro",
-   "v": "512 GB · eSIM",
-   "p": 3500,
-   "ref": "4DCC9",
-   "cores": [
-    "Preto",
-    "Roxo"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 14 Plus",
-   "v": "128 GB · eSIM",
-   "p": 2650,
-   "ref": "9EWSH",
-   "cores": [
-    "Azul",
-    "Preto",
-    "Roxo",
-    "Vermelho"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 14",
-   "v": "128 GB · eSIM",
-   "p": 2550,
-   "ref": "72VKX",
-   "cores": [
-    "Branco"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13 Pro Max",
-   "v": "128 GB · eSIM",
-   "p": 3330,
-   "ref": "U8LLP",
-   "cores": [
-    "Azul",
-    "Preto",
-    "Verde"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13 Pro Max",
-   "v": "256 GB · eSIM",
-   "p": 3430,
-   "ref": "ZCLMB",
-   "cores": [
-    "Azul",
-    "Preto",
-    "Verde"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13 Pro Max",
-   "v": "512 GB · eSIM",
-   "p": 3530,
-   "ref": "N2WMV",
-   "cores": [
-    "Azul",
-    "Branco",
-    "Dourado",
-    "Preto",
-    "Verde"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13 Pro",
-   "v": "128 GB · eSIM",
-   "p": 3000,
-   "ref": "7BW2L",
-   "cores": [
-    "Preto",
-    "Verde"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13 Pro",
-   "v": "256 GB · eSIM",
-   "p": 3100,
-   "ref": "85VFQ",
-   "cores": [
-    "Azul",
-    "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 13",
-   "v": "128 GB · eSIM",
-   "p": 2400,
-   "ref": "DW2US",
-   "cores": [
-    "Preto",
-    "Vermelho"
-   ],
-   "obs": "Grade A+, bateria 85%+"
-  },
-  {
-   "c": "Seminovos",
-   "n": "iPhone 12 Pro Max",
-   "v": "128 GB · eSIM",
-   "p": 2700,
-   "ref": "V9MTH",
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Max",
+   "v": "36 GB · 2 TB",
+   "p": 32000,
+   "ref": "DVCB4",
    "cores": [
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
-   "c": "Seminovos",
-   "n": "iPhone 12 Pro Max",
-   "v": "256 GB · eSIM",
-   "p": 2950,
-   "ref": "69FDR",
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M5 Max",
+   "v": "48 GB · 2 TB",
+   "p": 38000,
+   "ref": "Z3LBW",
    "cores": [
-    "Azul",
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
   },
   {
-   "c": "Seminovos",
-   "n": "iPhone 12 Pro",
-   "v": "256 GB · eSIM",
-   "p": 2450,
-   "ref": "BETRK",
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5 Max",
+   "v": "36 GB · 2 TB",
+   "p": 31499,
+   "ref": "3BG5F",
    "cores": [
-    "Azul",
-    "Branco",
-    "Dourado",
+    "Prata"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M4 Pro",
+   "v": "24 GB · 512 GB",
+   "p": 20499,
+   "ref": "RWRFF",
+   "cores": [
     "Preto"
-   ],
-   "obs": "Grade A+, bateria 85%+"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 16\" M4 Pro",
+   "v": "48 GB · 1 TB",
+   "p": 28750,
+   "ref": "C98YZ",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5",
+   "v": "16 GB · 1 TB",
+   "p": 14600,
+   "ref": "WEQXW",
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5",
+   "v": "24 GB · 1 TB",
+   "p": 18899,
+   "ref": "BLLEQ",
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5",
+   "v": "32 GB · 1 TB",
+   "p": 21499,
+   "ref": "UY8HQ",
+   "cores": [
+    "Preto"
+   ]
   },
   {
    "c": "MacBook",
    "n": "MacBook Pro 16\" M5 Pro",
    "v": "24 GB · 1 TB",
-   "p": 21200,
+   "p": 20750,
    "ref": "WF6MW",
    "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M5 Pro",
+   "v": "24 GB · 1 TB",
+   "p": 19499,
+   "ref": "C3VXX",
+   "cores": [
+    "Prata",
     "Preto"
    ]
   },
@@ -746,16 +926,117 @@
   },
   {
    "c": "MacBook",
+   "n": "MacBook Pro 14\" M6",
+   "v": "16 GB · 1 TB",
+   "p": 16350,
+   "ref": "PMYRJ",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M6",
+   "v": "32 GB · 1 TB",
+   "p": 19500,
+   "ref": "X4K6Y",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Pro 14\" M4 Pro",
+   "v": "24 GB · 512 GB",
+   "p": 16999,
+   "ref": "XHKNU",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M5",
+   "v": "16 GB · 512 GB",
+   "p": 10900,
+   "ref": "YXHQY",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Azul",
+    "Estelar",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M5",
+   "v": "24 GB · 1 TB",
+   "p": 15999,
+   "ref": "788Y5",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
    "n": "MacBook Air 13\" M5",
    "v": "16 GB · 512 GB",
    "p": 9300,
    "ref": "JBPEQ",
    "cores": [
-    "Estelar",
     "Prata"
    ],
    "outras": [
     "Azul",
+    "Estelar",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "16 GB · 1 TB",
+   "p": 13600,
+   "ref": "R5RPX",
+   "cores": [
+    "Estelar"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M5",
+   "v": "24 GB · 1 TB",
+   "p": 14499,
+   "ref": "RZ7AZ",
+   "cores": [
+    "Azul",
+    "Estelar",
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 15\" M4",
+   "v": "16 GB · 512 GB",
+   "p": 10150,
+   "ref": "USXJL",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "MacBook",
+   "n": "MacBook Air 13\" M3",
+   "v": "8 GB · 256 GB",
+   "p": 9700,
+   "ref": "EELHZ",
+   "cores": [
     "Preto"
    ]
   },
@@ -766,11 +1047,11 @@
    "p": 6650,
    "ref": "LFMK4",
    "cores": [
-    "Prata",
     "Rosa"
    ],
    "outras": [
     "Citrus",
+    "Prata",
     "Índigo"
    ]
   },
@@ -778,24 +1059,128 @@
    "c": "MacBook",
    "n": "MacBook Neo 13\"",
    "v": "8 GB · 512 GB",
-   "p": 7350,
+   "p": 7300,
    "ref": "39F6F",
+   "cores": [
+    "Rosa"
+   ],
+   "outras": [
+    "Citrus",
+    "Prata",
+    "Índigo"
+   ]
+  },
+  {
+   "c": "Mac mini",
+   "n": "Mac mini M4",
+   "v": "16 GB · 512 GB",
+   "p": 8000,
+   "ref": "EKXFR"
+  },
+  {
+   "c": "Mac mini",
+   "n": "Mac mini M6",
+   "v": "16 GB · 256 GB",
+   "p": 7500,
+   "ref": "CPJM7"
+  },
+  {
+   "c": "iMac",
+   "n": "iMac 24\" M4",
+   "v": "16 GB · 256 GB",
+   "p": 14300,
+   "ref": "LR9Z7",
    "cores": [
     "Prata"
    ],
    "outras": [
-    "Citrus",
-    "Rosa",
-    "Índigo"
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "c": "iMac",
+   "n": "iMac 24\" M4",
+   "v": "16 GB · 512 GB",
+   "p": 18499,
+   "ref": "55W6P",
+   "cores": [
+    "Prata",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iMac",
+   "n": "iMac 24\" M4",
+   "v": "24 GB · 512 GB",
+   "p": 20500,
+   "ref": "DECX9",
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "Mac Studio",
+   "n": "Mac Studio M5 Max",
+   "v": "36 GB · 512 GB",
+   "p": 24499,
+   "ref": "STYDF",
+   "cores": [
+    "Prata"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 13\" M5",
+   "v": "256 GB Wi-Fi",
+   "p": 9800,
+   "ref": "QGH4F",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 13\" M5",
+   "v": "256 GB Wi-Fi + Cellular",
+   "p": 10249,
+   "ref": "A2CA4",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 13\" M5",
+   "v": "512 GB Wi-Fi",
+   "p": 11349,
+   "ref": "SCUSG",
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 13\" M5",
+   "v": "512 GB Wi-Fi + Cellular",
+   "p": 11750,
+   "ref": "9W95N",
+   "cores": [
+    "Prata",
+    "Preto"
    ]
   },
   {
    "c": "iPad",
    "n": "iPad Pro 13\" M5",
    "v": "1 TB Wi-Fi",
-   "p": 13350,
+   "p": 13549,
    "ref": "6L4DN",
    "cores": [
+    "Prata"
+   ],
+   "outras": [
     "Preto"
    ]
   },
@@ -805,6 +1190,16 @@
    "v": "2 TB Wi-Fi",
    "p": 13750,
    "ref": "KHGSU",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Pro 13\" M5",
+   "v": "2 TB Wi-Fi + Cellular",
+   "p": 14749,
+   "ref": "DFXND",
    "cores": [
     "Preto"
    ]
@@ -822,6 +1217,62 @@
   },
   {
    "c": "iPad",
+   "n": "iPad Pro 11\" M5",
+   "v": "512 GB Wi-Fi + Cellular",
+   "p": 10750,
+   "ref": "VPMZU",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M4",
+   "v": "128 GB Wi-Fi",
+   "p": 7749,
+   "ref": "QSN6A",
+   "cores": [
+    "Azul",
+    "Estelar",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M4",
+   "v": "128 GB Wi-Fi + Cellular",
+   "p": 8249,
+   "ref": "6TSG9",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M4",
+   "v": "256 GB Wi-Fi",
+   "p": 8549,
+   "ref": "RGCLD",
+   "cores": [
+    "Azul",
+    "Estelar",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M4",
+   "v": "256 GB Wi-Fi + Cellular",
+   "p": 8750,
+   "ref": "H4UKF",
+   "cores": [
+    "Estelar"
+   ]
+  },
+  {
+   "c": "iPad",
    "n": "iPad Pro M4",
    "v": "512 GB Wi-Fi",
    "p": 8250,
@@ -832,22 +1283,124 @@
   },
   {
    "c": "iPad",
-   "n": "iPad 11\" A16",
+   "n": "iPad Pro 11\" M4",
+   "v": "256 GB Wi-Fi",
+   "p": 7950,
+   "ref": "DJ8AM",
+   "cores": [
+    "Prata",
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M3",
    "v": "128 GB Wi-Fi",
-   "p": 3750,
-   "ref": "9UEBZ",
+   "p": 6549,
+   "ref": "7EF7M",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 13\" M3",
+   "v": "256 GB Wi-Fi",
+   "p": 7849,
+   "ref": "4NZUK",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 11\" M4",
+   "v": "128 GB Wi-Fi",
+   "p": 6049,
+   "ref": "RALLR",
+   "cores": [
+    "Estelar"
+   ],
+   "outras": [
+    "Azul",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad Air 11\" M4",
+   "v": "128 GB Wi-Fi + Cellular",
+   "p": 7149,
+   "ref": "5VQKY",
    "cores": [
     "Azul"
    ]
   },
   {
    "c": "iPad",
+   "n": "iPad Air 11\" M4",
+   "v": "256 GB Wi-Fi",
+   "p": 7249,
+   "ref": "NMA6C",
+   "cores": [
+    "Estelar",
+    "Preto",
+    "Roxo"
+   ],
+   "outras": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "iPad",
+   "n": "iPad 11\" A16",
+   "v": "128 GB Wi-Fi",
+   "p": 3849,
+   "ref": "9UEBZ",
+   "cores": [
+    "Prata"
+   ],
+   "outras": [
+    "Amarelo",
+    "Azul",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "iPad",
    "n": "iPad 11\" A16",
    "v": "256 GB Wi-Fi",
-   "p": 4450,
+   "p": 4600,
    "ref": "9BZ9Q",
    "cores": [
+    "Prata"
+   ],
+   "outras": [
     "Azul"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 4",
+   "v": "49 mm GPS",
+   "p": 6100,
+   "ref": "Z2VDE",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 4",
+   "v": "49 mm GPS + Cellular",
+   "p": 6400,
+   "ref": "PWFBF",
+   "cores": [
+    "Natural"
+   ],
+   "outras": [
+    "Preto"
    ]
   },
   {
@@ -862,15 +1415,53 @@
   },
   {
    "c": "Apple Watch",
+   "n": "Apple Watch Ultra 3",
+   "v": "49 mm GPS + Cellular",
+   "p": 5400,
+   "ref": "V8C8H",
+   "cores": [
+    "Azul",
+    "Natural"
+   ],
+   "outras": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 2",
+   "v": "49 mm GPS + Cellular",
+   "p": 4749,
+   "ref": "YE2JK",
+   "cores": [
+    "Natural",
+    "Preto",
+    "Verde",
+    "Índigo"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Ultra 2",
+   "v": "49 mm GPS",
+   "p": 5049,
+   "ref": "N9UG4",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
    "n": "Apple Watch Series 12",
    "v": "42 mm GPS",
-   "p": 3100,
+   "p": 3200,
    "ref": "N3S92",
    "cores": [
-    "Bronze"
+    "Dourado-claro"
    ],
    "outras": [
     "Azul",
+    "Bronze",
     "Cinza",
     "Preto"
    ]
@@ -879,7 +1470,7 @@
    "c": "Apple Watch",
    "n": "Apple Watch Series 12",
    "v": "46 mm GPS",
-   "p": 3450,
+   "p": 3549,
    "ref": "6JNKU",
    "cores": [
     "Preto"
@@ -887,26 +1478,82 @@
    "outras": [
     "Azul",
     "Bronze",
-    "Cinza"
+    "Cinza",
+    "Dourado-claro"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 12",
+   "v": "46 mm GPS + Cellular",
+   "p": 4249,
+   "ref": "ACNAP",
+   "cores": [
+    "Bronze"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "42 mm GPS",
+   "p": 3180,
+   "ref": "2A8MK",
+   "cores": [
+    "Preto"
+   ],
+   "outras": [
+    "Ouro-rosa",
+    "Prata",
+    "Preto-brilhante",
+    "Rosa"
    ]
   },
   {
    "c": "Apple Watch",
    "n": "Apple Watch Series 11",
    "v": "46 mm GPS",
-   "p": 2850,
+   "p": 3300,
    "ref": "7NPGX",
    "cores": [
-    "Ouro-rosa"
+    "Preto-brilhante"
+   ],
+   "outras": [
+    "Ouro-rosa",
+    "Prata",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "42 mm GPS + Cellular",
+   "p": 3649,
+   "ref": "CTMQV",
+   "cores": [
+    "Preto-brilhante",
+    "Rosa"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch Series 11",
+   "v": "46 mm GPS + Cellular",
+   "p": 4149,
+   "ref": "G7RQT",
+   "cores": [
+    "Preto-brilhante"
    ]
   },
   {
    "c": "Apple Watch",
    "n": "Apple Watch SE 3",
    "v": "40 mm GPS",
-   "p": 2140,
+   "p": 2350,
    "ref": "ZPC5B",
    "cores": [
+    "Estelar"
+   ],
+   "outras": [
     "Preto"
    ]
   },
@@ -914,35 +1561,99 @@
    "c": "Apple Watch",
    "n": "Apple Watch SE 3",
    "v": "44 mm GPS",
-   "p": 2300,
+   "p": 2350,
    "ref": "T97XT",
+   "cores": [
+    "Estelar"
+   ],
+   "outras": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 3",
+   "v": "40 mm GPS + Cellular",
+   "p": 2749,
+   "ref": "2K3C4",
+   "cores": [
+    "Estelar"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 3",
+   "v": "44 mm GPS + Cellular",
+   "p": 3149,
+   "ref": "KDPHM",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 2",
+   "v": "44 mm GPS",
+   "p": 2049,
+   "ref": "73ZX2",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Apple Watch",
+   "n": "Apple Watch SE 2",
+   "v": "44 mm GPS + Cellular",
+   "p": 2449,
+   "ref": "QRX3U",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "AirPods",
+   "n": "AirPods Max 2",
+   "v": "",
+   "p": 4099,
+   "ref": "GVJK9",
    "cores": [
     "Estelar",
     "Preto"
+   ],
+   "outras": [
+    "Azul",
+    "Laranja",
+    "Roxo"
    ]
   },
   {
    "c": "AirPods",
    "n": "AirPods Max",
    "v": "",
-   "p": 3000,
+   "p": 3799,
    "ref": "UXNHZ",
    "cores": [
-    "Laranja"
+    "Preto"
+   ],
+   "outras": [
+    "Azul",
+    "Estelar",
+    "Laranja",
+    "Roxo"
    ]
   },
   {
    "c": "AirPods",
    "n": "AirPods Pro 3",
    "v": "",
-   "p": 1820,
+   "p": 1850,
    "ref": "D7J39"
   },
   {
    "c": "AirPods",
    "n": "AirPods 5",
    "v": "sem cancelamento de ruído",
-   "p": 1400,
+   "p": 1320,
    "ref": "BKAZD"
   },
   {
@@ -956,43 +1667,61 @@
    "c": "AirPods",
    "n": "AirPods 4",
    "v": "com cancelamento de ruído",
-   "p": 1350,
+   "p": 1220,
    "ref": "JZ6VT"
   },
   {
    "c": "AirPods",
    "n": "AirPods 3",
    "v": "",
-   "p": 1000,
-   "ref": "7ZBKX",
-   "obs": "Lacrado, garantia Apple expirada"
+   "p": 1199,
+   "ref": "W9ZXP"
   },
   {
    "c": "Acessórios",
-   "n": "Apple Pencil Pro",
+   "n": "Magic Trackpad",
    "v": "",
-   "p": 1200,
-   "ref": "KGEJC"
-  },
-  {
-   "c": "Acessórios",
-   "n": "Magic Mouse",
-   "v": "",
-   "p": 1050,
-   "ref": "PNMR8",
+   "p": 1699,
+   "ref": "2BK4A",
    "cores": [
+    "Branco",
     "Preto"
-   ],
-   "outras": [
+   ]
+  },
+  {
+   "c": "Acessórios",
+   "n": "Magic Keyboard",
+   "v": "",
+   "p": 1350,
+   "ref": "RPEQD",
+   "cores": [
     "Branco"
    ]
   },
   {
    "c": "Acessórios",
-   "n": "Apple Pencil (USB-C)",
+   "n": "Apple Pencil Pro",
    "v": "",
-   "p": 970,
-   "ref": "S99UJ"
+   "p": 1150,
+   "ref": "KGEJC"
+  },
+  {
+   "c": "Acessórios",
+   "n": "Apple Pencil 2ª geração",
+   "v": "",
+   "p": 1050,
+   "ref": "M33NU"
+  },
+  {
+   "c": "Acessórios",
+   "n": "Magic Mouse",
+   "v": "",
+   "p": 1000,
+   "ref": "PNMR8",
+   "cores": [
+    "Branco",
+    "Preto"
+   ]
   },
   {
    "c": "Acessórios",
@@ -1009,11 +1738,60 @@
    "ref": "3TGHD"
   },
   {
+   "c": "Acessórios",
+   "n": "Apple Pencil (USB-C)",
+   "v": "",
+   "p": 940,
+   "ref": "S99UJ"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C original Apple",
+   "v": "",
+   "p": 200,
+   "ref": "Z2VJX"
+  },
+  {
    "c": "Carregadores",
    "n": "Fonte original Apple",
    "v": "",
    "p": 200,
    "ref": "XDCA9"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C original Apple",
+   "v": "",
+   "p": 160,
+   "ref": "HYUN4"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo original Apple",
+   "v": "",
+   "p": 160,
+   "ref": "ZQ2XU"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Cabo USB-C primeira linha",
+   "v": "",
+   "p": 80,
+   "ref": "CXAFM"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB-C primeira linha",
+   "v": "",
+   "p": 80,
+   "ref": "D7ZFM"
+  },
+  {
+   "c": "Carregadores",
+   "n": "Fonte USB Foxconn",
+   "v": "",
+   "p": 40,
+   "ref": "FBKJM"
   },
   {
    "c": "Xiaomi",
@@ -1023,6 +1801,16 @@
    "ref": "DD9KU",
    "cores": [
     "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO X8 Pro Max 5G",
+   "v": "12 GB · 512 GB",
+   "p": 4050,
+   "ref": "BWDE8",
+   "cores": [
+    "Branco"
    ]
   },
   {
@@ -1043,6 +1831,54 @@
    "ref": "CSKB6",
    "cores": [
     "Verde"
+   ],
+   "outras": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO X8S 5G",
+   "v": "8 GB · 256 GB",
+   "p": 2930,
+   "ref": "4Z2UE",
+   "cores": [
+    "Azul",
+    "Branco",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 15 Pro Plus 5G",
+   "v": "8 GB · 256 GB",
+   "p": 2580,
+   "ref": "KQ6MP",
+   "cores": [
+    "Azul"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO M8 Pro",
+   "v": "12 GB · 512 GB",
+   "p": 2550,
+   "ref": "WTCXJ",
+   "cores": [
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 17 Pro 5G",
+   "v": "8 GB · 256 GB",
+   "p": 2460,
+   "ref": "F3LET",
+   "cores": [
+    "Laranja",
+    "Preto",
+    "Roxo"
    ]
   },
   {
@@ -1067,10 +1903,59 @@
   },
   {
    "c": "Xiaomi",
+   "n": "Xiaomi POCO X8 5G",
+   "v": "8 GB · 256 GB",
+   "p": 2280,
+   "ref": "9W2YU",
+   "cores": [
+    "Branco"
+   ]
+  },
+  {
+   "c": "Xiaomi",
    "n": "Xiaomi Redmi Note 14 Pro 4G",
    "v": "8 GB · 256 GB",
    "p": 2280,
    "ref": "2CWX8",
+   "cores": [
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 17",
+   "v": "4 GB · 128 GB",
+   "p": 1610,
+   "ref": "RSA62",
+   "cores": [
+    "Azul",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 17",
+   "v": "8 GB · 256 GB",
+   "p": 1990,
+   "ref": "9A4AK",
+   "cores": [
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi H40",
+   "v": "",
+   "p": 1950,
+   "ref": "TVGTU"
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi Note 15",
+   "v": "8 GB · 256 GB",
+   "p": 1870,
+   "ref": "YUVV9",
    "cores": [
     "Preto"
    ]
@@ -1082,29 +1967,100 @@
    "p": 1850,
    "ref": "KQLDE",
    "cores": [
-    "Cinza",
+    "Cinza"
+   ],
+   "outras": [
+    "Preto",
     "Verde"
    ]
   },
   {
    "c": "Xiaomi",
-   "n": "Xiaomi Redmi 15c",
+   "n": "Xiaomi Redmi 17",
    "v": "4 GB · 128 GB",
-   "p": 1330,
-   "ref": "Y3L9L",
+   "p": 1390,
+   "ref": "HUJNT",
+   "cores": [
+    "Azul",
+    "Preto",
+    "Roxo"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi 17",
+   "v": "6 GB · 256 GB",
+   "p": 1720,
+   "ref": "FRD5R",
+   "cores": [
+    "Azul",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C95 Pro",
+   "v": "8 GB · 256 GB",
+   "p": 1710,
+   "ref": "CZPQ8",
    "cores": [
     "Preto"
    ]
   },
   {
    "c": "Xiaomi",
-   "n": "Xiaomi Redmi 15c",
+   "n": "Xiaomi POCO C85",
    "v": "8 GB · 256 GB",
-   "p": 1500,
-   "ref": "MVY84",
+   "p": 1510,
+   "ref": "DK85E",
    "cores": [
     "Preto",
     "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C81 Pro",
+   "v": "4 GB · 64 GB",
+   "p": 1080,
+   "ref": "C2TS6",
+   "cores": [
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C81 Pro",
+   "v": "4 GB · 128 GB",
+   "p": 1230,
+   "ref": "RLCB5",
+   "cores": [
+    "Dourado",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C81 Pro",
+   "v": "4 GB · 256 GB",
+   "p": 1360,
+   "ref": "YU8XK",
+   "cores": [
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi A5",
+   "v": "3 GB · 64 GB",
+   "p": 1120,
+   "ref": "6YQMQ",
+   "cores": [
+    "Azul",
+    "Preto"
    ]
   },
   {
@@ -1119,12 +2075,74 @@
   },
   {
    "c": "Xiaomi",
+   "n": "Xiaomi Redmi 15c",
+   "v": "4 GB · 128 GB",
+   "p": 1290,
+   "ref": "Y3L9L",
+   "cores": [
+    "Azul",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi 15c",
+   "v": "8 GB · 256 GB",
+   "p": 1150,
+   "ref": "MVY84",
+   "cores": [
+    "Azul",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi A7 Pro",
+   "v": "4 GB · 64 GB",
+   "p": 1070,
+   "ref": "CBZAJ",
+   "cores": [
+    "Azul",
+    "Preto",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi Redmi A7 Pro",
+   "v": "4 GB · 128 GB",
+   "p": 1230,
+   "ref": "3WY9L",
+   "cores": [
+    "Azul",
+    "Verde"
+   ]
+  },
+  {
+   "c": "Xiaomi",
+   "n": "Xiaomi POCO C71",
+   "v": "4 GB · 64 GB",
+   "p": 1080,
+   "ref": "RWX8M",
+   "cores": [
+    "Azul",
+    "Dourado",
+    "Preto"
+   ]
+  },
+  {
+   "c": "Xiaomi",
    "n": "Xiaomi POCO C71",
    "v": "4 GB · 128 GB",
    "p": 1200,
    "ref": "EQ9VE",
    "cores": [
     "Azul"
+   ],
+   "outras": [
+    "Preto"
    ]
   },
   {
