@@ -111,6 +111,9 @@ def det_airpods(t, sec):
     if re.search(r"\b1 ?a? linha|primeira linha", t):
         return None
     if re.search(r"\bmax\b", t):
+        # AirPods Max 2 é outro produto (outro preço): card próprio; "Max 1"/"Max" = AirPods Max
+        if re.search(r"\bmax\s*2\b", t):
+            return "AirPods", "AirPods Max 2", ""
         return "AirPods", "AirPods Max", ""
     m = re.search(r"\bpro\s*(\d)?", t)
     if m:
