@@ -56,6 +56,7 @@ USADO = re.compile(r"semi ?novo|seminovo|usado|vitrine|swap|\bcpo\b|recondiciona
 
 
 def norm(s):
+    s = re.sub(r"[💵💰💸]+", " $", s)  # emoji de dinheiro marca preço (ex.: "Fonte 1ª linha 💵 35")
     s = unicodedata.normalize("NFKD", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     s = s.lower().replace("”", '"').replace("''", '"')
@@ -230,8 +231,8 @@ def det_ipad(t, sec):
         nome += " " + chip.group(1).upper().replace(" PRO", " Pro")
     elif ger:
         nome += f" {ger.group(1)}ª geração"
-    if nome in ("iPad",) and not arm:
-        return None
+    if (nome in ("iPad",) or not chip) and not arm:
+        return None  # sem armazenamento nem chip (ex.: "iPad pro 11 preto") não dá card
     return "iPad", nome, ((arm + " ") if arm else "") + cel
 
 
@@ -677,7 +678,7 @@ def normalizar(texto):
     # blocos que não são do site e confundem a leitura
     lines = _drop(lines, r"^(EARDOTS|HOLLYLAND|CAIXA FECHADA)|Apple Pencil (1 )?com Adaptador", 1)
     lines = _drop_bloco(lines, r"^TECLADO M[AÁ]GICO PARA IPAD|^SMART KEYBOARD|^SMART F[OÓ]LIO")
-    out, cortar, xiaomi = [], False, False
+    out, cortar, xiaomi, mil = [], False, False, False
     for i, l in enumerate(lines):
         st = l.strip()
         n = norm(st)
@@ -691,6 +692,16 @@ def normalizar(texto):
             cortar = True
         if cortar:
             continue
+        # pulseira milanesa solta ("MILENESA" sem preço): as cores seguintes são outra variante
+        # (relógio + pulseira milanesa) e inflariam o card; ficam fora até o próximo modelo
+        if re.match(r"^mil[ae]n[ae]s[ae]s?$", n):
+            mil = True
+            continue
+        if mil:
+            if re.search(r"watch|iphone|ipad|macbook|airpods|\bultra\b|\bs\d{1,2}\b|\bse\b", n):
+                mil = False
+            else:
+                continue
         preco, _ = extrair_preco(n)
         # seção Xiaomi: cabeçalho com xiaomi/redmi/poco/mi sem preço
         if preco is None and re.search(r"^(xiaomi|redmi|poco|mi)\b", n) and not re.search(r"\d", n):
