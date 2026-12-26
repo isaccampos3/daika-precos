@@ -40,7 +40,7 @@ CORES = [  # (regex, nome exibido) - mais específicas primeiro
     (r"prata|silver", "Prata"),
     (r"dourado claro|light gold", "Dourado-claro"),
     (r"dourado|gold", "Dourado"),
-    (r"rosa|rose|pink", "Rosa"),
+    (r"rosa|rose|pink|blush", "Rosa"),
     (r"lavanda|lavender|lavander", "Lavanda"),
     (r"salvia|sage", "Sálvia"),
     (r"verde|green", "Verde"),
@@ -513,6 +513,8 @@ def ler_lista(fornecedor, texto):
         cat, nome, v = r
         if cat == "Carregadores" and "china" in cab and "original" in sem_preco and "China" not in nome:
             nome = nome.replace(" original Apple", "") + " original China"
+        elif cat == "Carregadores" and re.search(r"\boriginai?s\b", cab) and "original" not in nome and "primeira" not in nome:
+            nome += " original Apple"  # MELK: cabeçalho "CABOS ORIGINAIS" vale para os cabos abaixo
         if cat == "iPhone":
             sim = None
             for ctx in (sem_preco, cab):
@@ -981,7 +983,7 @@ def main():
     for it in site:
         if it["v"]:
             cores_var[(it["c"], it["n"])] |= set(it.get("cores", []))
-    avulsos = {id(it) for it in site if not it["v"] and (it["c"], it["n"]) in cores_var and set(it.get("cores", [])) <= cores_var[(it["c"], it["n"])]}
+    avulsos = {id(it) for it in site if not it["v"] and it["c"] not in ("Carregadores", "Acessórios") and (it["c"], it["n"]) in cores_var and set(it.get("cores", [])) <= cores_var[(it["c"], it["n"])]}
     site = [it for it in site if id(it) not in avulsos]
 
     ordem_nome = defaultdict(int)
