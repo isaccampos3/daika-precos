@@ -284,9 +284,12 @@ def det_acessorio(t, sec):
             return "Acessórios", "Apple Pencil (USB-C)", ""
         m = re.search(r"\b([12])\b|(\d)\s*(?:a|ª)\s*gera", t)
         return "Acessórios", "Apple Pencil" + (f" {(m.group(1) or m.group(2))}ª geração" if m else ""), ""
-    for rx, nome in ((r"magic ?mouse|apple mouse", "Magic Mouse"), (r"magic ?trackpad|\btrackpad", "Magic Trackpad"), (r"magic ?keyboard", "Magic Keyboard"), (r"air ?tag", "AirTag")):
+    for rx, nome in ((r"magic ?mouse|apple mouse", "Magic Mouse"), (r"magic ?trackpad|\btrackpad", "Magic Trackpad"), (r"magic ?keyboard|teclado magico", "Magic Keyboard"), (r"air ?tag", "AirTag")):
         if re.search(rx, t):
             v = ""
+            # Touch ID / teclado numérico são outros produtos (não entram no card do Magic Keyboard simples)
+            if nome == "Magic Keyboard" and "ipad" not in t and re.search(r"touch ?id", t):
+                nome = "Magic Keyboard com Touch ID" + (" e teclado numérico" if re.search(r"numer", t) else "")
             if nome == "AirTag":
                 v = "pacote com 4" if re.search(r"\b4\b|kit|pack|pacote", t) else "unidade"
             if nome == "Magic Keyboard" and "ipad" in t:
@@ -632,6 +635,10 @@ def normalizar(texto):
     texto = _modelo_sub(texto)
     # TM: "MACBOOK MINI M6" = Mac mini M6
     texto = re.sub(r"(?i)mac ?book mini", "MAC MINI", texto)
+    # MB SHOP: "🤖ROBÔ VACUM H50 PRO" (seção de Xiaomi) = robô aspirador Xiaomi, mesmo card do "ROBO XIAOMI H50 PRO"
+    texto = re.sub(r"(?im)^(\W*)rob[oô]\u0302?\s+vacc?uu?m\s+(?!xiaomi)", r"\1ROBO XIAOMI ", texto)
+    # MB SHOP: "{3.050.00}" = R$ 3.050,00 (o ".00" não pode virar parte do nome)
+    texto = re.sub(r"(?<![\d.,])(\d{1,3}\.\d{3})\.(\d{2})(?![\d.,])", r"\1,\2", texto)
     # INFINITY: "💰 Atacado: R$770 | Varejo: R$770" = custo é o atacado
     texto = re.sub(r"(?i)atacado\s*:\s*(R\$\s*[\d.,]+)\s*\|?\.?\s*varejo\s*:\s*R\$\s*[\d.,]+", r"\1", texto)
     # BOB: "🖤MINDNIGHT 💰" + linha "14.499 R$" = mesma linha
@@ -679,7 +686,7 @@ def normalizar(texto):
     lines = [re.sub(r"(?<!\d)202[3-7](?!\d)(?=[^\w]*(5G)?[^\w]*$)", "", l) for l in t.splitlines()]
     # blocos que não são do site e confundem a leitura
     lines = _drop(lines, r"^(EARDOTS|HOLLYLAND|CAIXA FECHADA)|Apple Pencil (1 )?com Adaptador", 1)
-    lines = _drop_bloco(lines, r"^TECLADO M[AÁ]GICO PARA IPAD|^SMART KEYBOARD|^SMART F[OÓ]LIO")
+    lines = _drop_bloco(lines, r"^TECLADO M[AÁ]GICO PARA IPAD|^SMART KEYBOARD|^SMART F[OÓ]LIO|^MAGIC KEYBOARD\s*(?:PARA\s*)?(?:IPAD|1[13]\b)")
     out, cortar, xiaomi, mil = [], False, False, False
     for i, l in enumerate(lines):
         st = l.strip()
