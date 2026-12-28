@@ -423,8 +423,8 @@ def banner(d, esc, caminho, idx):
         y += int(fn.size * 1.06)
     v = it.get("v", "")
     if v:
-        dr.text((M, y + 4), v, font=inter(38, 500), fill=MUTED)
-        y += 58
+        dr.text((M, y + 14), v, font=inter(38, 500), fill=MUTED)  # folga para as descendentes do nome (pp, g)
+        y += 68
     # preço
     y += 18
     if antes:
@@ -437,7 +437,7 @@ def banner(d, esc, caminho, idx):
         dr.line([x0, y + 66, x0 + dr.textlength(ta, font=fa), y + 66], fill=MUTED, width=3)
         dr.text((x0 + dr.textlength(ta, font=fa) + 18, y + 40), "por", font=fa, fill=MUTED)
         y += 86
-    fp = sora(128, 800)
+    fp = sora(128 if len(ls) < 2 else 104, 800)  # nome em 2 linhas: preço menor, para as cores não encostarem no rodapé
     tp = brl(it["p"])
     while dr.textlength(tp, font=fp) > W - 2 * M - 160 and fp.size > 90:
         fp = sora(fp.size - 8, 800)
