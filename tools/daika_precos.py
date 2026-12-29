@@ -174,6 +174,8 @@ def det_mac(t, sec):
         ssd = re.search(r"\b(256|512)\s*(?:gb|ssd)?\b|\b([12])\s*tb\b", t)
     if not chip:
         return None
+    if not tam and linha == "Air":
+        tam = re.search(r"(13)", "13")  # MacBook Air sem tamanho na lista = 13" (o 15" sempre vem indicado)
     nome = f"MacBook {linha}" + (f' {tam.group(1)}"' if tam else "") + f" M{chip.group(1)}" + (f" {chip.group(2).title()}" if chip.group(2) else (" Max" if maxchip else ""))
     if ram_ssd:
         s = ram_ssd.group(2).replace(" ", "").upper().replace("TB", " TB").replace("1T", "1 TB").replace("2T", "2 TB")
@@ -678,6 +680,8 @@ def normalizar(texto):
     # MacBook "T14 16 RAM" = 14 polegadas, 16 GB
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(\d{1,2}) ?ram\b", r"\1GB", re.sub(r"(?i)\bT(1[3-6])\b", r'\1"', m.group(1))), t)
     t = re.sub(r"(?im)^(.*mac.*)$", lambda m: re.sub(r"(?i)\b(8|16|18|24|32|36|48|64|96)\s?G\b", r"\1GB", m.group(1)), t)
+    # IMAX: "MACBOOK AIR M5 512 (16)" = 16 GB de RAM, não 16 polegadas
+    t = re.sub(r"(?im)^(.*mac ?book.*)$", lambda m: re.sub(r"\(\s*(8|16|18|24|32|36|48|64)\s*\)", r" \1GB ", m.group(1)), t)
     # "AirPods Pro 31500" = AirPods Pro 3 por 1500
     t = re.sub(r"(?im)(air ?pods pro) ?3(\d{3,4})\s*$", r"\1 3 \2", t)
     # iPhone escrito junto: 18PROMAX -> 18 PRO MAX
