@@ -54,7 +54,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 9650,
+   "p": 9600,
    "ref": "E6BB4",
    "cores": [
     "Azul",
@@ -69,7 +69,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "256 GB · chip físico",
-   "p": 11199,
+   "p": 11149,
    "ref": "VJJVS",
    "cores": [
     "Bordô"
@@ -84,7 +84,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "512 GB · eSIM",
-   "p": 11399,
+   "p": 11349,
    "ref": "AP5SL",
    "cores": [
     "Bordô"
@@ -99,7 +99,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "512 GB · chip físico",
-   "p": 12699,
+   "p": 12649,
    "ref": "7UARG",
    "cores": [
     "Azul",
@@ -111,7 +111,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro Max",
    "v": "1 TB · eSIM",
-   "p": 14499,
+   "p": 14449,
    "ref": "GQ4HT",
    "cores": [
     "Azul",
@@ -124,7 +124,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro",
    "v": "256 GB · eSIM",
-   "p": 9050,
+   "p": 9000,
    "ref": "XDJH6",
    "cores": [
     "Preto"
@@ -139,7 +139,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro",
    "v": "512 GB · eSIM",
-   "p": 10700,
+   "p": 10650,
    "ref": "FGFGJ",
    "cores": [
     "Bordô"
@@ -149,7 +149,7 @@
    "c": "iPhone",
    "n": "iPhone 18 Pro",
    "v": "1 TB · eSIM",
-   "p": 13299,
+   "p": 13249,
    "ref": "4MJN3",
    "cores": [
     "Azul",
@@ -160,7 +160,7 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "256 GB · eSIM",
-   "p": 15499,
+   "p": 15449,
    "ref": "A7J3R",
    "cores": [
     "Branco"
@@ -173,7 +173,7 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "512 GB · eSIM",
-   "p": 17199,
+   "p": 17149,
    "ref": "CCJDS",
    "cores": [
     "Preto"
@@ -186,7 +186,7 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "1 TB · eSIM",
-   "p": 21600,
+   "p": 21550,
    "ref": "HBSS8",
    "cores": [
     "Preto"
@@ -199,14 +199,14 @@
    "c": "iPhone",
    "n": "iPhone Duo",
    "v": "2 TB · eSIM",
-   "p": 24200,
+   "p": 24150,
    "ref": "VV55J"
   },
   {
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 8750,
+   "p": 8700,
    "ref": "C6GG9",
    "cores": [
     "Prata"
@@ -220,7 +220,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "256 GB · chip físico",
-   "p": 8950,
+   "p": 8900,
    "ref": "RZD8T",
    "cores": [
     "Prata"
@@ -233,7 +233,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "512 GB · eSIM",
-   "p": 9650,
+   "p": 9600,
    "ref": "FZH2D",
    "cores": [
     "Prata"
@@ -247,7 +247,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "512 GB · chip físico",
-   "p": 10299,
+   "p": 10249,
    "ref": "RSXY4",
    "cores": [
     "Azul",
@@ -258,7 +258,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "1 TB · eSIM",
-   "p": 11699,
+   "p": 11649,
    "ref": "B2AFB",
    "cores": [
     "Azul",
@@ -270,7 +270,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro Max",
    "v": "2 TB · eSIM",
-   "p": 12499,
+   "p": 12449,
    "ref": "DM6DB",
    "cores": [
     "Azul",
@@ -281,7 +281,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "256 GB · eSIM",
-   "p": 8450,
+   "p": 8400,
    "ref": "9RMGP",
    "cores": [
     "Azul"
@@ -295,7 +295,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "256 GB · chip físico",
-   "p": 8900,
+   "p": 8850,
    "ref": "FH493",
    "cores": [
     "Azul",
@@ -306,7 +306,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "512 GB · eSIM",
-   "p": 9649,
+   "p": 9599,
    "ref": "W67RY",
    "cores": [
     "Azul",
@@ -320,7 +320,7 @@
    "c": "iPhone",
    "n": "iPhone 17 Pro",
    "v": "512 GB · chip físico",
-   "p": 9599,
+   "p": 9549,
    "ref": "36JL4",
    "cores": [
     "Prata"
@@ -334,7 +334,7 @@
    "c": "iPhone",
    "n": "iPhone Air",
    "v": "256 GB · eSIM",
-   "p": 6499,
+   "p": 6449,
    "ref": "4AHZK",
    "cores": [
     "Azul",
@@ -349,7 +349,7 @@
    "c": "iPhone",
    "n": "iPhone Air",
    "v": "512 GB · eSIM",
-   "p": 7399,
+   "p": 7349,
    "ref": "HZ62A",
    "cores": [
     "Preto"
@@ -363,7 +363,7 @@
    "c": "iPhone",
    "n": "iPhone Air",
    "v": "1 TB · eSIM",
-   "p": 8499,
+   "p": 8449,
    "ref": "Q8T8N",
    "cores": [
     "Azul"
@@ -378,7 +378,7 @@
    "c": "iPhone",
    "n": "iPhone Air",
    "v": "1 TB · chip físico",
-   "p": 7450,
+   "p": 7400,
    "ref": "QWA93",
    "cores": [
     "Branco",
@@ -390,7 +390,7 @@
    "c": "iPhone",
    "n": "iPhone 17",
    "v": "256 GB · eSIM",
-   "p": 6400,
+   "p": 6350,
    "ref": "SMQSF",
    "cores": [
     "Branco"
@@ -406,7 +406,7 @@
    "c": "iPhone",
    "n": "iPhone 17e",
    "v": "256 GB · eSIM",
-   "p": 5499,
+   "p": 5449,
    "ref": "VHV6N",
    "cores": [
     "Branco",
@@ -418,7 +418,7 @@
    "c": "iPhone",
    "n": "iPhone 16 Pro Max",
    "v": "256 GB · eSIM",
-   "p": 7550,
+   "p": 7500,
    "ref": "D4PGE",
    "cores": [
     "Titânio-preto"
@@ -432,7 +432,7 @@
    "c": "iPhone",
    "n": "iPhone 16 Pro Max",
    "v": "512 GB · chip físico",
-   "p": 7900,
+   "p": 7850,
    "ref": "WWUBC",
    "cores": [
     "Titânio-deserto"
@@ -445,7 +445,7 @@
    "c": "iPhone",
    "n": "iPhone 16 Plus",
    "v": "128 GB · eSIM",
-   "p": 6050,
+   "p": 6000,
    "ref": "GN9BD",
    "cores": [
     "Branco",
@@ -460,7 +460,7 @@
    "c": "iPhone",
    "n": "iPhone 16 Plus",
    "v": "128 GB · chip físico",
-   "p": 6199,
+   "p": 6149,
    "ref": "6DWBX",
    "cores": [
     "Rosa"
@@ -475,7 +475,7 @@
    "c": "iPhone",
    "n": "iPhone 16 Plus",
    "v": "256 GB · eSIM",
-   "p": 6600,
+   "p": 6550,
    "ref": "KTH9H",
    "cores": [
     "Branco",
@@ -487,7 +487,7 @@
    "c": "iPhone",
    "n": "iPhone 16",
    "v": "128 GB · eSIM",
-   "p": 5700,
+   "p": 5650,
    "ref": "K94DL",
    "cores": [
     "Rosa"
@@ -503,7 +503,7 @@
    "c": "iPhone",
    "n": "iPhone 16",
    "v": "128 GB · chip físico",
-   "p": 5550,
+   "p": 5500,
    "ref": "RUS78",
    "cores": [
     "Rosa"
@@ -519,7 +519,7 @@
    "c": "iPhone",
    "n": "iPhone 16e",
    "v": "128 GB · eSIM",
-   "p": 4299,
+   "p": 4249,
    "ref": "BBNY9",
    "cores": [
     "Branco"
