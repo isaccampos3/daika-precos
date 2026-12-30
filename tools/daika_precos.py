@@ -135,7 +135,8 @@ def det_watch(t, sec):
     v = (mm.group(1) + " mm " if mm else "") + cel
     m = re.search(r"ultra\s*(\d)?", t)
     if m:
-        return "Apple Watch", "Apple Watch Ultra " + (m.group(1) or ""), ("49 mm " + cel if not mm else v)
+        # todo Apple Watch Ultra é GPS + Cellular: lista sem "cellular" (ex.: MELK) cai no mesmo card
+        return "Apple Watch", "Apple Watch Ultra " + (m.group(1) or ""), ((mm.group(1) if mm else "49") + " mm GPS + Cellular")
     m = re.search(r"\bse\s*(\d)?\b", t)
     if m:
         return "Apple Watch", ("Apple Watch SE " + (m.group(1) or "")).strip(), v
